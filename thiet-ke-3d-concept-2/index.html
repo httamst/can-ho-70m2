@@ -55,12 +55,13 @@ ol,ul.c{margin:0;padding-inline-start:1.3em}li{margin-bottom:10px;padding-inline
 @media(max-width:860px){.plan,.two,.room .t{grid-template-columns:minmax(0,1fr)}.seen{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.sw div{min-height:150px}}
 @media(max-width:560px){.seen,.pair{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}.pic figure{right:8px;bottom:8px}#labels button{font-size:13px;padding:0 9px;min-height:28px}#view{min-height:340px;height:56vh}}
 .cn{display:flex;flex-wrap:wrap;gap:0 22px;padding:10px max(16px,calc((100vw - 1240px)/2)) 0}.cn a{color:#dbe6ed;font-size:15px;min-height:44px;display:grid;place-items:center;text-decoration:none}.cn a:hover{text-decoration:underline}.cn a[aria-current]{color:var(--oak)}
+.pair .pic:first-child:nth-last-child(3){grid-column:1/-1}
 </style></head><body>
 <div class="hero">
 <nav class="cn" aria-label="Các concept"><a href="../">Trang chủ</a><a href="../thiet-ke-3d/">Concept 1</a><a href="../thiet-ke-3d-concept-2/" aria-current="page">Concept 2</a><a href="../thiet-ke-3d-concept-3/">Concept 3</a></nav>
 <header><h1>Concept 2: gỗ óc chó và kính khung đen</h1><p>Cùng căn hộ 70 m², tông trầm ấm hơn và bố trí khác: hai bé chung phòng, thêm một phòng đa năng vách kính.</p></header>
 <div id="view"><div id="msg">Đang dựng mô hình 3D</div><div id="labels"></div><div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button></div></div>
-<div class="bar"><div id="tabs"><button data-v="over">Toàn cảnh</button><button data-v="plan">Từ trên xuống</button><button data-v="living">Khách</button><button data-v="dining">Ăn</button><button data-v="kitchen">Bếp</button><button data-v="master">Phòng ngủ chính</button><button data-v="kids">Phòng hai bé</button><button data-v="flex">Phòng đa năng</button></div><button id="furn" aria-pressed="true">Nội thất</button></div>
+<div class="bar"><div id="tabs"><button data-v="over">Toàn cảnh</button><button data-v="plan">Từ trên xuống</button><button data-v="living">Khách</button><button data-v="dining">Ăn và kệ sách</button><button data-v="entry">Lối vào</button><button data-v="kitchen">Bếp</button><button data-v="master">Phòng ngủ chính</button><button data-v="kids">Phòng hai bé</button><button data-v="flex">Phòng đa năng</button></div><button id="furn" aria-pressed="true">Nội thất</button></div>
 <p class="tip">Kéo để xoay. Khi đứng trong phòng, bấm xuống sàn để bước tới. Tắt nút Nội thất để xem nhà trống sau khi xây vách.</p>
 </div>
 
@@ -108,7 +109,7 @@ ol,ul.c{margin:0;padding-inline-start:1.3em}li{margin-bottom:10px;padding-inline
 const H=HOUSE,vn=(n,d=1)=>n.toFixed(d).replace('.',','),A=id=>H.ROOMS.find(r=>r.id===id).area,$=i=>document.getElementById(i);
 const tbl=k=>`<table><thead><tr><th>Món</th><th>Kích thước (cm)</th><th>Chất liệu</th></tr></thead><tbody>${H.FURN.filter(f=>k.includes(f[0])).map(f=>`<tr><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td></tr>`).join('')}</tbody></table>`;
 const R=[
-['living','Khách và ăn',[['phong-khach','Phòng khách nhìn từ cửa chính'],['ban-an','Bàn ăn tròn cạnh ban công']],'tuong-tv','Vách vân đá be chạy liền từ cửa WC 2 đến cửa phòng ngủ chính, che luôn mạch nối giữa tường cũ và vách mới. Sofa bo tròn để không vướng lối đi. Bàn ăn tròn nhận nắng và gió từ ban công.',['living']],
+['living','Khách và ăn',[['phong-khach','Phòng khách nhìn từ cửa chính'],['ban-an','Bàn ăn tròn và kệ sách'],['loi-vao','Tủ giày cạnh cửa chính']],'tuong-tv','Vách vân đá be chạy liền từ cửa WC 2 đến cửa phòng ngủ chính, che luôn mạch nối giữa tường cũ và vách mới. Sofa bo tròn để không vướng lối đi. Bàn ăn tròn nhận nắng và gió từ ban công.</p><p style="margin-top:10px">Kệ sách rộng 1,1 m kín mảng tường giữa cửa phòng ngủ chính và ban công, nhìn thấy ngay khi bước vào nhà. Tủ giày cạnh cửa chứa khoảng 18 đôi, hộc hở bên dưới để dép đi hằng ngày.',['living']],
 ['master','Phòng ngủ chính',[['phong-ngu-chinh','Phòng ngủ chính nhìn từ cửa']],'phong-chinh','Đầu giường ốp múi da màu bò chạy hết bức tường. Cửa sổ thành chỗ làm việc và trang điểm. Có hai tủ áo cao, tổng cộng khoảng 2,2 m, nhiều hơn concept 1.',['master']],
 ['kids','Phòng hai bé',[['phong-hai-be','Phòng hai bé nhìn từ cửa']],'phong-2','Giường tầng giải phóng sàn, nên đủ chỗ cho hai bàn học cạnh nhau. Hốc cửa sổ thành bệ đọc sách. Mỗi bé một màu: xanh xô thơm và vàng đất.',['kids']],
 ['flex','Phòng đa năng',[['phong-da-nang','Phòng đa năng nhìn từ góc vách kính']],'phong-3','Ban ngày là phòng làm việc và chỗ chơi mà đứng bếp vẫn nhìn thấy. Tối kéo rèm, giường ban ngày thành chỗ ngủ cho khách. Vách kính đưa thêm ánh sáng vào bếp.',['flex']],
