@@ -1,0 +1,12 @@
+# Chỉ đưa trang web lên, mọi thứ khác (video gốc, ảnh riêng) ở lại trên máy
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/anh-chia-se.jpg
+!/thiet-ke-3d/
+!/thiet-ke-3d-concept-2/
+!/thiet-ke-3d-concept-3/
+.DS_Store
+*.mp4

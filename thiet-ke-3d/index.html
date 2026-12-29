@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Căn hộ 70 m² ba phòng ngủ</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Bản thiết kế nội thất hiện đại cho căn hộ 70 m² ba phòng ngủ, bằng tiếng Việt. Có mô hình 3D xoay được và vào từng phòng, mặt bằng có kích thước, ảnh phối cảnh, danh mục nội thất, vật liệu và các điểm cần đo lại. Nền xanh lục đậm, gỗ sồi, trắng. Tên khác: floor plan, dollhouse 3D, interior design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e2321);--ink:light-dark(#172422,#eef3f1);--soft:light-dark(#53625f,#a9bcb8);--line:light-dark(#d9dedc,#2b4643);--deep:#17403d;--oak:#e3c08f;--hot:light-dark(#c4401f,#ff8a68)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+section,.hero header{padding:clamp(36px,5vw,72px) max(16px,calc((100vw - 1240px)/2))}
+h1,h2,h3{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:14px;max-width:24ch}h3{font-size:21px}
+p{margin:0 0 14px;max-width:68ch}img{display:block;max-width:100%}
+button{font:500 15px/1 "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:22px;cursor:pointer;background:#ffffff1f;color:#fff}
+button:hover{background:#ffffff38}button:focus-visible,canvas:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+button[aria-pressed=true]{background:var(--oak);color:#17302d}
+.hero{background:var(--deep);color:#fff}
+.hero header{padding-block:clamp(22px,3vw,40px) 12px;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end;justify-content:space-between}
+.hero header p{margin:0;max-width:46ch;color:#d5e3e0}
+#view{position:relative;height:min(68vh,720px);min-height:380px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#2a5f5a,#17403d 70%)}
+#view[data-mode=in]{height:min(74vh,760px)}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#msg{position:absolute;inset:0;display:grid;place-items:end center;padding:24px;background:url(anh/toan-canh.webp) center/contain no-repeat}
+#labels button{position:absolute;left:0;top:0;min-height:32px;padding:0 12px;font-size:14px;background:#102e2be0;white-space:nowrap}#labels button:hover{background:#0b201e}
+#view[data-mode=in] #labels{display:none}
+.bar{display:flex;gap:8px;padding:14px max(16px,calc((100vw - 1240px)/2)) 22px;overflow-x:auto}.bar button{flex:none}.bar #tabs{display:flex;gap:8px;flex:none}
+.zoom{position:absolute;right:16px;bottom:16px;display:grid;gap:8px}.zoom button{width:44px;padding:0;font-size:22px;background:#102e2bd0}
+.tip{padding:0 max(16px,calc((100vw - 1240px)/2)) 26px;margin:0;color:#d5e3e0;font-size:14px;max-width:none}
+.seen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin:26px 0 0;padding:0;list-style:none}
+.seen b{display:block;font-weight:600}.seen span{color:var(--soft);font-size:14px}
+.plan{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.plan svg{width:100%;height:auto;display:block;font:500 .2px "Be Vietnam Pro",sans-serif}
+.sc{overflow-x:auto}@media(max-width:700px){.plan svg{width:680px;max-width:none}}
+.area div{display:grid;grid-template-columns:8.6em 1fr 4.6em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.area i{display:block;height:12px;background:var(--deep);border-radius:2px}.area .o i{background:#b98b52}:root[data-theme=dark] .area i{background:#5fa79f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .area i{background:#5fa79f}}
+.area em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+.rooms{padding-top:0}.room{padding-top:clamp(36px,5vw,64px)}
+.pic{position:relative}.pic>img{width:100%;border-radius:6px;aspect-ratio:1.6;object-fit:cover}
+.pic figure{position:absolute;right:16px;bottom:16px;margin:0;width:clamp(84px,15%,170px);background:#fff;color:#172422;padding:5px 5px 4px;border-radius:4px;font-size:13px;line-height:1.35}
+.pic figure img{width:100%;aspect-ratio:.8;object-fit:cover;margin-bottom:4px}
+.room .t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 48px;margin-top:22px}
+.room button{background:var(--deep);color:#fff}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:500;color:var(--soft);font-size:14px}th,td{text-align:start;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}td:nth-child(2){font-variant-numeric:tabular-nums}
+.mat{background:var(--deep);color:#fff}.mat p{color:#d5e3e0}.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:26px}
+.sw div{min-height:210px;padding:16px;display:flex;flex-direction:column;justify-content:end;font-size:14px;line-height:1.45}.sw b{font-weight:600;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+ol,ul.c{margin:0;padding-inline-start:1.3em}li{margin-bottom:10px;padding-inline-start:4px}li::marker{color:var(--hot);font-weight:600}
+.note{color:var(--soft);font-size:14px}
+@media(max-width:860px){.plan,.two,.room .t{grid-template-columns:minmax(0,1fr)}.seen{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.sw div{min-height:150px}}
+@media(max-width:560px){.seen,.pair{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}.pic figure{right:8px;bottom:8px}#labels button{font-size:13px;padding:0 9px;min-height:28px}#view{min-height:340px;height:56vh}}
+.cn{display:flex;flex-wrap:wrap;gap:0 22px;padding:10px max(16px,calc((100vw - 1240px)/2)) 0}.cn a{color:#dbe6ed;font-size:15px;min-height:44px;display:grid;place-items:center;text-decoration:none}.cn a:hover{text-decoration:underline}.cn a[aria-current]{color:var(--oak)}
+</style></head><body>
+<div class="hero">
+<nav class="cn" aria-label="Các concept"><a href="../">Trang chủ</a><a href="../thiet-ke-3d/" aria-current="page">Concept 1</a><a href="../thiet-ke-3d-concept-2/">Concept 2</a><a href="../thiet-ke-3d-concept-3/">Concept 3</a></nav>
+<header><h1>Căn hộ 70 m², ba phòng ngủ</h1><p>Phương án nội thất hiện đại dựng từ video bàn giao: gỗ sồi, tường trắng, xanh lục đậm. Giữ nguyên sàn, bếp đá và hai WC.</p></header>
+<div id="view"><div id="msg">Đang dựng mô hình 3D</div><div id="labels"></div><div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button></div></div>
+<div class="bar"><div id="tabs"><button data-v="over">Toàn cảnh</button><button data-v="plan">Từ trên xuống</button><button data-v="living">Khách</button><button data-v="dining">Ăn</button><button data-v="kitchen">Bếp</button><button data-v="master">Phòng ngủ chính</button><button data-v="girl">Phòng ngủ 2</button><button data-v="boy">Phòng ngủ 3</button></div><button id="furn" aria-pressed="true">Nội thất</button></div>
+<p class="tip">Kéo để xoay. Khi đứng trong phòng, bấm xuống sàn để bước tới. Tắt nút Nội thất để xem nhà trống sau khi xây vách.</p>
+</div>
+
+<section><h2>Nhà có sẵn ba khoang cửa sổ, chỉ cần thêm vách nhẹ</h2>
+<p>Căn hộ bàn giao thông suốt, chỉ WC và bếp đã hoàn thiện. Ba khoang nằm giữa các cột đều có ánh sáng riêng, nên chia thành ba phòng ngủ mà không phải đập tường nào.</p>
+<ul class="seen">
+<li><b>Khoang trái, cạnh WC 1</b>Cửa sổ rộng nhìn ra cây xanh, tường có đèn sẵn. Hợp nhất làm phòng ngủ chính. <span>0:03 và 0:20</span></li>
+<li><b>Khoang trên bên phải</b>Có hốc sâu hứng sáng từ bên hông, vừa một góc học. Tường bếp đã ngăn sẵn một mặt. <span>0:31</span></li>
+<li><b>Khoang dưới bên phải</b>Cửa sổ ra mặt tiền, giáp lô gia. Nhỏ nhất, dùng giường bục. <span>0:36 và 1:10</span></li>
+<li><b>Giữa nhà</b>Trục từ cửa chính ra ban công, là lối đi và nơi lấy gió. Đặt bàn ăn và phòng khách. <span>0:21 đến 0:28</span></li>
+<li><b>Bếp</b>Mặt đá đen, chậu đôi, ốp tường xám còn mới, bên dưới trống. Giữ lại và đóng tủ vào. <span>0:40</span></li>
+<li><b>Lô gia</b>Có đầu cấp nước, ống thoát và phễu thu sàn. Đặt máy giặt, máy sấy. <span>0:47 đến 0:58</span></li>
+</ul></section>
+
+<section style="padding-top:0"><h2>Mặt bằng bố trí</h2>
+<div class="plan"><div><div class="sc"><svg id="plan" viewBox="-1.05 -.95 12.6 9.0" role="img" aria-label="Mặt bằng căn hộ có kích thước"></svg></div><p class="note">Kích thước tính bằng mét, đến tim tường. Vách xây mới viền cam.</p></div>
+<div><div class="area" id="area"></div><p style="margin-top:18px">Vách mới dài 9,6 m với ba cửa phòng rộng 75 đến 80 cm. Trừ cửa, cần khoảng 21 m² vách thạch cao hai mặt có bông cách âm.</p><p class="note">Diện tích từng phòng ước lượng từ video rồi quy về tổng 70 m² bạn cung cấp. Cần đo lại trước khi đặt đồ.</p></div></div></section>
+
+<section class="rooms" id="rooms"></section>
+
+<section class="mat"><h2>Bảng vật liệu dùng chung cả nhà</h2><p>Ba vật liệu nền giống nhau ở mọi phòng, mỗi phòng ngủ có một màu riêng.</p><div class="sw" id="sw"></div>
+<p style="margin-top:26px">Ánh sáng: đèn âm trần 3000K đến 3500K, đèn LED gầm tủ bếp 4000K, đèn bàn học 4000K. Trần thạch cao phẳng cao khoảng 2,75 m để che bớt dầm.</p></section>
+
+<section class="two"><div><h2>Phải đo và hỏi trước khi làm</h2><ul class="c">
+<li>Đo laser từng khoang, chiều cao trần và đáy dầm. Phòng ngủ 3 chỉ dư vài cm quanh giường và tủ.</li>
+<li>Hỏi ban quản lý về việc xây vách, tải trọng sàn và giờ thi công. Không khoan vào cột, dầm.</li>
+<li>Các đầu PCCC màu đỏ trên trần phải để lộ. Hỏi xem chia phòng có phải bổ sung đầu báo hay không.</li>
+<li>Tường trái phòng ngủ chính có gờ trụ, vách nan đầu giường cần cắt ôm theo.</li>
+<li>Cửa sổ và ban công có trẻ nhỏ: giữ song sắt, đo khe lan can, không để đồ leo được sát lan can.</li></ul></div>
+<div><h2>Thứ tự thi công</h2><ol>
+<li>Đo hiện trạng, chốt bản vẽ, xin phép ban quản lý.</li><li>Đi điện, ống đồng máy lạnh, ổ cắm bàn học và đầu giường.</li><li>Dựng vách nhẹ, trần thạch cao, chừa đầu PCCC.</li><li>Sơn nước, lắp cửa phòng.</li><li>Đo lại lần cuối rồi mới sản xuất đồ gỗ.</li><li>Lắp tủ bếp, tủ áo, vách nan, giường bục.</li><li>Đèn, rèm, thiết bị, đồ rời, vệ sinh.</li></ol></div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="scene.js"></script>
+<script>
+{
+const H=HOUSE,vn=(n,d=1)=>n.toFixed(d).replace('.',','),A=id=>H.ROOMS.find(r=>r.id===id).area,$=i=>document.getElementById(i);
+const tbl=k=>`<table><thead><tr><th>Món</th><th>Kích thước (cm)</th><th>Chất liệu</th></tr></thead><tbody>${H.FURN.filter(f=>k.includes(f[0])).map(f=>`<tr><td>${f[1]}</td><td>${f[2]}</td><td>${f[3]}</td></tr>`).join('')}</tbody></table>`;
+const R=[
+['master','Phòng ngủ chính',[['phong-ngu-chinh','Phòng ngủ chính nhìn từ cửa']],'phong-chinh','Giường quay đầu vào tường trái, chân giường còn khoảng 60 cm để đi. Bệ ngồi dưới cửa sổ vừa là chỗ đọc sách vừa là ngăn chứa đồ. WC 1 đi thẳng từ phòng.',['master']],
+['girl','Phòng ngủ 2',[['phong-ngu-2','Phòng ngủ 2 nhìn từ cửa']],'phong-2','Hốc cửa sổ thành góc học riêng, ánh sáng từ bên hông không hắt vào màn hình. Tủ áo quay lưng vào tường bếp để giảm tiếng ồn. Màu hồng đất chỉ nằm ở sơn và vải nên dễ thay.',['girl']],
+['boy','Phòng ngủ 3',[['phong-ngu-3','Phòng ngủ 3 nhìn từ cửa']],'phong-3','Phòng nhỏ nhất nên giường làm bục có ngăn kéo, bàn học chạy hết bề ngang cửa sổ. Tủ đồ chơi thấp để trẻ tự lấy và cất đồ.',['boy']],
+['living','Khách và ăn',[['phong-khach','Phòng khách nhìn ra ban công'],['ban-an','Bàn ăn cạnh lối vào']],'','Vách nan sồi giấu dây TV, sofa quay lưng về bếp để chừa lối thẳng ra ban công. Bàn ăn nép vào tường WC, băng ghế có hộc chứa đồ.',['living']],
+['kitchen','Bếp',[['bep','Bếp nhìn từ phía lô gia']],'bep','Giữ chậu rửa và mặt đá, thêm tủ dưới, tủ trên, bếp từ và máy hút mùi. Lối đi giữa hai dãy tủ rộng 90 cm.',['kitchen']]];
+$('rooms').innerHTML=R.map(r=>`<article class="room"><div class="${r[2].length>1?'pair':''}">${r[2].map(i=>`<div class="pic"><img src="anh/${i[0]}.jpg" alt="${i[1]}" loading="lazy">${r[3]?`<figure><img src="anh/hien-trang-${r[3]}.jpg" alt="Hiện trạng trong video" loading="lazy">Hiện trạng</figure>`:''}</div>`).join('')}</div><div class="t"><div><h3>${r[1]}, ${vn(A(r[0]))} m²</h3><p style="margin-top:10px">${r[4]}</p><button data-go="${r[0]}">Đứng trong phòng này</button></div><div>${tbl(r[5])}</div></div></article>`).join('');
+const inn=H.ROOMS.slice().sort((a,b)=>b.area-a.area),mx=inn[0].area;
+$('area').innerHTML=inn.map(r=>`<div class="${/balcony|loggia/.test(r.id)?'o':''}"><span>${r.n}</span><i style="width:${r.area/mx*100}%"></i><em>${vn(r.area)} m²</em></div>`).join('')+`<div><b>Tổng</b><span></span><em><b>${vn(H.ROOMS.reduce((s,r)=>s+r.area,0))} m²</b></em></div>`;
+// Mặt bằng: ảnh chiếu thẳng từ trên + kích thước
+const L=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--soft)" stroke-width=".014"/>`;
+const dh=(xs,y)=>xs.slice(1).map((b,i)=>{const a=xs[i];return L(a,y,b,y)+`<text x="${(a+b)/2}" y="${y-.08}" text-anchor="middle" fill="var(--ink)">${vn(b-a)}</text>`}).join('')+xs.map(x=>L(x-.06,y+.06,x+.06,y-.06)).join('');
+const dv=(ys,x)=>ys.slice(1).map((b,i)=>{const a=ys[i];return L(x,a,x,b)+`<text transform="translate(${x-.08} ${(a+b)/2})rotate(-90)" text-anchor="middle" fill="var(--ink)">${vn(b-a)}</text>`}).join('')+ys.map(y=>L(x-.06,y+.06,x+.06,y-.06)).join('');
+const nw=H.W.filter(w=>w.n).map(w=>{const v=w.a[0]===w.b[0],d=w.t/2+.03,len=v?w.b[1]-w.a[1]:w.b[0]-w.a[0];let c=0,o='';[...(w.o||[]),{s:len,e:len}].forEach(q=>{const s=c,e=q.s;c=q.e;if(e-s>.2)o+=v?`<rect x="${w.a[0]-d}" y="${w.a[1]+s}" width="${2*d}" height="${e-s}"/>`:`<rect x="${w.a[0]+s}" y="${w.a[1]-d}" width="${e-s}" height="${2*d}"/>`});return o}).join('');
+const at={master:[1.55,3.62],girl:[7,1.72],boy:[6.75,5.72],living:[4.5,3.12],kitchen:[7.9,3.83],wc1:[.95,.75],wc2:[2.55,1.95],balcony:[4.45,6.55],loggia:[9.2,5.5]};
+$('plan').innerHTML=`<image href="anh/mat-bang.webp" x="${5.35-5.7}" y="${3.5-5.7/1.45}" width="11.4" height="${11.4/1.45}"/><g fill="none" stroke="#f0633c" stroke-width=".045">${nw}</g>`+
+H.ROOMS.map(r=>{const p=at[r.id],w=r.n.length*.118+.2;return`<g transform="translate(${p})"><rect x="${-w/2}" y="-.2" width="${w}" height=".4" rx=".06" fill="#fff" fill-opacity=".93"/><text y=".07" text-anchor="middle" fill="#172422">${r.n}</text></g>`}).join('')+
+dh([0,1.7,3.1,5.8,9.8,10.7],-.4)+dh([0,3.1,5.8,8.6,9.8],7.65)+dv([0,2.7,7],-.45)+dv([1.1,2.7],11.2)+dv([2.7,4.6,7],10.35);
+const S=[['#a3a6a6','#172422','Gạch xám 60 × 60','Sàn có sẵn, giữ nguyên'],['#f3f1ec','#172422','Trắng ấm','Tường, trần, cánh tủ'],['#d2ab7c','#172422','Gỗ sồi','Vách nan, mặt bàn, giường'],['#34625c','#fff','Xanh lục đậm','Bếp, khách, phòng ngủ chính'],['#e3aaa2','#172422','Hồng đất','Phòng ngủ 2'],['#2f6695','#fff','Xanh dương và vàng','Phòng ngủ 3']];
+$('sw').innerHTML=S.map(s=>`<div style="background:${s[0]};color:${s[1]}"><b>${s[2]}</b>${s[3]}</div>`).join('');
+}
+</script>
+<script src="viewer.js"></script>
+</body></html>
