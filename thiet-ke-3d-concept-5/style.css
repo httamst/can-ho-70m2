@@ -28,6 +28,8 @@ html.lock,html.lock body{overflow:hidden}#stage.fs{position:fixed!important;inse
 @media(max-width:700px){#fs span{display:none}#fs{min-width:44px;justify-content:center;padding:0 12px}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}#plan .lb{transform:scale(1.4)}#plan .dm{font-size:.32px}#labels button{font-size:13px;padding:0 9px}
 #cmp,#cmp tbody,#cmp tr{display:block;min-width:0}#cmp thead{display:none}#cmp tr{padding:14px 16px;border-bottom:1px solid var(--line)}#cmp tbody th{display:block;position:static;width:auto;padding:0 0 6px;border:0;background:none;font-size:16px;color:var(--ink)}#cmp td{display:grid;grid-template-columns:6.4em 1fr;padding:3px 0;border:0;background:none}#cmp td::before{content:attr(data-l);color:var(--soft)}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+@media(max-width:700px){.t2 table td:first-child{width:7.2em}.t2 table td{padding:12px 12px}}
 /* Mẫu 3: thẻ mô-đun. Nền đất nhạt, thẻ trắng bo tròn, nút tròn, chủ đạo nâu đất */
 :root{--bg:#e6e3dc;--ink:#1c1b19;--soft:#625f58;--line:#e4e0d6;--pane:#f4f1ea;--st:#f4f1ea;--ac:#8a5a12;--p:#8a5a12;--ph:#6f470b;--pi:#fff;--bl:#cdc5b5;--bs:#fff;--bh:#f4f1ea;--lb:#1c1b19;--li:#fff;--ll:#1c1b19;--y:#8a5a12;--yi:#fff;--hd:#ece2cf;--rb:22px;--ri:14px;--f:"Lexend",system-ui,sans-serif;--fh:var(--f);--g:max(16px,calc((100vw - 1360px)/2))}
 body{font-weight:350}h1{font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-.02em}h2{font-size:22px}h3{font-size:17px}b{font-weight:500}
