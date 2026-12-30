@@ -33,7 +33,7 @@
   const ls = d.querySelector('.ls'), [pv, nx, cl] = d.querySelectorAll('button'), pl = $('plan'); let k = 0;
   const zm = z => { ls.classList.toggle('z', z); ls.scrollLeft = (ls.scrollWidth - ls.clientWidth) / 2; ls.scrollTop = (ls.scrollHeight - ls.clientHeight) / 2; }, put = (c, t, ar) => { ls.style.setProperty('--ar', ar); ls.replaceChildren(c); zm(false); d.querySelector('p').textContent = t + '. Chạm vào ảnh để phóng to.'; pv.hidden = nx.hidden = list.length < 2; if (!d.open) d.showModal(); };
   const big = (l, i) => { list = l; k = (i + l.length) % l.length; const m = new Image(); m.src = src(l[k][0]); m.alt = l[k][1]; put(m, l[k][1], 1.6); };
-  pl.addEventListener('click', () => { list = []; const c = pl.cloneNode(true); c.removeAttribute('id'); put(c, 'Mặt bằng, kích thước tính bằng mét', 13.1 / 9.8); });
+  pl.addEventListener('click', () => { list = []; const c = pl.cloneNode(true); c.removeAttribute('id'); put(c, 'Mặt bằng, kích thước tính bằng mét', 13.8 / 9.8); });
   pv.onclick = () => big(list, k - 1); nx.onclick = () => big(list, k + 1); cl.onclick = () => d.close(); ls.onclick = e => { if (e.target !== ls) zm(!ls.classList.contains('z')); }; d.addEventListener('keydown', e => { if (list.length < 2) return; if (e.key === 'ArrowLeft') big(list, k - 1); if (e.key === 'ArrowRight') big(list, k + 1); });
   pick(null); window.__pick = pick;
 }

@@ -29,7 +29,7 @@
         if(uOn>.5){ float a=1.; ${sh ? `if(vW.y>uTop)discard; bool ins=false,keep=false; // uE: trục, toạ độ, đầu, cuối; uF: phía trong, độ gần
           for(int i=0;i<8;i++){ if(i>=uNE)break; vec4 e=uE[i]; float p=e.x<.5?vW.x:vW.z,q=e.x<.5?vW.z:vW.x,d=uF[i].x*(p-e.y); bool r=q>e.z-.09&&q<e.w+.09;
             if(e.x<.5&&q>e.z&&q<e.w&&vW.x<e.y)ins=!ins;
-            if(r&&abs(d)<.09){a=min(a,1.-uF[i].y);if(uF[i].y<.99)keep=true;} }
+            if(r&&abs(d)<.09){a=min(a,1.-uF[i].y);if(uF[i].y<.99)keep=true;} else if(r&&d>0.&&d<.24&&vW.y>.03)a=min(a,1.-uF[i].y); } // cột nhô vào phòng ẩn cùng tường
           if(!ins&&!keep)discard;` : `if(vW.y>1.1)for(int i=0;i<8;i++){ if(i>=uNE)break; vec4 e=uE[i]; float p=e.x<.5?vW.x:vW.z,q=e.x<.5?vW.z:vW.x,d=uF[i].x*(p-e.y);
             if(q>e.z-.1&&q<e.w+.1&&d<.75)a=min(a,1.-.68*uF[i].y*smoothstep(1.1,1.5,vW.y)*smoothstep(.75,.6,d)); }`}
           if(${ps ? 'a>=.995||a<.02' : m.transparent ? 'a<.02' : 'a<.995'})discard; gA=a; }${ps ? ' else discard;' : ''}
@@ -62,7 +62,7 @@
 
     const sun = new T.DirectionalLight('#fff0dc', 2.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 50 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; sun.target.position.set(5.3, 0, 3.5); sc.add(sun, sun.target);
     const hemi = new T.HemisphereLight('#ffffff', '#b8ab9a', .55); sc.add(hemi);
-    const LP = [[1.6, 4.8], [7.4, 1.5], [6.9, 5.8], [4.3, 4.4], [4.3, 1.9], [8, 3.8]], lamps = [0, 1].map(() => { const l = new T.PointLight('#ffe4c2', .62, 5.5, 1.4); l.position.y = 2.35; sc.add(l); return l; });
+    const LP = [[1.4, 4.8], [7.6, 1.5], [7, 5.7], [4.2, 4.4], [4.2, 1.7], [7.7, 3.65]], lamps = [0, 1].map(() => { const l = new T.PointLight('#ffe4c2', .62, 5.5, 1.4); l.position.y = 2.35; sc.add(l); return l; });
 
 
     const cam = new T.PerspectiveCamera(34, 1, .04, 120), ctl = new T.OrbitControls(cam, el); ctl.enableDamping = !matchMedia('(prefers-reduced-motion:reduce)').matches; ctl.dampingFactor = .16; ctl.screenSpacePanning = true;
@@ -109,7 +109,7 @@
         const see = q => { const X = q[0] - P.x, Z = q[1] - P.z, L = Math.hypot(X, Z); for (let k = .2; k < L; k += .08) if (!M.has(key(P.x + X * k / L, P.z + Z * k / L))) return false; return true; }; g = w; while (g && !see(g) && from.get(key(g[0], g[1]))) g = from.get(key(g[0], g[1])); }
       const v = new T.Vector3(g[0], y, g[1]).sub(P); if (v.length() < .004) return; if (!still) v.multiplyScalar(1 - Math.exp(-DT * 6)); P.add(v); cam.position.add(v); need = true; };
     const aim = () => { if (ctl.enableDamping) { ctl.enableDamping = false; ctl.update(); ctl.enableDamping = true; } zq = 0; ctl.minDistance = 0; ctl.maxDistance = Infinity; ctl.minPolarAngle = 0; ctl.maxPolarAngle = Math.PI; cam.near = .04; zr = 1; cam.aspect = box.clientWidth / box.clientHeight || 1.6;
-      if (top()) { cam.fov = 34; const s = far(), t = new T.Vector3(5.35, .1, 3.45); up = tall(); const d = (md === 'plan' ? (up ? new T.Vector3(.01, 14.6, 0) : new T.Vector3(0, 14.6, .01)) : up ? new T.Vector3(6.4, 14.4, .9) : new T.Vector3(-3.4, 11.4, 12.6).multiplyScalar(.87)).multiplyScalar(s); cam.position.copy(t).add(d); ctl.target.copy(t); const L = d.length(); ctl.minDistance = L * .2; ctl.maxDistance = L * 1.7; ctl.maxPolarAngle = 1.4; ctl.rotateSpeed = .8; ctl.enablePan = true; }
+      if (top()) { cam.fov = 34; const s = far(), t = new T.Vector3(5.41, .1, 3.52); up = tall(); const d = (md === 'plan' ? (up ? new T.Vector3(.01, 14.6, 0) : new T.Vector3(0, 14.6, .01)) : up ? new T.Vector3(6.4, 14.4, .9) : new T.Vector3(-3.4, 11.4, 12.6).multiplyScalar(.87)).multiplyScalar(s); cam.position.copy(t).add(d); ctl.target.copy(t); const L = d.length(); ctl.minDistance = L * .2; ctl.maxDistance = L * 1.7; ctl.maxPolarAngle = 1.4; ctl.rotateSpeed = .8; ctl.enablePan = true; }
       else if (md === 'room') { const [a, b, c, e] = box0, k = corner(rid), lx = c - a, lz = e - b, wide = (lx > lz) === (cam.aspect > 1), d = new T.Vector3(k[0] * (wide ? .36 : .93), .98, k[1] * (wide ? .93 : .36)).normalize(); cam.fov = 30; ctl.target.set((a + c) / 2, 1.2, (b + e) / 2); D0 = dist(d); cam.position.copy(ctl.target).addScaledVector(d, D0); ctl.minDistance = D0 * .28; ctl.maxDistance = D0 * 1.5; ctl.minPolarAngle = .05; ctl.maxPolarAngle = 1.4; ctl.rotateSpeed = .8; ctl.enablePan = true; }
       else { const c = HO.CAM[view], P = new T.Vector3(c.e[0], c.e[2], c.e[1]), t = new T.Vector3(c.t[0], c.t[2], c.t[1]), D = P.distanceTo(t), d = t.sub(P).normalize(); DV = D; zi = 1; E0 = P.clone(); d0 = d.clone().setY(0).normalize(); walk = false; ctl.target.copy(P); cam.position.copy(P).addScaledVector(d, -.5); place(); ctl.minPolarAngle = .6; ctl.maxPolarAngle = 2.3; ctl.rotateSpeed = -.35; ctl.enablePan = false; }
       cam.updateProjectionMatrix(); ctl.update(); home = md === 'in' ? null : ctl.target.clone(); need = true; };

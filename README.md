@@ -12,4 +12,4 @@ Xem online: https://httamst.github.io/can-ho-70m2/
 
 Trang tĩnh, không cần cài đặt. Trong mỗi concept, `scene.js` chứa kích thước tường và nội thất (đơn vị mét), `viewer.js` dựng mô hình bằng three.js.
 
-Kích thước ước lượng từ video, cần đo lại trước khi thi công.
+Mặt bằng theo bản vẽ kiến trúc. Chiều cao trần, dầm và cửa sổ ước lượng từ video, cần đo lại trước khi thi công.
