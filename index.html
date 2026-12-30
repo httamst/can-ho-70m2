@@ -7,15 +7,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b4559'/%3E%3Cpath d='M6 16 16 7l10 9v10H6z' fill='%23f0cf7e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121d26);--ink:light-dark(#182733,#edf2f5);--soft:light-dark(#546673,#a9bac6);--line:light-dark(#d8e0e5,#2c3f4d);--deep:#2b4559;--oak:#f0cf7e;--hot:light-dark(#2c6a92,#8fc3e2);--pad:max(16px,calc((100vw - 1320px)/2))}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1712);--ink:light-dark(#2b2418,#f4f0e6);--soft:light-dark(#665d4d,#c2b7a2);--line:light-dark(#e2dccf,#453c2c);--deep:#54432a;--oak:#f0cf7e;--hot:light-dark(#8a5a12,#e8c37a);--pad:max(16px,calc((100vw - 1320px)/2))}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
 h1,h2{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:25px}p{margin:0}
 header{background:var(--deep);color:#fff;padding:clamp(28px,4vw,52px) var(--pad) 0}
-header p{color:#dbe6ed;max-width:60ch;margin-top:12px}
+header p{color:#efe6d5;max-width:60ch;margin-top:12px}
 #tabs{position:sticky;top:0;z-index:2;background:var(--deep);display:flex;gap:8px;padding:20px var(--pad);overflow-x:auto}
 #tabs button{flex:none;font:500 15px/1 "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:22px;cursor:pointer;background:#ffffff1f;color:#fff}
-#tabs button:hover{background:#ffffff38}#tabs button[aria-pressed=true]{background:var(--oak);color:#182733}
+#tabs button:hover{background:#ffffff38}#tabs button[aria-pressed=true]{background:var(--oak);color:#2b2418}
 :focus-visible{outline:3px solid var(--oak);outline-offset:2px}
 main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);gap:0 28px;padding:0 var(--pad) 40px;background:linear-gradient(var(--deep) 130px,transparent 130px)}
 article{display:grid;grid-row:span 5;grid-template-rows:subgrid}
@@ -24,7 +24,7 @@ article{display:grid;grid-row:span 5;grid-template-rows:subgrid}
 .cap{color:var(--soft);font-size:14px;padding:8px 0 0}
 .nm{padding:18px 0 4px}.nm p{color:var(--soft);margin-top:8px}
 dl{margin:14px 0 0;display:grid;align-content:start}dl div{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}dt{color:var(--soft)}dd{margin:0}
-.go{align-self:end;margin-top:18px;min-height:48px;display:grid;place-items:center;border-radius:24px;background:var(--deep);color:#fff;font-weight:500;text-decoration:none}.go:hover{background:#3a5b74}
+.go{align-self:end;margin-top:18px;min-height:48px;display:grid;place-items:center;border-radius:24px;background:var(--deep);color:#fff;font-weight:500;text-decoration:none}.go:hover{background:#6e5838}
 footer{padding:26px var(--pad) 48px;color:var(--soft);font-size:14px}footer p{max-width:80ch}
 @media(max-width:700px){#tabs{position:static;flex-wrap:wrap;overflow:visible;padding-block:16px}#tabs button{min-height:42px;padding:0 13px;font-size:14px}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:48px}article{grid-row:auto;grid-template-rows:none}}
@@ -34,19 +34,19 @@ footer{padding:26px var(--pad) 48px;color:var(--soft);font-size:14px}footer p{ma
 <main id="list"></main>
 <footer><p>Kích thước ước lượng từ video bàn giao rồi quy về tổng 70 m². Cần đo lại tại nhà trước khi đặt đồ hoặc thi công.</p></footer>
 <script>
-const VIEWS=[['all','Toàn cảnh'],['plan','Mặt bằng'],['living','Phòng khách'],['kitchen','Bếp'],['master','Phòng vợ chồng'],['kids','Phòng các bé'],['book','Kệ sách'],['entry','Tủ đa năng'],['extra','Điểm riêng']];
+const VIEWS=[['all','Toàn cảnh'],['plan','Mặt bằng'],['living','Phòng khách'],['kitchen','Bếp'],['master','Phòng vợ chồng'],['kids','Phòng các bé'],['book','Kệ sách'],['entry','Tủ đa năng'],['altar','Bàn thờ'],['extra','Điểm riêng']];
 const C=[
-{d:'thiet-ke-3d',n:'Concept 1: ba phòng ngủ',c:'#4a6a62',t:'Gỗ sồi, tường trắng, xanh lục đậm. Mỗi bé có phòng riêng.',
+{d:'thiet-ke-3d',n:'Concept 1: ba phòng ngủ',c:'#80673c',t:'Gỗ sồi, tường trắng, vàng đất. Mỗi bé có phòng riêng.',
  im:{kids:['phong-ngu-2','Phòng ngủ 2, một trong hai phòng của bé'],book:['ban-an','Kệ sách cạnh bàn ăn'],extra:['phong-ngu-3','Phòng ngủ 3, giường bục có ngăn kéo']},
- f:['3','Bếp mở 7,6 m²','1,3 m và tủ ngăn kéo thấp','Mỗi bé một phòng','Rộng 74 cm, kịch trần','Sát trần, 18 đôi giày, kèm gương đứng','Không có góc riêng','Không có','Gỗ vân sồi, len gạch xám ấm cao 30 cm','9,6 m vách kín','Hai bé cần phòng riêng ngay']},
-{d:'thiet-ke-3d-concept-2',n:'Concept 2: phòng đa năng',c:'#6d5a4c',t:'Gỗ óc chó, be, kính khung đen. Phòng thứ ba để làm việc và đón khách.',
+ f:['3','Bếp mở 7,6 m²','1,3 m và tủ ngăn kéo thấp','Mỗi bé một phòng','Rộng 74 cm, kịch trần','Sát trần, 18 đôi giày, kèm gương đứng','Không có góc riêng','Không có','Gỗ vân sồi, len gạch xám ấm cao 30 cm','Tốt, trừ hướng bếp','9,6 m vách kín','Hai bé cần phòng riêng ngay']},
+{d:'thiet-ke-3d-concept-2',n:'Concept 2: phòng đa năng',c:'#6d5a4c',t:'Gỗ óc chó, be, khung vàng đồng. Phòng thứ ba để làm việc và đón khách.',
  im:{kids:['phong-hai-be','Hai bé chung phòng, giường tầng'],book:['ban-an','Kệ sách cạnh ban công'],extra:['phong-da-nang','Phòng đa năng vách kính']},
- f:['2, thêm phòng đa năng','Bếp mở 7,6 m²','Khoảng 2,2 m','Chung phòng, giường tầng','Rộng 1,1 m, kịch trần','Sát trần, 18 đôi giày, kèm gương đứng','Trong phòng đa năng','Giường ban ngày','Gỗ vân óc chó sáng, len gạch be cao 30 cm','5,7 m kín, 3,9 m kính','Bố mẹ làm việc ở nhà, hay có khách ngủ lại']},
-{d:'thiet-ke-3d-concept-3',n:'Concept 3: bếp riêng',c:'#557a94',t:'Tần bì nhạt, trắng sữa, xanh khói. Tủ áo lớn và bàn trang điểm trong phòng vợ chồng.',
+ f:['2, thêm phòng đa năng','Bếp mở 7,6 m²','Khoảng 2,2 m','Chung phòng, giường tầng','Rộng 1,1 m, kịch trần','Sát trần, 18 đôi giày, kèm gương đứng','Trong phòng đa năng','Giường ban ngày','Gỗ vân óc chó sáng, len gạch be cao 30 cm','Khá, bếp chưa đúng hướng, bàn thờ sát sofa','5,7 m kín, 3,9 m kính','Bố mẹ làm việc ở nhà, hay có khách ngủ lại']},
+{d:'thiet-ke-3d-concept-3',n:'Concept 3: bếp riêng',c:'#7c796f',t:'Tần bì nhạt, trắng sữa, vàng nhạt. Tủ áo lớn và bàn trang điểm trong phòng vợ chồng.',
  im:{kids:['phong-hai-be','Hai bé chung phòng, hai giường thấp'],book:['goc-lam-viec','Kệ sách nối liền góc làm việc'],extra:['tu-ao-phong-chinh','Tủ áo kín tường quanh cửa WC']},
- f:['2','Bếp riêng 14,3 m², ăn trong bếp','Khoảng 3 m, thêm khoang trên cửa','Chung phòng, hai giường thấp','Rộng 65 cm, thêm kệ trên bàn làm việc','Sát trần, 18 đôi giày, kèm gương đứng','Bàn ở lối vào','Không có','Gỗ vân tần bì, len gạch xanh xám cao 30 cm','5,7 m kín, 3 m vách bếp kính','Nấu ăn nhiều, vợ chồng cần tủ áo lớn']}];
-const COM={all:['toan-canh.webp','Toàn cảnh nhìn từ trên'],plan:['mat-bang.webp','Mặt bằng, cửa chính ở phía trên'],living:['phong-khach','Phòng khách'],kitchen:['bep','Khu bếp'],master:['phong-ngu-chinh','Phòng ngủ vợ chồng'],entry:['loi-vao','Tủ đa năng và gương đứng cạnh cửa chính']};
-const K=['Phòng ngủ','Bếp','Tủ áo vợ chồng','Hai bé','Kệ sách','Tủ đa năng','Chỗ làm việc','Khách ngủ lại','Sàn, chân tường','Vách mới','Hợp khi'];
+ f:['2','Bếp riêng 14,3 m², ăn trong bếp','Khoảng 3 m, thêm khoang trên cửa','Chung phòng, hai giường thấp','Rộng 65 cm, thêm kệ trên bàn làm việc','Sát trần, 18 đôi giày, kèm gương đứng','Bàn ở lối vào','Không có','Gỗ vân tần bì, len gạch xám ấm nhạt cao 30 cm','Hợp nhất, bếp cũng đúng hướng','5,7 m kín, 3 m vách bếp kính','Nấu ăn nhiều, vợ chồng cần tủ áo lớn']}];
+const COM={all:['toan-canh.webp','Toàn cảnh nhìn từ trên'],plan:['mat-bang.webp','Mặt bằng, cửa chính ở phía trên'],living:['phong-khach','Phòng khách'],kitchen:['bep','Khu bếp'],master:['phong-ngu-chinh','Phòng ngủ vợ chồng'],altar:['ban-tho','Bàn thờ Thần Tài, Ông Địa cạnh lối vào'],entry:['loi-vao','Tủ đa năng và gương đứng cạnh cửa chính']};
+const K=['Phòng ngủ','Bếp','Tủ áo vợ chồng','Hai bé','Kệ sách','Tủ đa năng','Chỗ làm việc','Khách ngủ lại','Sàn, chân tường','Phong thuỷ','Vách mới','Hợp khi'];
 const $=i=>document.getElementById(i);
 $('list').innerHTML=C.map((c,i)=>`<article><a class="im" href="${c.d}/" style="--c:${c.c}" aria-label="Xem ${c.n}"><img alt=""></a><p class="cap"></p><div class="nm"><h2>${c.n}</h2><p>${c.t}</p></div><dl>${K.map((k,j)=>`<div><dt>${k}</dt><dd>${c.f[j]}</dd></div>`).join('')}</dl><a class="go" href="${c.d}/">Xem concept ${i+1}</a></article>`).join('');
 $('tabs').innerHTML=VIEWS.map(v=>`<button data-k="${v[0]}">${v[1]}</button>`).join('');

@@ -9,18 +9,18 @@
     white: { c: '#f6f5f2', r: .45 }, offwhite: { c: '#e9e4da', r: .6 }, graph: { c: '#3a3f42', r: .5 }, black: { c: '#17191a', r: .35 },
     granite: { c: '#111314', r: .12 }, steel: { c: '#b9bdc0', r: .28, k: .9 }, brass: { c: '#c39a55', r: .3, k: .9 }, ceramic: { c: '#ffffff', r: .12 },
     glass: { c: '#dcecee', r: .03, a: .16 }, frost: { c: '#c8d8d6', r: .5, a: .55 }, mirror: { c: '#e6ecee', r: .02, k: 1 }, splash: { c: '#c3cacb', r: .12 },
-    screen: { c: '#0b0d0f', r: .12 }, skirt: { c: '#c4b196', r: .3, tex: 'stone' }, skirtJ: { c: '#a08d73', r: .8 }, bevel: { c: '#f4f8f8', r: .05, k: 1 }, alu: { c: '#fafafa', r: .35 },
+    screen: { c: '#0b0d0f', r: .12 }, skirt: { c: '#c4b196', r: .3, tex: 'stone' }, skirtJ: { c: '#a08d73', r: .8 }, ochreA: { c: '#d8b56a', r: .5 }, butterA: { c: '#e8b93a', r: .55 }, bevel: { c: '#f4f8f8', r: .05, k: 1 }, alu: { c: '#fafafa', r: .35 },
     linen: { c: '#f4f0e8', r: .95, tex: 'fab' }, sheer: { c: '#ffffff', r: .9, a: .55 }, rug: { c: '#ddd5c6', r: 1, tex: 'fab' }, sofa: { c: '#c9c3b7', r: .95, tex: 'fab' },
-    petrol: { c: '#34625c', r: .85, tex: 'fab' }, petrolP: { c: '#3f6f68', r: .6 }, coral: { c: '#e5694a', r: .85, tex: 'fab' },
+    petrol: { c: '#b59c6e', r: .85, tex: 'fab' }, petrolP: { c: '#3f6f68', r: .6 }, coral: { c: '#e0bd6c', r: .85, tex: 'fab' },
     pink: { c: '#e3aaa2', r: .9, tex: 'fab' }, pinkP: { c: '#ecc6bd', r: .7 }, pinkDeep: { c: '#d08f84', r: .85, tex: 'fab' },
     blue: { c: '#2f6695', r: .85, tex: 'fab' }, blueP: { c: '#a9c8dc', r: .7 }, yellow: { c: '#f0b429', r: .7 }, 
     leaf: { c: '#4c7f43', r: .7 }, leaf2: { c: '#6b9a4f', r: .7 }, pot: { c: '#d9d4ca', r: .8 }, soil: { c: '#4a3a2c', r: 1 },
     led: { c: '#ffe3b8', r: 1, e: 5 }, lamp: { c: '#fff1da', r: 1, e: 3 }, red: { c: '#c4342b', r: .4 },
     walnut: { c: '#7b553b', r: .45, tex: 'oak' }, ashwood: { c: '#c9a987', r: .5, tex: 'oak' }, floorW: { c: '#a98767', r: .45, tex: 'plank' }, trav: { c: '#d8c9b3', r: .5, tex: 'stone' }, greige: { c: '#d6cbbd', r: .55 }, taupeP: { c: '#b9ab9b', r: .55 },
-    taupe: { c: '#a89a8b', r: .95, tex: 'fab' }, cream: { c: '#eee6d8', r: .95, tex: 'fab' }, boucle: { c: '#ece3d5', r: 1, tex: 'fab' }, cognac: { c: '#94603f', r: .55, tex: 'fab' }, cognacP: { c: '#94603f', r: .5 }, rugD: { c: '#8d8378', r: 1, tex: 'fab' },
-    sage: { c: '#a3b096', r: .7 }, sageF: { c: '#9aa98c', r: .9, tex: 'fab' }, ochre: { c: '#d3a04a', r: .9, tex: 'fab' }, ochreP: { c: '#d3a04a', r: .7 }, olive: { c: '#6d6f4e', r: .85 }, olive2: { c: '#6d6f4e', r: .85, tex: 'fab' }, oliveF: { c: '#77785a', r: .95, tex: 'fab' },
-    smoke: { c: '#4a3a30', r: .06, a: .5 }, clear: { c: '#e8efee', r: .03, a: .1 }, art1: { c: '#e8d9c0', r: .8 },
-    book1: { c: '#c65a43', r: .8 }, book2: { c: '#2f6695', r: .8 }, book3: { c: '#e0b04a', r: .8 }, book4: { c: '#eee8dc', r: .8 }
+    taupe: { c: '#a89a8b', r: .95, tex: 'fab' }, cream: { c: '#eee6d8', r: .95, tex: 'fab' }, boucle: { c: '#ece3d5', r: 1, tex: 'fab' }, cognac: { c: '#ad8455', r: .55, tex: 'fab' }, cognacP: { c: '#ad8455', r: .5 }, rugD: { c: '#8d8378', r: 1, tex: 'fab' },
+    sage: { c: '#a3b096', r: .7 }, sageF: { c: '#9aa98c', r: .9, tex: 'fab' }, ochre: { c: '#dcb566', r: .9, tex: 'fab' }, ochreP: { c: '#dcb566', r: .7 }, olive: { c: '#9b8f75', r: .85 }, olive2: { c: '#c9a65c', r: .85, tex: 'fab' }, oliveF: { c: '#b3a78f', r: .95, tex: 'fab' },
+    smoke: { c: '#4a3a30', r: .45, a: .62 }, champ: { c: '#96805c', r: .35, k: .8 }, clear: { c: '#e8efee', r: .03, a: .1 }, art1: { c: '#e8d9c0', r: .8 },
+    book1: { c: '#b88d5a', r: .8 }, book2: { c: '#8f9c9f', r: .8 }, book3: { c: '#e0b04a', r: .8 }, book4: { c: '#eee8dc', r: .8 }
   };
 
   // ---- Tường. ex = tường có sẵn thấy trong video, new = vách nhẹ xây thêm
@@ -126,6 +126,22 @@
     const chairD = (x, y, dir, m) => { const c = Math.cos(dir), s = Math.sin(dir); [[-.18, -.18], [.18, -.18], [-.18, .18], [.18, .18]].forEach(q => C(x + q[0], y + q[1], 0, .43, .014, 'oakDark')); B(x - .22, y - .22, .42, x + .22, y + .22, .48, m, .025); const bx = x - c * .2, by = y - s * .2; Math.abs(c) > .5 ? B(bx - .02, by - .21, .56, bx + .02, by + .21, .82, m, .02) : B(bx - .21, by - .02, .56, bx + .21, by + .02, .82, m, .02); [-.18, .18].forEach(q => Math.abs(c) > .5 ? C(bx, by + q, .42, .8, .012, 'oakDark') : C(bx + q, by, .42, .8, .012, 'oakDark')); };
     const chairO = (x, y, f, m) => { C(x, y, .05, .42, .025, 'graph'); C(x, y, .02, .06, .2, 'graph'); B(x - .22, y - .22, .42, x + .22, y + .22, .5, m, .03); B(x - .2, y - f * .22 - .025, .55, x + .2, y - f * .22 + .025, .95, m, .025); B(x - .025, y - f * .22 - .02, .4, x + .025, y - f * .22 + .02, .6, 'graph'); };
 
+    // Ghế quay mặt theo trục x: f = 1 nhìn Đông Bắc, f = -1 nhìn Tây Nam
+    const chairX = (x, y, f, m) => { C(x, y, .05, .42, .025, 'graph'); C(x, y, .02, .06, .2, 'graph'); B(x - .22, y - .22, .42, x + .22, y + .22, .5, m, .03); B(x - f * .22 - .025, y - .2, .55, x - f * .22 + .025, y + .2, .92, m, .025); B(x - f * .22 - .02, y - .025, .4, x - f * .22 + .02, y + .025, .6, 'graph'); };
+    // Bàn thờ Thần Tài, Ông Địa: đặt sát sàn, lưng tựa vách Đông Bắc, mặt quay Tây Nam
+    const altar = (y0, w, m) => {
+      const x0 = 5.32, x1 = 5.735, y1 = y0 + w, ym = (y0 + y1) / 2;
+      B(x0 - .02, y0 - .015, 0, x1, y1 + .015, .08, m, .006); B(x0, y0, .08, x1, y1, .1, m); [y0, y1 - .018].forEach(y => B(x0, y, .1, x1, y + .018, .66, m)); B(x1 - .015, y0 + .018, .1, x1, y1 - .018, .66, 'ochreA'); B(x0 - .02, y0 - .015, .66, x1, y1 + .015, .69, m, .006);
+      B(x0, y0 + .018, .61, x0 + .014, y1 - .018, .66, 'brass'); [y0, y1 - .018].forEach(y => B(x0 - .004, y, .1, x0, y + .018, .61, 'brass')); B(x0 + .03, y0 + .03, .652, x0 + .05, y1 - .03, .66, 'led'); [y0 + .045, y1 - .045].forEach(y => S(x0 + .07, y, .63, .014, .014, .014, 'lamp'));
+      B(5.58, y0 + .018, .1, x1 - .015, y1 - .018, .19, m); B(x1 - .025, ym - .055, .3, x1 - .015, ym + .055, .58, 'white'); B(x1 - .03, ym - .04, .33, x1 - .025, ym + .04, .55, 'brass');
+      [[ym - w * .27, 1], [ym + w * .27, 0]].forEach(([y, t]) => { C(5.65, y, .19, .31, .055, t ? 'butterA' : 'white', .035); S(5.63, y, .235, .05, .05, .04, t ? 'butterA' : 'white'); S(5.65, y, .345, .03, .03, .036, 'ceramic'); C(5.65, y, .365, .39, t ? .042 : .034, t ? 'brass' : 'graph', t ? .02 : .028); });
+      [-.035, 0, .035].forEach(d => C(5.62, ym + d, .19, .235, .015, 'ceramic', .017)); C(5.5, ym, .1, .165, .035, 'ceramic', .048); [-.012, 0, .012].forEach(d => C(5.5 + d, ym + d * .6, .165, .3, .0022, 'brass'));
+      [[0, 0], [-.032, 0], [.032, 0], [0, -.032], [0, .032]].forEach(q => C(5.42 + q[0], ym + q[1], .1, .12, .011, 'ceramic', .013));
+      C(5.46, y0 + .09, .1, .115, .05, 'ceramic', .062); [[0, 0], [.03, .02], [-.01, -.032]].forEach(q => S(5.46 + q[0], y0 + .09 + q[1], .135, .025, .025, .025, 'butterA')); S(5.46, y0 + .09, .165, .024, .024, .024, 'butterA');
+      C(5.46, y1 - .09, .1, .2, .02, 'ceramic', .026); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .012 + i % 3 * .014; C(5.46 + Math.cos(a) * r, y1 - .09 + Math.sin(a) * r, .2, .27 + i % 4 * .018, .0025, 'leaf'); S(5.46 + Math.cos(a) * r * 1.4, y1 - .09 + Math.sin(a) * r * 1.4, .275 + i % 4 * .018, .016, .016, .014, 'butterA'); }
+      C(5.36, ym, .1, .122, .03, 'ceramic', .042); S(5.37, y0 + .08, .12, .026, .022, .018, 'brass');
+    };
+
     // ---- Phòng ngủ chính
     g = 'master';
     // Cửa trượt ốp trong phòng
@@ -139,7 +155,7 @@
     B(1.76, 2.76, 0, 3.04, 3.3, .08, 'black'); B(1.76, 2.76, .08, 3.04, 2.79, 2.55, 'walnut'); [1.76, 2.385, 3.02].forEach(x => B(x, 2.76, .08, x + .02, 3.3, 2.55, 'walnut')); [.08, .75, 1.15, 2.1, 2.53].forEach(z => B(1.78, 2.78, z, 3.02, 3.28, z + .02, 'walnut')); [2.08, 2.51].forEach(z => B(1.8, 3.22, z, 3.0, 3.235, z + .012, 'led')); for (let i = 0; i < 9; i++) { B(1.86 + i * .055, 2.85, 1.3, 1.885 + i * .055, 3.2, 2.0, ['cream', 'taupe', 'black', 'cognac'][i % 4], .008); B(2.48 + i * .055, 2.85, 1.3 + (i % 2) * .1, 2.505 + i * .055, 3.2, 2.0, ['white', 'taupe', 'olive', 'cream'][i % 4], .008); } [[1.765, 2.4], [2.405, 3.035]].forEach(q => { B(q[0], 3.31, .09, q[1], 3.318, 2.54, 'smoke'); [q[0], q[1] - .02].forEach(x => B(x, 3.3, .09, x + .02, 3.325, 2.54, 'black')); [.09, 2.52].forEach(z => B(q[0], 3.3, z, q[1], 3.325, z + .02, 'black')); });
     // Bàn làm việc dưới cửa sổ và tủ cao cạnh hốc
     B(.09, 6.42, .72, 2.38, 6.92, .76, 'walnut', .006); B(.1, 6.46, 0, .5, 6.9, .72, 'greige', .004); [.05, .28, .51].forEach(z => B(.11, 6.445, z, .49, 6.462, z + .2, 'walnut', .003)); chairO(1.45, 6.28, 1, 'cognac'); B(1.2, 6.55, .76, 1.6, 6.82, .775, 'graph'); C(2.05, 6.75, .76, .78, .07, 'black'); C(2.05, 6.75, .78, 1.12, .008, 'black'); C(1.97, 6.7, 1.08, 1.18, .07, 'black', .035); S(1.97, 6.7, 1.09, .035, .035, .03, 'lamp'); C(.75, 6.8, .76, .92, .04, 'trav'); 
-    B(2.45, 5.95, 0, 3.02, 6.92, 2.55, 'greige'); [5.96, 6.44].forEach(y => { B(2.432, y, .06, 2.45, y + .47, 2.53, 'greige', .003); }); B(2.42, 6.4, .95, 2.434, 6.42, 1.35, 'brass'); B(2.42, 6.45, .95, 2.434, 6.47, 1.35, 'brass');
+    B(2.45, 5.95, 0, 3.02, 6.92, 2.55, 'greige'); B(2.432, 5.96, .06, 2.45, 6.43, 2.53, 'greige', .003); B(2.432, 6.44, .79, 2.45, 6.91, 2.53, 'greige', .003); B(2.436, 6.44, .06, 2.45, 6.91, .78, 'greige'); B(2.42, 6.4, .95, 2.434, 6.42, 1.35, 'brass'); B(2.42, 6.45, .95, 2.434, 6.47, 1.35, 'brass');
     curtain(.45, 2.25, 6.87, 'taupe', .78); hi(() => B(.7, 2.761, 2.3, 1.6, 2.98, 2.58, 'white', .04));
 
     // ---- Phòng hai bé: giường tầng, bàn đôi, góc đọc trong hốc cửa sổ
@@ -152,34 +168,39 @@
     hi(() => { B(7.8, .085, .98, 9.6, .1, 1.0, 'led'); B(9.0, .09, 1.95, 9.6, .25, 1.98, 'ashwood'); books(9.05, .1, 1.98, 8); B(5.86, .078, .05, 7.0, .085, 1.35, 'sage'); });
     B(5.92, .09, 0, 6.95, .42, .62, 'white', .006); [0, 1, 2].forEach(i => [.05, .34].forEach((z, j) => B(5.935 + i * .34, .415, z, 6.255 + i * .34, .435, z + .26, ['sage', 'white', 'ochreP'][(i + j) % 3], .005))); B(5.92, .09, .62, 6.95, .43, .645, 'ashwood'); books(6.0, .14, .645, 8); S(6.65, .26, .75, .1, .1, .1, 'ochreP');
     ward(5.98, 2.08, 7.5, 2.645, 4, -1, 'greige', 2.55);
-    B(7.56, 2.1, .7, 9.66, 2.645, .735, 'ashwood', .005); [7.57, 8.45, 9.32].forEach((x, i) => B(x, 2.14, 0, x + .33, 2.63, .7, i === 1 ? 'sage' : 'white', .004)); [8.18, 9.05].forEach((x, i) => { chairO(x, 1.86, -1, i ? 'ochre' : 'sageF'); B(x - .15, 2.22, .735, x + .15, 2.42, .75, i ? 'book4' : 'graph'); C(x + .24, 2.54, .735, 1.08, .008, 'black'); C(x + .17, 2.49, 1.04, 1.13, .055, i ? 'ochreP' : 'sage', .03); S(x + .17, 2.49, 1.05, .032, .032, .03, 'lamp'); });
+    // Bệ đọc sách thay chỗ bàn học cũ
+    B(7.56, 2.12, 0, 9.66, 2.645, .4, 'ashwood', .006); [7.57, 8.27, 8.97].forEach(x => B(x, 2.102, .05, x + .68, 2.122, .37, 'white', .004)); B(7.57, 2.12, .4, 9.65, 2.63, .5, 'cream', .04); B(7.62, 2.42, .5, 8.1, 2.62, .86, 'sageF', .07); B(9.15, 2.42, .5, 9.62, 2.62, .86, 'ochre', .07);
     hi(() => { [1.38, 1.76].forEach(z => B(7.58, 2.42, z, 9.64, 2.645, z + .028, 'ashwood')); books(7.7, 2.45, 1.408, 14); books(8.8, 2.45, 1.408, 10); books(8.2, 2.45, 1.788, 12); B(9.3, 2.45, 1.788, 9.55, 2.6, 1.96, 'sage', .02); plant(7.85, 2.53, 1.788, .5); });
-    B(9.89, 1.19, 0, 10.61, 2.61, .4, 'ashwood', .006); [1.2, 1.67, 2.14].forEach(y => B(9.872, y, .05, 9.892, y + .455, .37, 'white', .004)); B(9.89, 1.2, .4, 10.6, 2.6, .5, 'sageF', .04); B(10.35, 1.25, .5, 10.58, 1.75, .88, 'ochre', .07); B(9.95, 1.22, .5, 10.35, 1.42, .84, 'cream', .07); hi(() => { [1.4, 1.75].forEach(z => { B(10.44, 1.2, z, 10.62, 2.05, z + .025, 'ashwood'); books(10.46, 1.3, z + .025, 11, true); }); drape(9.86, 9.95, 2.57, .55, CEIL - .06, 'sageF'); drape(10.52, 10.61, 2.57, .55, CEIL - .06, 'sageF'); });
+    // Bàn học đôi trong hốc cửa sổ, cả hai bé nhìn về Đông Bắc
+    B(10.12, 1.2, .7, 10.62, 2.61, .735, 'ashwood', .005); [[1.21, 1.235], [1.75, 2.06], [2.575, 2.6]].forEach((q, i) => B(10.15, q[0], 0, 10.61, q[1], .7, i === 1 ? 'white' : 'ashwood', .004)); [.05, .37].forEach((z, i) => B(10.132, 1.76, z, 10.15, 2.05, z + .3, i ? 'ochreP' : 'sage', .003)); chairX(9.92, 1.48, 1, 'sageF'); chairX(9.92, 2.32, 1, 'ochre');
+    [[1.48, 'graph', 'sage'], [2.32, 'book4', 'ochreP']].forEach(q => { B(10.22, q[0] - .15, .735, 10.42, q[0] + .15, .75, q[1]); C(10.55, q[0] + .16, .735, 1.08, .008, 'black'); C(10.5, q[0] + .12, 1.04, 1.13, .055, q[2], .03); S(10.5, q[0] + .12, 1.05, .032, .032, .03, 'lamp'); });
+    hi(() => { [1.4, 1.75].forEach(z => { B(10.44, 1.2, z, 10.62, 2.05, z + .025, 'ashwood'); books(10.46, 1.3, z + .025, 11, true); }); drape(9.86, 9.95, 2.57, .55, CEIL - .06, 'sageF'); drape(10.52, 10.61, 2.57, .55, CEIL - .06, 'sageF'); });
     C(8.3, 1.62, .013, .024, .4, 'cream'); hi(() => { B(5.86, 1.95, 2.3, 5.95, 2.05, 2.4, 'white'); C(7.6, 1.5, 2.25, CEIL, .004, 'black'); S(7.6, 1.5, 2.16, .17, .17, .14, 'lamp'); B(6.1, .076, 2.32, 6.95, .3, 2.6, 'white', .04); });
 
-    // ---- Phòng đa năng: vách kính khung đen, giường ban ngày, bàn dài
+    // ---- Phòng đa năng: vách kính khung vàng đồng, giường ban ngày, bàn dài
     g = 'gpart';
     const gh = H - .001, gz = Math.min(2.2, H);
-    const GP = (ver, k, s, e, n, off, nob) => { const p = (a, b, z0, z1, m, t) => ver ? B(k - t + off, a, z0, k + t + off, b, z1, m) : B(a, k - t + off, z0, b, k + t + off, z1, m), w = (e - s) / n; for (let i = 0; i <= n; i++) p(s + i * w - .014, s + i * w + .014, 0, nob ? gz : gh, 'black', .018); [0, .72, 1.46, 2.17].forEach(z => z + .025 < gh && (!nob || z < 2.2) && p(s, e, z, z + .028, 'black', .016)); if (!nob && !cut) p(s, e, gh - .03, gh, 'black', .02); p(s, e, .02, nob ? gz - .02 : gh, 'clear', .003); };
-    GP(true, 5.8, 4.66, 5.52, 2, 0); GP(false, 4.6, 5.86, 6.72, 2, 0); GP(false, 4.6, 7.62, 8.51, 2, 0); GP(false, 4.6, 7.6, 8.48, 2, .06, true); hi(() => { B(6.72, 4.57, 2.17, 7.62, 4.63, 2.2, 'black'); B(6.72, 4.597, 2.2, 7.62, 4.603, CEIL, 'clear'); }); B(5.74, 4.54, 0, 5.86, 4.66, gh, 'black');
-    if (cut) { B(5.78, 4.66, H, 5.82, 5.52, H + .014, 'black'); B(5.86, 4.58, H, 6.72, 4.62, H + .014, 'black'); B(7.62, 4.58, H, 8.51, 4.62, H + .014, 'black'); }
+    const GP = (ver, k, s, e, n, off, nob) => { const p = (a, b, z0, z1, m, t) => ver ? B(k - t + off, a, z0, k + t + off, b, z1, m) : B(a, k - t + off, z0, b, k + t + off, z1, m), w = (e - s) / n; for (let i = 0; i <= n; i++) p(s + i * w - .014, s + i * w + .014, 0, nob ? gz : gh, 'champ', .018); [0, .72, 1.46, 2.17].forEach(z => z + .025 < gh && (!nob || z < 2.2) && p(s, e, z, z + .028, 'champ', .016)); if (!nob && !cut) p(s, e, gh - .03, gh, 'champ', .02); p(s, e, .02, nob ? gz - .02 : gh, 'clear', .003); };
+    GP(true, 5.8, 4.66, 5.52, 2, 0); GP(false, 4.6, 5.86, 6.72, 2, 0); GP(false, 4.6, 7.62, 8.51, 2, 0); GP(false, 4.6, 7.6, 8.48, 2, .06, true); hi(() => { B(6.72, 4.57, 2.17, 7.62, 4.63, 2.2, 'champ'); B(6.72, 4.597, 2.2, 7.62, 4.603, CEIL, 'clear'); }); B(5.74, 4.54, 0, 5.86, 4.66, gh, 'champ');
+    if (cut) { B(5.78, 4.66, H, 5.82, 5.52, H + .014, 'champ'); B(5.86, 4.58, H, 6.72, 4.62, H + .014, 'champ'); B(7.62, 4.58, H, 8.51, 4.62, H + .014, 'champ'); }
     g = 'flex';
     hi(() => { drape(5.9, 6.12, 4.72, .05, CEIL - .05, 'cream'); B(5.86, 4.69, CEIL - .05, 8.5, 4.75, CEIL - .02, 'white'); });
     B(7.56, 4.9, .05, 8.51, 6.91, .3, 'walnut', .01); [4.92, 5.92].forEach(y => B(7.542, y, .07, 7.562, y + .97, .28, 'walnut', .004)); B(7.58, 4.92, .3, 8.5, 6.9, .48, 'oliveF', .05); [4.95, 5.62, 6.29].forEach((y, i) => B(8.28, y, .46, 8.5, y + .6, .88, i === 1 ? 'cream' : 'oliveF', .08)); B(8.05, 6.45, .48, 8.3, 6.86, .82, 'cognac', .07); B(7.6, 5.5, .47, 8.2, 5.95, .5, 'cream', .012);
     hi(() => { B(8.16, 4.9, 1.75, 8.522, 6.91, 2.5, 'greige'); [4.905, 5.575, 6.245].forEach(y => B(8.142, y, 1.755, 8.16, y + .66, 2.495, 'greige', .003)); B(8.2, 4.92, 1.742, 8.22, 6.9, 1.75, 'led'); B(8.5, 4.9, .9, 8.52, 6.91, 1.74, 'walnut'); });
-    B(5.88, 6.4, .71, 7.46, 6.92, .75, 'walnut', .005); B(5.9, 6.44, 0, 6.28, 6.9, .71, 'greige', .004); [.05, .37].forEach(z => B(5.91, 6.424, z, 6.27, 6.442, z + .3, 'walnut', .003)); B(7.42, 6.44, 0, 7.45, 6.9, .71, 'black'); chairO(6.85, 6.18, 1, 'cognac'); B(6.55, 6.78, .75, 7.15, 6.82, 1.12, 'screen', .005); B(6.8, 6.7, .75, 6.9, 6.86, .76, 'black'); B(6.65, 6.5, .75, 7.05, 6.62, .765, 'graph'); C(6.15, 6.75, .75, .84, .035, 'trav');
-    B(5.87, 5.72, 0, 6.15, 6.36, .75, 'walnut', .006); [.05, .4].forEach(z => B(6.145, 5.735, z, 6.162, 6.345, z + .32, 'greige', .004)); plant(6.0, 6.18, .75, .6); hi(() => { [1.25, 1.6].forEach(z => B(5.88, 5.8, z, 6.08, 6.36, z + .025, 'walnut')); books(5.9, 5.85, 1.275, 9, true); books(5.9, 6.0, 1.625, 8, true); B(5.95, 5.8, 2.3, 6.17, 6.65, 2.58, 'white', .04); C(6.9, 5.6, 2.2, CEIL, .004, 'black'); C(6.9, 5.6, 2.08, 2.2, .2, 'black', .06); S(6.9, 5.6, 2.09, .06, .06, .05, 'lamp'); });
+    // Bàn làm việc tựa vách Tây Nam, lưng người ngồi hướng về tường đặc
+    B(5.925, 5.5, .71, 6.46, 6.92, .75, 'walnut', .005); B(5.87, 5.83, .71, 5.93, 6.92, .75, 'walnut'); B(5.94, 6.53, 0, 6.42, 6.9, .71, 'greige', .004); [.05, .37].forEach(z => B(6.42, 6.54, z, 6.438, 6.89, z + .3, 'walnut', .003)); B(5.94, 5.52, 0, 6.42, 5.55, .71, 'champ'); chairX(6.74, 6.05, -1, 'cognac'); B(6.0, 5.75, .75, 6.04, 6.35, 1.12, 'screen', .005); B(5.96, 6.0, .75, 6.12, 6.1, .76, 'black'); B(6.2, 5.85, .75, 6.32, 6.25, .765, 'graph'); C(6.15, 6.72, .75, .84, .035, 'trav');
+    B(6.64, 6.6, 0, 7.46, 6.92, .7, 'walnut', .006); [6.65, 7.055].forEach(x => B(x, 6.584, .05, x + .395, 6.602, .67, 'greige', .004)); plant(7.24, 6.76, .7, .6); hi(() => { [1.25, 1.6].forEach(z => B(5.88, 5.8, z, 6.08, 6.36, z + .025, 'walnut')); books(5.9, 5.85, 1.275, 9, true); books(5.9, 6.0, 1.625, 8, true); B(5.95, 5.8, 2.3, 6.17, 6.65, 2.58, 'white', .04); C(6.9, 5.6, 2.2, CEIL, .004, 'black'); C(6.9, 5.6, 2.08, 2.2, .2, 'black', .06); S(6.9, 5.6, 2.09, .06, .06, .05, 'lamp'); });
     C(6.85, 5.55, .013, .024, .55, 'rugD'); curtain(6.38, 7.5, 6.87, 'cream', .78);
 
     // ---- Khách: tường TV đúng bức có ổ điện và dây chờ
     g = 'living';
     B(3.155, .93, 0, 3.175, 3.36, Math.min(CEIL, H), 'trav'); hi(() => { [1.74, 2.55].forEach(y => B(3.174, y, 0, 3.177, y + .004, CEIL, 'taupe')); B(3.16, .915, .02, 3.18, .93, CEIL, 'led'); });
-    B(3.175, .98, .2, 3.47, 3.3, .46, 'walnut', .006); [1.565, 2.145, 2.72].forEach(y => B(3.468, y, .21, 3.473, y + .004, .45, 'black')); B(3.2, 1.0, .185, 3.4, 3.28, .198, 'led'); B(3.18, 1.75, .85, 3.215, 2.98, 1.55, 'screen', .006); C(3.32, 1.25, .46, .7, .06, 'black', .04); C(3.32, 1.42, .46, .58, .05, 'trav'); books(3.26, 3.02, .46, 6, true, .15);
+    B(3.175, .98, .2, 3.47, 3.3, .46, 'walnut', .006); [1.565, 2.145, 2.72].forEach(y => B(3.468, y, .21, 3.473, y + .004, .45, 'black')); B(3.2, 1.0, .185, 3.4, 3.28, .198, 'led'); B(3.18, 2.05, .85, 3.215, 3.28, 1.55, 'screen', .006); C(3.32, 1.25, .46, .7, .06, 'black', .04); C(3.32, 1.42, .46, .58, .05, 'trav'); books(3.26, 1.62, .46, 6, true, .15);
     // Sofa bo tròn
-    B(4.92, 1.86, .06, 5.7, 3.56, .3, 'boucle', .1); B(5.42, 1.8, .14, 5.73, 3.62, .78, 'boucle', .15); [1.8, 3.36].forEach(y => B(4.86, y, .06, 5.72, y + .26, .58, 'boucle', .12)); [2.03, 2.71].forEach(y => B(4.86, y, .26, 5.5, y + .67, .47, 'boucle', .09)); B(5.24, 2.08, .46, 5.45, 2.5, .84, 'cognac', .08); B(5.24, 2.92, .46, 5.45, 3.33, .8, 'olive2', .08); 
-    B(3.85, 1.55, .001, 5.35, 3.85, .014, 'rugD'); C(4.52, 2.55, .34, .4, .24, 'trav'); C(4.52, 2.55, .015, .34, .11, 'trav', .15); C(4.42, 2.98, .44, .46, .17, 'black'); C(4.42, 2.98, .015, .44, .014, 'black'); B(4.44, 2.46, .4, 4.62, 2.62, .425, 'book4'); C(4.42, 2.98, .46, .54, .035, 'cognacP');
-    C(5.58, 3.76, 0, .02, .13, 'black'); C(5.58, 3.76, .02, 1.5, .01, 'black'); hi(() => S(5.58, 3.76, 1.58, .13, .13, .13, 'lamp'));
-    hi(() => { B(4.42, .9, CEIL - .03, 4.46, 5.2, CEIL - .002, 'black'); [1.4, 2.2, 3.0, 3.8].forEach(y => { C(4.44, y, CEIL - .15, CEIL - .03, .03, 'black'); C(4.44, y, CEIL - .155, CEIL - .148, .024, 'lamp'); }); B(5.725, 1.95, 1.2, 5.748, 2.6, 2.0, 'walnut'); B(5.717, 1.97, 1.22, 5.727, 2.58, 1.98, 'cream'); B(5.712, 2.08, 1.4, 5.719, 2.34, 1.82, 'cognacP'); B(5.708, 2.2, 1.32, 5.714, 2.46, 1.6, 'black'); });
+    B(4.92, 2.36, .06, 5.7, 3.62, .3, 'boucle', .1); B(5.42, 2.32, .14, 5.73, 3.66, .78, 'boucle', .14); [2.32, 3.48].forEach(y => B(4.86, y, .06, 5.72, y + .18, .58, 'boucle', .085)); [2.49, 2.99].forEach(y => B(4.86, y, .26, 5.5, y + .5, .47, 'boucle', .09)); B(5.24, 2.54, .46, 5.45, 2.9, .82, 'cognac', .08); B(5.24, 3.08, .46, 5.45, 3.44, .8, 'olive2', .08);
+    B(3.85, 1.95, .001, 5.35, 3.95, .014, 'rugD'); C(4.5, 2.9, .34, .4, .24, 'trav'); C(4.5, 2.9, .015, .34, .11, 'trav', .15); C(4.42, 3.36, .44, .46, .17, 'black'); C(4.42, 3.36, .015, .44, .014, 'black'); B(4.42, 2.81, .4, 4.6, 2.97, .425, 'book4'); C(4.42, 3.36, .46, .54, .035, 'cognacP');
+    C(5.6, 3.84, 0, .02, .13, 'black'); C(5.6, 3.84, .02, 1.5, .01, 'black'); hi(() => S(5.6, 3.84, 1.58, .13, .13, .13, 'lamp'));
+    hi(() => { B(4.42, .9, CEIL - .03, 4.46, 5.2, CEIL - .002, 'black'); [1.4, 2.2, 3.0, 3.8].forEach(y => { C(4.44, y, CEIL - .15, CEIL - .03, .03, 'black'); C(4.44, y, CEIL - .155, CEIL - .148, .024, 'lamp'); }); });
     // Tủ đa năng kín tường: hộc dép, khoang giày, hốc mở chừa tủ điện, hai tầng tủ trên
     { const m = 'walnut', t = 'trav', h = 'black', X0 = 3.93, X1 = 4.66, xm = (X0 + X1) / 2, Y = .43, T = 2.72;
       [X0, X1 - .02].forEach(x => B(x, .08, 0, x + .02, Y, T, m)); B(X0 + .02, .08, .015, X1 - .02, Y - .01, .035, t);
@@ -192,6 +213,7 @@
       hi(() => { B(X0 + .04, .3, 1.672, X1 - .04, .32, 1.68, 'led'); B(4.5, .076, 1.42, 4.57, .088, 1.54, 'white'); B(3.148, .18, 2.2, 3.154, .82, 2.34, 'graph'); [2.235, 2.27, 2.305].forEach(z => B(3.153, .19, z, 3.157, .81, z + .012, 'alu')); });
       [[4.0, 'cognac'], [4.22, 'olive2'], [4.44, 'graph']].forEach(q => [0, .085].forEach(d => { B(q[0] + d, .16, .036, q[0] + d + .072, .4, .052, q[1], .006); B(q[0] + d, .16, .052, q[0] + d + .072, .27, .085, q[1], .014); }));
       C(4.54, .3, 1.315, 1.35, .06, 'black', .08); B(4.0, .2, 1.315, 4.2, .36, 1.335, 'black', .004); } hi(() => { B(4.12, .076, 1.38, 4.45, .09, 1.6, 'splash'); B(4.88, .076, 2.22, 5.15, .13, 2.36, 'white'); });
+    altar(1.83, 0.41, 'walnut');
     // Kệ sách tựa tường trái: dưới có cánh, trên để hở
     const bookcase = (x0, y0, x1, y1, top, m, dm, back, bays) => {
       B(x0, y0, 0, x1 - .02, y1, .07, 'graph'); B(x0, y0, .07, x0 + .012, y1, top, back); [y0, y1 - .022].forEach(y => B(x0, y, .07, x1, y + .022, top, m)); const w = (y1 - y0) / bays;
@@ -237,35 +259,37 @@
   const FURN = [
     ['living', 'Vách TV ốp vân đá be', '243 × 275', 'Tấm PVC hoặc than tre vân travertine, đi dây âm'],
     ['living', 'Kệ TV treo dài', '232 × 30 × 26', 'Vân óc chó, đèn gầm, TV 55 inch'],
-    ['living', 'Sofa bo tròn', '182 × 87 × 78', 'Vải bouclé kem, nên chọn loại chống bám bẩn'],
+    ['living', 'Sofa 2 chỗ bo tròn', '134 × 87 × 78', 'Vải bouclé kem, nên chọn loại chống bám bẩn'],
     ['living', 'Bàn trà nhỏ và bàn phụ', 'Ø48 và Ø34', 'Mặt vân đá, thép đen'],
     ['living', 'Kệ sách kịch trần', '112 × 26 × 255', 'Vân óc chó, 2 khoang 5 tầng hở, dưới có cánh'],
     ['living', 'Tủ đa năng cạnh cửa', '73 × 36 × 272', 'Vân óc chó, hốc vân đá be, khoảng 18 đôi giày, hốc để chìa khoá, hai tầng tủ trên'],
+    ['living', 'Bàn thờ Thần Tài, Ông Địa', '41 × 41 × 61', 'Gỗ, đế 8 cm, đèn LED, đặt sát sàn, mặt quay Tây Nam'],
     ['living', 'Gương đứng cạnh cửa WC 2', '55 × 3 × 180', 'Khung mảnh nổi 3 cm, kính mài vát cạnh'],
     ['living', 'Bàn ăn tròn', 'Ø104 × 75', 'Mặt vân óc chó, chân thép đen'],
-    ['living', 'Ghế ăn (4)', '46 × 46 × 76', 'Giả da màu bò, dễ lau'],
+    ['living', 'Ghế ăn (4)', '46 × 46 × 76', 'Giả da nâu vàng, dễ lau'],
     ['kitchen', 'Tủ bếp dưới, giữ mặt đá đen', '284 × 56 × 82', 'MDF chống ẩm, vân óc chó, tay nắm âm'],
     ['kitchen', 'Kệ hở có đèn', '156 × 32 × 35', 'Vân óc chó'],
     ['kitchen', 'Tủ bếp trên và máy hút mùi', '284 × 34 × 70', 'Màu nâu xám, cánh nhấn mở'],
     ['kitchen', 'Tủ lạnh', '70 × 64 × 180', 'Đen, có khung bao'],
-    ['master', 'Giường bục thấp', '160 × 200', 'Vân óc chó, đầu giường ốp da màu bò dài 302 cm'],
-    ['master', 'Tủ áo cánh kính khói', '128 × 56 × 255', 'Khung nhôm đen, đèn trong tủ'],
+    ['master', 'Giường bục thấp', '160 × 200', 'Vân óc chó, đầu giường ốp da nâu vàng dài 302 cm, đầu quay Tây Nam'],
+    ['master', 'Tủ áo cánh kính khói', '128 × 56 × 255', 'Kính khói mờ để không soi giường, đèn trong tủ'],
     ['master', 'Tủ cao cạnh cửa sổ', '97 × 59 × 255', 'Màu be xám, 2 cánh'],
     ['master', 'Bàn làm việc và trang điểm', '229 × 50 × 76', 'Vân óc chó, hộc 3 ngăn'],
     ['master', 'Tab tròn (2)', 'Ø38 × 48', 'Vân óc chó, mặt vân đá'],
-    ['kids', 'Giường tầng có ngăn kéo', '201 × 103 × 198', 'Gỗ tần bì, lan can tầng trên'],
+    ['kids', 'Giường tầng có ngăn kéo', '201 × 103 × 198', 'Gỗ tần bì, lan can tầng trên, đầu quay Đông Bắc'],
     ['kids', 'Bậc thang có hộc', '70 × 50 × 124', '4 bậc, mỗi bậc một ngăn'],
-    ['kids', 'Bàn học đôi và kệ sách', '210 × 55 × 74', 'Hai chỗ ngồi, đèn riêng'],
+    ['kids', 'Bàn học đôi trong hốc cửa sổ', '141 × 50 × 74', 'Hai chỗ, đèn riêng, ngồi nhìn Đông Bắc'],
     ['kids', 'Tủ áo kịch trần', '152 × 57 × 255', '4 cánh, mỗi bé một nửa'],
-    ['kids', 'Bệ đọc sách trong hốc cửa sổ', '142 × 72 × 50', '3 ngăn kéo, nệm vải'],
+    ['kids', 'Bệ đọc sách và kệ treo', '210 × 53 × 50', '3 ngăn kéo, nệm vải'],
     ['kids', 'Tủ đồ chơi thấp', '103 × 34 × 65', '6 ngăn'],
-    ['flex', 'Vách kính lùa khung đen', '390 × 275', 'Kính cường lực, kèm rèm che'],
+    ['flex', 'Vách kính lùa khung vàng đồng', '390 × 275', 'Kính cường lực, kèm rèm che'],
     ['flex', 'Giường ban ngày', '201 × 95 × 48', 'Ngồi ban ngày, ngủ được một người'],
-    ['flex', 'Bàn làm việc dưới cửa sổ', '158 × 52 × 75', 'Vân óc chó'],
+    ['flex', 'Bàn làm việc cạnh cửa sổ', '142 × 54 × 75', 'Vân óc chó, ngồi nhìn Tây Nam'],
     ['flex', 'Tủ treo trên giường', '201 × 36 × 75', 'Màu be xám, 3 cánh'],
-    ['flex', 'Tủ hồ sơ thấp và kệ', '64 × 28 × 75', 'Vân óc chó']
+    ['flex', 'Tủ hồ sơ thấp dưới cửa sổ', '82 × 32 × 70', 'Vân óc chó']
   ];
   const CAM = {
+    altar: { e: [4.3, 1.8, .66], t: [5.6, 2.02, .36], f: 64 },
     living: { e: [5.55, 1.05, 1.55], t: [3.95, 3.3, .95], f: 88 }, sofa: { e: [3.3, 3.95, 1.5], t: [5.3, 2.2, .85], f: 74 }, mirror: { e: [4.38, 2.12, 1.4], t: [3.68, .1, 1.19], f: 76 }, entry: { e: [4.55, 3.3, 1.4], t: [4.05, .2, 1.28], f: 78 }, dining: { e: [5.15, 3.3, 1.6], t: [3.95, 5.0, 1.0], f: 88 }, kitchen: { e: [9.5, 4.12, 1.58], t: [7.1, 3.1, 1.15], f: 84 },
     master: { e: [2.92, 3.5, 1.6], t: [.95, 5.55, .8], f: 88 }, kids: { e: [5.95, 1.55, 1.6], t: [9.3, 1.3, .95], f: 86, hide: 'leaf' }, flex: { e: [6.0, 4.9, 1.65], t: [7.7, 6.4, .75], f: 92 }
   };
