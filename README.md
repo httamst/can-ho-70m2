@@ -1,4 +1,4 @@
-# Căn hộ 70 m², ba mẫu nội thất
+# Căn hộ 68 m², ba mẫu nội thất
 
 Xem online: https://httamst.github.io/can-ho-70m2/
 
