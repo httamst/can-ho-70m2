@@ -7,9 +7,9 @@ Xem online: https://httamst.github.io/can-ho-70m2/
 | `index.html` | Trang chủ, so sánh ba mẫu |
 | `thiet-ke-3d/` | MẪU 1: ba phòng ngủ |
 | `thiet-ke-3d-concept-2/` | MẪU 2: có phòng cho khách |
-| `thiet-ke-3d-concept-3/` | MẪU 3: bếp riêng (tạm ẩn khỏi trang chủ) |
-| `thiet-ke-3d-concept-4/` | MẪU 4: ba phòng ngủ, bếp riêng |
-| `thiet-ke-3d-concept-5/` | MẪU 5: đúng theo bản vẽ (tạm ẩn khỏi trang chủ) |
+| `thiet-ke-3d-concept-3/` | Mẫu tạm ẩn: bếp riêng |
+| `thiet-ke-3d-concept-4/` | MẪU 3: ba phòng ngủ, bếp riêng |
+| `thiet-ke-3d-concept-5/` | Mẫu tạm ẩn: đúng theo bản vẽ |
 
 Trang tĩnh, không cần cài đặt. Trong mỗi mẫu, `scene.js` chứa kích thước tường và nội thất (đơn vị mét), `viewer.js` dựng mô hình bằng three.js.
 
