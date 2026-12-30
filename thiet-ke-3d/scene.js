@@ -1,7 +1,7 @@
 // Dữ liệu căn hộ (đơn vị: mét). x = sang phải (đông), y = ra mặt tiền (nam), z = lên cao.
 // Dùng chung cho mô hình 3D trên web, bản vẽ mặt bằng và bản render.
 (function (root) {
-  const CEIL = 2.75, CUT = 1.35, LEN = .15; // LEN: chiều cao len gạch chân tường
+  const CEIL = 2.75, CUT = 1.35, LEN = .3; // LEN: chiều cao len gạch chân tường
   const MAT = {
     floorW: { c: '#c79f73', r: .45, tex: 'plank' }, wall: { c: '#f3f1ec', r: .9 }, cap: { c: '#17403d', r: .8 }, ceil: { c: '#fbfaf7', r: .95 },
     tile: { c: '#a3a6a6', r: .38, tex: 'tile' }, tileWet: { c: '#c9c8c2', r: .5, tex: 'tile30' }, wetwall: { c: '#84878a', r: .3, tex: 'stone' },
@@ -58,6 +58,8 @@
   ];
   ROOMS.forEach(r => { let s = 0; r.p.forEach((q, i) => { const n = r.p[(i + 1) % r.p.length]; s += q[0] * n[1] - n[0] * q[1]; }); r.area = Math.abs(s) / 2; });
 
+  const inRoom = q => ROOMS.some(r => { let c = false; r.p.forEach((a, i) => { const b = r.p[(i + 1) % r.p.length]; if (a[1] > q[1] !== b[1] > q[1] && q[0] < (b[0] - a[0]) * (q[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; }); return c; });
+
   function build(mode) { // mode: 'cut' (nhìn từ trên) | 'full' (nhìn trong phòng)
     const H = mode === 'cut' ? CUT : CEIL, P = [], cut = mode === 'cut';
     let g = 'shell';
@@ -76,7 +78,7 @@
     W.forEach(w => {
       const ver = w.a[0] === w.b[0], L = ver ? w.b[1] - w.a[1] : w.b[0] - w.a[0], h = w.t / 2, top = Math.min(H, w.h || H);
       const seg = (s, e, z0, z1, m, t) => { t = t || h; if (z1 - z0 < .001) return; ver ? B(w.a[0] - t, w.a[1] + s, z0, w.a[0] + t, w.a[1] + e, z1, m) : B(w.a[0] + s, w.a[1] - t, z0, w.a[0] + e, w.a[1] + t, z1, m); };
-      const ws = (s, e, z0, z1) => { seg(s, e, z0, z1, 'wall'); if (cut && z1 >= top - .001) seg(s, e, top, top + .012, 'cap'); if (z0 === 0 && !w.h) { seg(s, e, 0, LEN, 'skirt', h + .0125); for (let k = s + .6; k < e - .1; k += .6) seg(k, k + .003, 0, LEN, 'skirtJ', h + .0132); } };
+      const ws = (s, e, z0, z1) => { seg(s, e, z0, z1, 'wall'); if (cut && z1 >= top - .001) seg(s, e, top, top + .012, 'cap'); if (z0 === 0 && !w.h) [-1, 1].forEach(v => { const at = k => ver ? [w.a[0] + v * (h + .1), w.a[1] + k] : [w.a[0] + k, w.a[1] + v * (h + .1)]; if (![s + .1, (s + e) / 2, e - .1].some(k => inRoom(at(k)))) return; const sd = (a, b, m, t) => ver ? B(w.a[0], w.a[1] + a, 0, w.a[0] + v * t, w.a[1] + b, LEN, m) : B(w.a[0] + a, w.a[1], 0, w.a[0] + b, w.a[1] + v * t, LEN, m); sd(s, e, 'skirt', h + .0125); for (let k = s + .6; k < e - .1; k += .6) sd(k, k + .003, 'skirtJ', h + .0132); }); };
       let c = -h; const os = w.o || [];
       os.forEach(o => {
         ws(c, o.s, 0, top); c = o.e;
@@ -199,7 +201,7 @@
       const door = (a, b, z0, z1, hx, hz) => { B(a + .002, Y, z0 + .002, b - .002, Y + .018, z1 - .002, m, .003); B(hx - .006, Y + .018, hz, hx + .006, Y + .03, hz + .16, h); };
       [[X0, xm, xm - .035], [xm, X1, xm + .035]].forEach(q => { door(q[0], q[1], .22, 1.29, q[2], 1.05); door(q[0], q[1], 1.68, 2.21, q[2], 1.73); door(q[0], q[1], 2.21, T, q[2], 2.26); });
       // Gương đứng 55 x 180, khung nổi 3 cm, viền vát, treo giữa khoảng tường cạnh cửa WC 2
-      const g0 = 3.265, g1 = 3.815, b0 = .2, b1 = Math.min(2, H), f = .018; [[g0, b0, g0 + f, b1], [g1 - f, b0, g1, b1], [g0 + f, b0, g1 - f, b0 + f], [g0 + f, b1 - f, g1 - f, b1]].forEach(q => B(q[0], .076, q[1], q[2], .108, q[3], 'black', .003));
+      const g0 = 3.265, g1 = 3.815, b0 = .32, b1 = Math.min(2.12, H), f = .018; [[g0, b0, g0 + f, b1], [g1 - f, b0, g1, b1], [g0 + f, b0, g1 - f, b0 + f], [g0 + f, b1 - f, g1 - f, b1]].forEach(q => B(q[0], .076, q[1], q[2], .108, q[3], 'black', .003));
       B(g0 + f, .078, b0 + f, g1 - f, .097, b1 - f, 'bevel'); B(g0 + f + .012, .097, b0 + f + .012, g1 - f - .012, .099, b1 - f - .012, 'mirror').rf = 1;
       hi(() => { B(X0 + .04, .3, 1.672, X1 - .04, .32, 1.68, 'led'); B(4.5, .076, 1.42, 4.57, .088, 1.54, 'white'); B(3.148, .18, 2.2, 3.154, .82, 2.34, 'graph'); [2.235, 2.27, 2.305].forEach(z => B(3.153, .19, z, 3.157, .81, z + .012, 'alu')); });
       [[4.0, 'petrol'], [4.22, 'coral'], [4.44, 'graph']].forEach(q => [0, .085].forEach(d => { B(q[0] + d, .16, .036, q[0] + d + .072, .4, .052, q[1], .006); B(q[0] + d, .16, .052, q[0] + d + .072, .27, .085, q[1], .014); }));
@@ -262,7 +264,7 @@
     ['kitchen', 'Tủ lạnh', '70 × 64 × 180', 'Âm khung, khoảng 350 lít, có tủ phía trên', [6.12, 2.76, 6.86, 3.42]]
   ];
   const CAM = { // vị trí mắt, điểm nhìn, góc mở (độ, theo chiều ngang)
-    living: { e: [5.5, 2.92, 1.5], t: [4.05, 5.3, 1.0], f: 84 }, mirror: { e: [4.38, 2.12, 1.08], t: [3.68, .1, 1.08], f: 78 }, entry: { e: [4.95, 2.95, 1.42], t: [3.95, .2, 1.24], f: 80 }, dining: { e: [5.6, 4.3, 1.6], t: [3.6, 2.15, 1.08], f: 74 }, kitchen: { e: [9.5, 4.12, 1.58], t: [7.1, 3.1, 1.12], f: 84 },
+    living: { e: [5.5, 2.92, 1.5], t: [4.05, 5.3, 1.0], f: 84 }, mirror: { e: [4.38, 2.12, 1.08], t: [3.68, .1, 1.19], f: 78 }, entry: { e: [4.95, 2.95, 1.42], t: [3.95, .2, 1.24], f: 80 }, dining: { e: [5.6, 4.3, 1.6], t: [3.6, 2.15, 1.08], f: 74 }, kitchen: { e: [9.5, 4.12, 1.58], t: [7.1, 3.1, 1.12], f: 84 },
     master: { e: [2.95, 3.46, 1.6], t: [.95, 5.55, .8], f: 88, hide: 'leaf' }, girl: { e: [5.95, 1.72, 1.55], t: [9.4, 1.28, .85], f: 80, hide: 'leaf' }, boy: { e: [5.93, 5.27, 1.7], t: [7.9, 6.2, .72], f: 92, hide: 'leaf' }
   };
   root.HOUSE = { CEIL, CUT, MAT, W, ROOMS, FURN, CAM, build };

@@ -45,24 +45,27 @@
     const lamps = [[1.6, 4.8], [8, 1.4], [6.9, 5.8], [4.3, 4.2], [4.6, 1.7], [8, 3.8]].map(q => { const l = new T.PointLight('#ffe4c2', .5, 5, 1.4); l.position.set(q[0], 2.35, q[1]); sc.add(l); return l; });
 
     const cam = new T.PerspectiveCamera(40, 1, .04, 120), ctl = new T.OrbitControls(cam, el); ctl.enablePan = false; ctl.enableDamping = false; ctl.enableZoom = true;
-    el.addEventListener('wheel', e => { if (!e.ctrlKey) e.stopImmediatePropagation(); }, { capture: true });
-    const G = {}; let mode, cur = 'over', furn = true, need = true;
-    const labels = document.getElementById('labels'); labels.innerHTML = HO.ROOMS.filter(r => !/wc|loggia|balcony/.test(r.id)).map(r => `<button data-v="${r.id}">${r.n}</button>`).join('');
+    el.addEventListener('wheel', e => { if (stage.classList.contains('fs')) { if (mode === 'full') { e.preventDefault(); e.stopImmediatePropagation(); zoom(e.deltaY > 0 ? 1.05 : .95); } } else if (!e.ctrlKey) e.stopImmediatePropagation(); }, { capture: true, passive: false });
+    const G = {}, stage = document.getElementById('stage'), bar = stage.querySelector('.bar'); let S0 = 1, mode, cur = 'over', furn = true, need = true;
+    const labels = document.getElementById('labels'); labels.innerHTML = HO.ROOMS.filter(r => !/wc|loggia|balcony/.test(r.id)).map(r => `<button data-v="${r.id}">${r.n.replace(/ và .*/, m => `<span class="lg">${m}</span>`)}</button>`).join('');
+    const lb = [...labels.children].map(b => [b, HO.ROOMS.find(r => r.id === b.dataset.v), 0]); let up = false;
     const setMode = m => { if (!G[m]) { G[m] = make(m); sc.add(G[m]); } for (const k in G) G[k].visible = k === m; mode = m; const inn = m === 'full'; sun.position.set(...(inn ? [1, 14, 20] : [12, 17, 13])); sun.intensity = inn ? 3 : 2; hemi.intensity = inn ? .16 : .3; lamps.forEach(l => l.visible = inn); rnd.toneMappingExposure = inn ? .88 : .84; sc.background = inn ? col('#dceaf2') : null; showF(); };
     const showF = () => { for (const k in G) G[k].children.forEach(c => { if (c.userData.f) c.visible = furn; if (c.userData.l) c.visible = !(HO.CAM[cur] || {}).hide; }); need = true; };
-    const fit = () => { const w = box.clientWidth, h = box.clientHeight; rnd.setSize(w, h, false); cam.aspect = w / h; if (mode === 'full') { const f = (HO.CAM[cur] || { f: 80 }).f, hf = T.MathUtils.degToRad(Math.min(f, cam.aspect < 1 ? 66 : f)); cam.fov = T.MathUtils.radToDeg(2 * Math.atan(Math.tan(hf / 2) / cam.aspect)); cam.fov = Math.min(cam.fov, 82); } else cam.fov = 34; cam.updateProjectionMatrix(); need = true; };
+    // Màn hình dọc thì xoay mô hình 90 độ cho vừa khung
+    const tall = () => cam.aspect < .75, far = () => tall() ? Math.max(1.5, 1 / cam.aspect) : Math.max(1, 1.62 / cam.aspect);
+    const fit = () => { const w = box.clientWidth, h = box.clientHeight; rnd.setSize(w, h, false); cam.aspect = w / h; if (mode === 'full') { const f = (HO.CAM[cur] || { f: 80 }).f, hf = T.MathUtils.degToRad(Math.min(f, cam.aspect < 1 ? 66 : f)); cam.fov = T.MathUtils.radToDeg(2 * Math.atan(Math.tan(hf / 2) / cam.aspect)); cam.fov = Math.min(cam.fov, 82); } else { cam.fov = 34; const k = far(); cam.position.sub(ctl.target).multiplyScalar(k / S0).add(ctl.target); S0 = k; } lb.forEach(q => q[2] = 0); cam.updateProjectionMatrix(); need = true; };
     const lookFrom = (e, t) => { const a = new T.Vector3(e[0], e[2], e[1]), d = new T.Vector3(t[0], t[2], t[1]).sub(a).normalize(); cam.position.copy(a); ctl.target.copy(a).addScaledVector(d, .02); };
     const go = v => {
       cur = v; const top = v === 'over' || v === 'plan'; setMode(top ? 'cut' : 'full'); fit();
       ctl.minPolarAngle = 0; ctl.maxPolarAngle = Math.PI; ctl.minDistance = 0; ctl.maxDistance = Infinity;
-      if (top) { const s = Math.max(1, 1.62 / cam.aspect), t = new T.Vector3(5.35, .1, 3.45); const d = (v === 'plan' ? new T.Vector3(0, 14.6, .01) : new T.Vector3(-3.4, 11.4, 12.6).multiplyScalar(.87)).multiplyScalar(s); cam.position.copy(t).add(d); ctl.target.copy(t); ctl.minDistance = 5; ctl.maxDistance = 45; ctl.maxPolarAngle = 1.4; ctl.rotateSpeed = .8; }
+      if (top) { const s = far(), t = new T.Vector3(5.35, .1, 3.45); up = tall(); const d = (v === 'plan' ? (up ? new T.Vector3(.01, 14.6, 0) : new T.Vector3(0, 14.6, .01)) : up ? new T.Vector3(6.4, 14.4, .9) : new T.Vector3(-3.4, 11.4, 12.6).multiplyScalar(.87)).multiplyScalar(s); cam.position.copy(t).add(d); ctl.target.copy(t); ctl.minDistance = 5; ctl.maxDistance = 70; ctl.maxPolarAngle = 1.4; ctl.rotateSpeed = .8; }
       else { const c = HO.CAM[v]; lookFrom(c.e, c.t); ctl.minDistance = ctl.maxDistance = .02; ctl.minPolarAngle = .6; ctl.maxPolarAngle = 2.5; ctl.rotateSpeed = -.35; }
-      ctl.update(); box.dataset.mode = top ? 'top' : 'in'; document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); need = true;
+      ctl.update(); box.dataset.mode = top ? 'top' : 'in'; document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.v === v; b.setAttribute('aria-pressed', on); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2 }); }); need = true;
     };
     document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); });
     labels.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); });
     document.getElementById('furn').addEventListener('click', e => { furn = !furn; e.currentTarget.setAttribute('aria-pressed', furn); showF(); });
-    const zoom = k => { if (mode === 'full') { cam.fov = Math.max(25, Math.min(88, cam.fov * k)); cam.updateProjectionMatrix(); } else { const d = cam.position.clone().sub(ctl.target).multiplyScalar(k); if (d.length() > 5 && d.length() < 45) cam.position.copy(ctl.target).add(d); ctl.update(); } need = true; };
+    const zoom = k => { if (mode === 'full') { cam.fov = Math.max(25, Math.min(88, cam.fov * k)); cam.updateProjectionMatrix(); } else { const d = cam.position.clone().sub(ctl.target).multiplyScalar(k); if (d.length() > 5 && d.length() < 70) cam.position.copy(ctl.target).add(d); ctl.update(); } need = true; };
     document.getElementById('zin').addEventListener('click', () => zoom(.85)); document.getElementById('zout').addEventListener('click', () => zoom(1.18));
     document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { go(b.dataset.go); box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }));
     el.addEventListener('keydown', e => { const k = { ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key]; if (!k) return; e.preventDefault(); const s = new T.Spherical().setFromVector3(cam.position.clone().sub(ctl.target)), q = mode === 'full' ? -1 : 1; s.theta -= k[0] * q; s.phi = Math.max(ctl.minPolarAngle + .01, Math.min(ctl.maxPolarAngle - .01, s.phi - k[1] * q)); cam.position.copy(ctl.target).add(new T.Vector3().setFromSpherical(s)); ctl.update(); need = true; });
@@ -70,10 +73,33 @@
     let dn; const ray = new T.Raycaster();
     el.addEventListener('pointerdown', e => dn = [e.clientX, e.clientY]);
     el.addEventListener('pointerup', e => { if (mode !== 'full' || !dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 6) return; const r = el.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam); const h = ray.intersectObjects(G.full.children.filter(c => c.visible), false)[0]; if (!h || h.point.y > .03) return; const d = ctl.target.clone().sub(cam.position), a = cam.position.clone(), b = new T.Vector3(h.point.x, 1.55, h.point.z), t0 = performance.now(), D = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 550; const st = n => { const k = Math.min(1, (n - t0) / D), q = k * k * (3 - 2 * k); cam.position.lerpVectors(a, b, q); ctl.target.copy(cam.position).add(d); need = true; if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); });
+    // Toàn màn hình: dùng API của trình duyệt nếu có, iPhone không có thì phủ kín trang
+    const fsb = document.getElementById('fs'), rest = document.querySelectorAll('body>section,.hero>nav,.hero>header,.hero>.tip');
+    const setFs = on => { stage.classList.toggle('fs', on); document.documentElement.classList.toggle('lock', on); rest.forEach(e => e.inert = on); fsb.querySelector('span').textContent = on ? 'Thoát' : 'Toàn màn hình'; fsb.querySelector('path').setAttribute('d', on ? 'M2 7h5V2M18 7h-5V2M2 13h5v5M18 13h-5v5' : 'M7 2H2v5M13 2h5v5M7 18H2v-5M13 18h5v-5'); if (mode === 'cut') go(cur); else fit(); };
+    fsb.addEventListener('click', () => { const on = !stage.classList.contains('fs'); setFs(on); if (on) { const p = stage.requestFullscreen && stage.requestFullscreen({ navigationUI: 'hide' }); p && p.catch(() => {}); } else if (document.fullscreenElement) document.exitFullscreen(); });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && stage.classList.contains('fs')) setFs(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.fullscreenElement && stage.classList.contains('fs')) setFs(false); });
+    document.fonts && document.fonts.ready.then(() => { lb.forEach(q => q[2] = 0); need = true; });
     ctl.addEventListener('change', () => need = true);
-    const v3 = new T.Vector3(), lb = [...labels.children].map(b => [b, HO.ROOMS.find(r => r.id === b.dataset.v)]);
-    const loop = () => { requestAnimationFrame(loop); if (!need) return; need = false; rnd.render(sc, cam); if (mode === 'cut') lb.forEach(([b, r]) => { v3.set(r.at[0], .9, r.at[1]).project(cam); b.style.transform = `translate(-50%,-50%) translate(${(v3.x + 1) / 2 * box.clientWidth}px,${(1 - v3.y) / 2 * box.clientHeight}px)`; }); };
-    const ro = new ResizeObserver(fit); go('over'); ro.observe(box); loop(); msg.remove(); box.classList.add('ready'); window.__go = go;
+    const v3 = new T.Vector3();
+    const loop = () => { requestAnimationFrame(loop); if (!need) return; need = false; rnd.render(sc, cam); if (mode === 'cut') {
+      const W = box.clientWidth, Hh = box.clientHeight, q = lb.map(l => { const [b, r] = l; if (!l[2]) l[2] = [b.offsetWidth, b.offsetHeight]; v3.set(r.at[0], .9, r.at[1]).project(cam); const [w, h] = l[2]; return { b, w, h, x: Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, (v3.x + 1) / 2 * W)), y: (1 - v3.y) / 2 * Hh }; }).sort((a, b) => a.y - b.y);
+      q.forEach((a, i) => { for (let j = 0; j < i; j++) { const c = q[j]; if (Math.abs(a.x - c.x) < (a.w + c.w) / 2 + 3 && Math.abs(a.y - c.y) < (a.h + c.h) / 2 + 3) a.y = c.y + (a.h + c.h) / 2 + 3; } a.b.style.transform = `translate(-50%,-50%) translate(${a.x}px,${Math.max(a.h / 2 + 6, Math.min(Hh - a.h / 2 - 6, a.y))}px)`; });
+    } };
+    const ro = new ResizeObserver(() => { fit(); if (mode === 'cut' && up !== tall()) go(cur); }); go('over'); ro.observe(box); loop(); msg.remove(); box.classList.add('ready'); window.__go = go;
   };
   try { start(); } catch (e) { msg.textContent = 'Trình duyệt này không mở được mô hình 3D, bạn xem ảnh phối cảnh bên dưới.'; console.error(e); }
+}
+
+// Xem ảnh và mặt bằng cỡ lớn
+{
+  const it = [...document.querySelectorAll('.pic>img')].map(e => [e, e.alt]), pl = document.getElementById('plan'); if (pl) it.unshift([pl, 'Mặt bằng bố trí, kích thước tính bằng mét']);
+  const d = document.createElement('dialog'); d.id = 'lb'; d.setAttribute('aria-label', 'Xem ảnh cỡ lớn');
+  d.innerHTML = '<div class="ls"></div><footer><p></p><button class="ar" aria-label="Ảnh trước">‹</button><button class="ar" aria-label="Ảnh sau">›</button><button>Đóng</button></footer>'; document.body.append(d);
+  const ls = d.querySelector('.ls'), [pv, nx, cl] = d.querySelectorAll('button'); let k = 0;
+  const zm = z => { ls.classList.toggle('z', z); ls.scrollLeft = (ls.scrollWidth - ls.clientWidth) / 2; ls.scrollTop = (ls.scrollHeight - ls.clientHeight) / 2; };
+  const show = i => { k = (i + it.length) % it.length; const [e, t] = it[k], c = e.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('loading'); ls.style.setProperty('--ar', e === pl ? 12.6 / 9 : 1.6); ls.replaceChildren(c); zm(false); d.querySelector('p').textContent = t + '. Chạm vào ảnh để phóng to.'; if (!d.open) d.showModal(); };
+  pv.onclick = () => show(k - 1); nx.onclick = () => show(k + 1); cl.onclick = () => d.close(); ls.onclick = e => { if (e.target !== ls) zm(!ls.classList.contains('z')); };
+  d.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(k - 1); if (e.key === 'ArrowRight') show(k + 1); });
+  it.forEach(([e, t], i) => { e.addEventListener('click', () => show(i)); const b = document.createElement('button'); b.className = 'big'; b.setAttribute('aria-label', 'Xem lớn: ' + t); b.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2H2v5M13 2h5v5M7 18H2v-5M13 18h5v-5"/></svg>'; b.onclick = () => show(i); if (e === pl) { const w = document.createElement('div'); w.className = 'pw'; e.parentNode.before(w); w.append(e.parentNode, b); } else e.after(b); });
 }

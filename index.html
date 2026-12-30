@@ -26,6 +26,7 @@ article{display:grid;grid-row:span 5;grid-template-rows:subgrid}
 dl{margin:14px 0 0;display:grid;align-content:start}dl div{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}dt{color:var(--soft)}dd{margin:0}
 .go{align-self:end;margin-top:18px;min-height:48px;display:grid;place-items:center;border-radius:24px;background:var(--deep);color:#fff;font-weight:500;text-decoration:none}.go:hover{background:#3a5b74}
 footer{padding:26px var(--pad) 48px;color:var(--soft);font-size:14px}footer p{max-width:80ch}
+@media(max-width:700px){#tabs{position:static;flex-wrap:wrap;overflow:visible;padding-block:16px}#tabs button{min-height:42px;padding:0 13px;font-size:14px}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:48px}article{grid-row:auto;grid-template-rows:none}}
 </style></head><body>
 <header><h1>Căn hộ 70 m², ba cách bố trí</h1><p>Chọn một khu vực để so sánh cùng chỗ đó ở cả ba concept, rồi mở concept bạn thích để đi vào từng phòng trong mô hình 3D.</p></header>
@@ -37,13 +38,13 @@ const VIEWS=[['all','Toàn cảnh'],['plan','Mặt bằng'],['living','Phòng kh
 const C=[
 {d:'thiet-ke-3d',n:'Concept 1: ba phòng ngủ',c:'#4a6a62',t:'Gỗ sồi, tường trắng, xanh lục đậm. Mỗi bé có phòng riêng.',
  im:{kids:['phong-ngu-2','Phòng ngủ 2, một trong hai phòng của bé'],book:['ban-an','Kệ sách cạnh bàn ăn'],extra:['phong-ngu-3','Phòng ngủ 3, giường bục có ngăn kéo']},
- f:['3','Bếp mở 7,6 m²','1,3 m và tủ ngăn kéo thấp','Mỗi bé một phòng','Rộng 74 cm, kịch trần','Sát trần, 18 đôi giày, kèm gương đứng','Không có góc riêng','Không có','Gỗ vân sồi, len gạch xám ấm','9,6 m vách kín','Hai bé cần phòng riêng ngay']},
+ f:['3','Bếp mở 7,6 m²','1,3 m và tủ ngăn kéo thấp','Mỗi bé một phòng','Rộng 74 cm, kịch trần','Sát trần, 18 đôi giày, kèm gương đứng','Không có góc riêng','Không có','Gỗ vân sồi, len gạch xám ấm cao 30 cm','9,6 m vách kín','Hai bé cần phòng riêng ngay']},
 {d:'thiet-ke-3d-concept-2',n:'Concept 2: phòng đa năng',c:'#6d5a4c',t:'Gỗ óc chó, be, kính khung đen. Phòng thứ ba để làm việc và đón khách.',
  im:{kids:['phong-hai-be','Hai bé chung phòng, giường tầng'],book:['ban-an','Kệ sách cạnh ban công'],extra:['phong-da-nang','Phòng đa năng vách kính']},
- f:['2, thêm phòng đa năng','Bếp mở 7,6 m²','Khoảng 2,2 m','Chung phòng, giường tầng','Rộng 1,1 m, kịch trần','Sát trần, 18 đôi giày, kèm gương đứng','Trong phòng đa năng','Giường ban ngày','Gỗ vân óc chó sáng, len gạch be','5,7 m kín, 3,9 m kính','Bố mẹ làm việc ở nhà, hay có khách ngủ lại']},
+ f:['2, thêm phòng đa năng','Bếp mở 7,6 m²','Khoảng 2,2 m','Chung phòng, giường tầng','Rộng 1,1 m, kịch trần','Sát trần, 18 đôi giày, kèm gương đứng','Trong phòng đa năng','Giường ban ngày','Gỗ vân óc chó sáng, len gạch be cao 30 cm','5,7 m kín, 3,9 m kính','Bố mẹ làm việc ở nhà, hay có khách ngủ lại']},
 {d:'thiet-ke-3d-concept-3',n:'Concept 3: bếp riêng',c:'#557a94',t:'Tần bì nhạt, trắng sữa, xanh khói. Tủ áo lớn và bàn trang điểm trong phòng vợ chồng.',
  im:{kids:['phong-hai-be','Hai bé chung phòng, hai giường thấp'],book:['goc-lam-viec','Kệ sách nối liền góc làm việc'],extra:['tu-ao-phong-chinh','Tủ áo kín tường quanh cửa WC']},
- f:['2','Bếp riêng 14,3 m², ăn trong bếp','Khoảng 3 m, thêm khoang trên cửa','Chung phòng, hai giường thấp','Rộng 65 cm, thêm kệ trên bàn làm việc','Sát trần, 18 đôi giày, kèm gương đứng','Bàn ở lối vào','Không có','Gỗ vân tần bì, len gạch xanh xám','5,7 m kín, 3 m vách bếp kính','Nấu ăn nhiều, vợ chồng cần tủ áo lớn']}];
+ f:['2','Bếp riêng 14,3 m², ăn trong bếp','Khoảng 3 m, thêm khoang trên cửa','Chung phòng, hai giường thấp','Rộng 65 cm, thêm kệ trên bàn làm việc','Sát trần, 18 đôi giày, kèm gương đứng','Bàn ở lối vào','Không có','Gỗ vân tần bì, len gạch xanh xám cao 30 cm','5,7 m kín, 3 m vách bếp kính','Nấu ăn nhiều, vợ chồng cần tủ áo lớn']}];
 const COM={all:['toan-canh.webp','Toàn cảnh nhìn từ trên'],plan:['mat-bang.webp','Mặt bằng, cửa chính ở phía trên'],living:['phong-khach','Phòng khách'],kitchen:['bep','Khu bếp'],master:['phong-ngu-chinh','Phòng ngủ vợ chồng'],entry:['loi-vao','Tủ đa năng và gương đứng cạnh cửa chính']};
 const K=['Phòng ngủ','Bếp','Tủ áo vợ chồng','Hai bé','Kệ sách','Tủ đa năng','Chỗ làm việc','Khách ngủ lại','Sàn, chân tường','Vách mới','Hợp khi'];
 const $=i=>document.getElementById(i);
