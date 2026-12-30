@@ -6,7 +6,7 @@ Xem online: https://httamst.github.io/can-ho-70m2/
 |---|---|
 | `index.html` | Trang chủ, so sánh bốn concept |
 | `thiet-ke-3d/` | Concept 1: ba phòng ngủ |
-| `thiet-ke-3d-concept-2/` | Concept 2: phòng đa năng |
+| `thiet-ke-3d-concept-2/` | Concept 2: có phòng cho khách |
 | `thiet-ke-3d-concept-3/` | Concept 3: bếp riêng |
 | `thiet-ke-3d-concept-4/` | Concept 4: ba phòng ngủ, bếp riêng |
 
