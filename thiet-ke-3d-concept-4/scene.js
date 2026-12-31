@@ -199,17 +199,30 @@
     B(10.575, 1.5, .755, 10.6, 2.3, 1.25, 'ash', .004); B(10.569, 1.525, .785, 10.576, 2.275, 1.225, 'mirror'); [[1.525, 1.54], [2.26, 2.275]].forEach(q => B(10.564, q[0], .785, 10.57, q[1], 1.225, 'led')); B(10.25, 2.35, .755, 10.45, 2.55, .765, 'white', .004); [[.0, .1, 'butterP'], [.06, .14, 'coralP'], [.12, .08, 'white']].forEach(q => C(10.29 + q[0], 2.45, .765, .765 + q[1], .024, q[2])); C(9.93, 1.9, 0, .42, .19, 'blueF'); C(9.93, 1.9, .42, .46, .195, 'blueF', .18);
     zone([[9.86, 9.76], [9.98, 9.88], [10.52, 10.7], [10.61, 10.79]], .8); hi(() => { drape(9.86, 9.95, 2.57, .8, CEIL - .06, 'cream'); drape(10.52, 10.61, 2.57, .8, CEIL - .06, 'cream'); });
 
-    // Kệ đứng bên trái bàn (toạ độ thật): tủ dưới bằng mặt bàn, bốn tầng hở, tủ kín trên cùng; hai kệ vòng sang tường bên trái
-    { zone(0, 0); const a = .99, b = 1.745, F = 10.36, U = 10.53, E = 10.81, m = (a + b) / 2, T = 2.55, hz = [1.13, 1.48, 1.83], z4 = 2.18;
-      B(F + .04, a, 0, E, b, .06, 'graph'); B(F + .02, a, .06, E, b, .72, 'milk'); [[a, m], [m, b]].forEach((q, i) => { B(F + .002, q[0] + .003, .07, F + .02, q[1] - .003, .717, 'white', .003); const y = i ? m + .04 : m - .04; B(F - .012, y - .006, .5, F + .002, y + .006, .68, 'brass'); });
-      B(F, a, .72, E, b, .755, 'ash', .004); [a, b - .022].forEach(y => B(U, y, .755, E, y + .022, Math.min(T, H), 'ash', .002)); B(E - .012, a + .022, .755, E, b - .022, Math.min(z4, H), 'milk');
-      B(U + .005, a + .022, hz[0], E - .012, b - .022, hz[0] + .022, 'ash');
-      books(U + .07, a + .04, .755, 9, true, .17); B(U + .05, m + .02, .755, E - .03, b - .05, .93, 'butterF', .02);
-      hi(() => { [hz[1], hz[2]].forEach(z => B(U + .005, a + .022, z, E - .012, b - .022, z + .022, 'ash')); [hz[0], hz[1], hz[2], z4].forEach(z => B(U + .02, a + .04, z - .008, U + .035, b - .04, z, 'led'));
-        B(U + .02, a + .022, z4, E, b - .022, T, 'milk'); [[a + .022, m], [m, b - .022]].forEach(q => B(U, q[0] + .003, z4 + .003, U + .02, q[1] - .003, T - .003, 'white', .003)); B(U, a, T, E, b, T + .02, 'ash');
-        plant(U + .14, a + .2, hz[0] + .022, .3); books(U + .07, m + .02, hz[0] + .022, 9, true, .17); books(U + .07, a + .04, hz[1] + .022, 13, true, .17); C(U + .14, b - .13, hz[1] + .022, hz[1] + .19, .045, 'coralP', .03); B(U + .04, a + .05, hz[2] + .022, E - .03, m - .03, hz[2] + .2, 'blueF', .02); books(U + .07, m + .03, hz[2] + .022, 8, true, .17);
-        [hz[1], hz[2]].forEach(z => { B(9.8, .985, z, U, 1.185, z + .022, 'ash', .002); B(9.82, .99, z - .008, U - .02, 1.0, z, 'led'); });
-        books(10.02, 1.0, hz[1] + .022, 9, false, .15); plant(9.9, 1.085, hz[1] + .022, .28); B(9.86, 1.0, hz[2] + .022, 10.1, 1.165, hz[2] + .18, 'butterF', .02); C(10.24, 1.085, hz[2] + .022, hz[2] + .2, .045, 'white', .03); C(10.36, 1.085, hz[2] + .022, hz[2] + .14, .04, 'coralP', .035); }); }
+    // Kệ kín tường chữ L quanh bàn trang điểm (toạ độ thật): tường bàn y .99-3.28, tường bên trái x 9.745-10.81, cao sát trần
+    { zone(0, 0); const a = .99, b = 1.745, F = 10.36, U = 10.53, E = 10.81, T = 2.7, hz = [1.13, 1.48, 1.83], z4 = 2.18, L = 9.745, D = 1.205, m = 2.5, e = 3.28;
+      // góc dưới cạnh bàn: tủ một cánh
+      B(F + .04, a, 0, E, b, .06, 'graph'); B(F + .02, a, .06, E, b, .72, 'milk'); B(F + .002, D + .015, .07, F + .02, b - .003, .717, 'white', .003); B(F - .012, b - .06, .5, F + .002, b - .048, .68, 'brass'); B(F, a, .72, E, b, .755, 'ash', .004);
+      // tường bên trái: kệ hở từ sàn
+      B(L + .03, a, 0, F, D - .03, .06, 'graph'); B(L, .985, 0, L + .022, D, Math.min(T, H), 'ash', .002); B(F - .022, .985, .06, F, D, .72, 'ash', .002); B(L + .022, .978, .06, U, .988, H > 2 ? z4 : H, 'milk');
+      [.06, .39].forEach(z => B(L + .022, .988, z, F - .022, D - .003, z + .022, 'ash')); B(L + .022, .988, .72, F, D, .755, 'ash', .003); B(L + .022, .988, hz[0], U + .01, D, hz[0] + .022, 'ash', .002);
+      B(L + .04, 1.0, .082, 10.035, D - .015, .3, 'butterF', .02); B(10.055, 1.0, .082, F - .035, D - .015, .3, 'blueF', .02); books(L + .05, 1.0, .412, 10, false, .16); B(10.1, 1.0, .412, F - .035, D - .015, .6, 'milkF', .02);
+      books(L + .05, 1.0, .755, 8, false, .16); C(10.2, 1.09, .755, .93, .045, 'coralP', .03);
+      // tường bàn: khung đứng và tầng cạnh bàn
+      B(U, a, .755, E, a + .022, Math.min(T, H), 'ash', .002); B(U, b - .022, .755, E, b, Math.min(T, H), 'ash', .002); B(E - .012, a + .022, .755, E, b - .022, H > 2 ? z4 : H, 'milk'); B(U, a + .022, hz[0], E - .012, b - .022, hz[0] + .022, 'ash');
+      books(U + .07, 1.25, .755, 7, true, .17); B(U + .05, 1.5, .755, E - .03, b - .05, .92, 'butterF', .02);
+      hi(() => { [m - .011, e - .022].forEach(y => B(U, y, hz[1], E, y + .022, T, 'ash', .002)); B(E - .012, b, hz[1], E, e, z4, 'milk');
+        [hz[1], hz[2]].forEach(z => { B(U, a + .022, z, E - .012, b - .022, z + .022, 'ash'); B(U, b, z, E - .012, e - .022, z + .022, 'ash'); B(L + .022, .988, z, U + .01, D, z + .022, 'ash', .002); });
+        [hz[0], hz[1], hz[2], z4].forEach(z => { B(U + .02, D + .01, z - .008, U + .035, b - .04, z, 'led'); B(L + .04, D - .035, z - .008, U, D - .02, z, 'led'); }); [hz[1], hz[2], z4].forEach(z => [[b + .02, m - .03], [m + .03, e - .04]].forEach(q => B(U + .02, q[0], z - .008, U + .035, q[1], z, 'led')));
+        // hàng tủ kín sát trần
+        B(U + .02, a, z4, E, e, T, 'milk'); B(L + .022, .988, z4, U + .02, D - .02, T, 'milk'); [[D, b - .022], [b, (b + m) / 2], [(b + m) / 2, m - .011], [m + .011, (m + e) / 2], [(m + e) / 2, e - .022]].forEach(q => B(U, q[0] + .003, z4 + .003, U + .02, q[1] - .003, T - .003, 'white', .003)); [[L + .022, 10.14], [10.14, U]].forEach(q => B(q[0] + .003, D - .02, z4 + .003, q[1] - .003, D, T - .003, 'white', .003));
+        B(U, D, T, E, e, CEIL, 'milk'); B(L, .985, T, E, D, CEIL, 'milk');
+        // đồ bày
+        plant(9.88, 1.095, hz[0] + .022, .28); books(10.03, 1.0, hz[0] + .022, 9, false, .16); books(U + .07, 1.27, hz[0] + .022, 8, true, .17); C(U + .14, 1.62, hz[0] + .022, hz[0] + .18, .045, 'white', .03);
+        books(L + .05, 1.0, hz[1] + .022, 12, false, .16); C(10.25, 1.095, hz[1] + .022, hz[1] + .16, .045, 'coralP', .035); B(U + .05, 1.3, hz[1] + .022, E - .03, 1.62, hz[1] + .19, 'blueF', .02);
+        B(L + .05, 1.0, hz[2] + .022, 10.05, D - .02, hz[2] + .2, 'butterF', .02); books(10.12, 1.0, hz[2] + .022, 8, false, .16); books(U + .07, 1.27, hz[2] + .022, 12, true, .17);
+        books(U + .07, b + .04, hz[1] + .022, 11, true, .17); plant(U + .14, 2.33, hz[1] + .022, .3); books(U + .07, m + .04, hz[1] + .022, 7, true, .17); B(U + .05, 2.86, hz[1] + .022, E - .03, 3.16, hz[1] + .18, 'milkF', .02);
+        B(U + .05, b + .05, hz[2] + .022, E - .03, 2.08, hz[2] + .2, 'milkF', .02); C(U + .14, 2.24, hz[2] + .022, hz[2] + .2, .05, 'coralP', .03); C(U + .14, 2.37, hz[2] + .022, hz[2] + .14, .045, 'white', .035); books(U + .07, 2.72, hz[2] + .022, 14, true, .17); }); }
 
     // ---- Vách bếp: chân tường thấp, kính sọc phía trên, cửa lùa
     g = 'gpart';
@@ -342,8 +355,9 @@
     ['master', 'Tủ áo dãy dưới', '164 × 58 × 255', 'Trắng sữa, 4 cánh, tựa vách bếp'],
     ['master', 'Bàn trang điểm trong hốc cửa sổ', '165 × 46 × 76', 'Tần bì, 6 ngăn kéo, ngồi nhìn Đông Bắc'],
     ['master', 'Gương trong nắp bàn trang điểm', '88 × 44', 'Có đèn viền, gập xuống khi ngủ để không soi giường'],
-    ['master', 'Kệ đứng bên trái bàn trang điểm', '76 × 28 × 257', 'Tần bì và trắng sữa, tủ hai cánh ở dưới sâu 45 cm bằng mặt bàn, bốn tầng hở có đèn, tủ kín trên cùng'],
-    ['master', 'Kệ treo tường bên trái, hai tầng', '73 × 20', 'Tần bì, nối liền với kệ đứng, có đèn gầm'],
+    ['master', 'Kệ kín tường phía bàn trang điểm', '229 × 28, cao sát trần', 'Tần bì và trắng sữa, phía trên bàn có hai tầng hở cách sàn 148 cm, hàng tủ kín trên cùng, đèn gầm'],
+    ['master', 'Kệ kín tường bên trái', '107 × 22, cao sát trần', 'Nối góc với kệ trên bàn, sáu tầng hở từ sàn lên, tủ kín trên cùng'],
+    ['master', 'Tủ dưới ở góc, cạnh bàn', '76 × 45 × 76', 'Một cánh rộng 52 cm, mặt trên bằng mặt bàn'],
     ['master', 'Tab đầu giường', '35 × 38 × 24', 'Tần bì'],
     ['girl', 'Giường đơn có ngăn kéo', '82 × 194 × 48', 'Tần bì, nệm 80 × 190 màu xanh lá nhạt, đầu quay Tây Bắc'],
     ['girl', 'Bàn học chữ L giáp hết tường', '148 ngang, nhánh học 79 × 54, cao 74', 'Tần bì, hộc 3 ngăn, ngồi nhìn Đông Bắc'],
@@ -379,7 +393,7 @@
     tv: { e: [4.14, 4.55, 1.6], t: [4.3, 1.9, 0.85], f: 88 },
     altar: { e: [4.41, 4.62, 0.8], t: [4.28, 5.81, 0.32], f: 78 },
     living: { e: [4.78, 0.35, 1.58], t: [4.09, 4.5, 0.75], f: 80 }, mirror: { e: [4.18, 2.32, 1.4], t: [3.44, 0.11, 1.19], f: 76 }, entry: { e: [4.46, 3.3, 1.42], t: [3.77, 0.23, 1.26], f: 80 }, study: { e: [4.25, 2.8, 1.6], t: [4.3, 5.5, 0.8], f: 88 }, kitchen: { e: [5.92, 6.79, 1.48], t: [7.81, 3.49, 1], f: 88 }, dining: { e: [7.71, 3.69, 1.55], t: [6.37, 5.75, 0.85], f: 82 },
-    master: { e: [5.92, 1.45, 1.6], t: [9.05, 1.38, 0.8], f: 86, hide: 'leaf' },  vanity: { e: [8.98, 2.3, 1.6], t: [10.7, 1.9, 1.02], f: 98 }, 
+    master: { e: [5.92, 1.45, 1.6], t: [9.05, 1.38, 0.8], f: 86, hide: 'leaf' },  vanity: { e: [8.98, 2.3, 1.6], t: [10.7, 1.88, 1.27], f: 100 }, 
   };
   const CAPWEB = '#ecd9bd';
   root.HOUSE = { CAPWEB, GLASS, CEIL, CUT, MAT, W, ROOMS, FURN, CAM, build };
