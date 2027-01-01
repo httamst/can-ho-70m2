@@ -24,16 +24,16 @@
       fab: () => tex(256, (x, s) => { x.fillStyle = '#fff'; x.fillRect(0, 0, s, s); for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(70,60,50,${R() * .12})`; x.fillRect(R() * s, R() * s, 2, 1.2); } }, 4)
     };
     // Xem trọn phòng: tường phía người xem mờ dần rồi ẩn; đồ đạc luôn giữ nguyên món, phần cao phía gần chỉ trong bớt để không che phòng
-    const UF = { uOn: { value: 0 }, uE: { value: Array.from({ length: 8 }, () => new T.Vector4()) }, uF: { value: Array.from({ length: 8 }, () => new T.Vector2()) }, uNE: { value: 0 }, uTop: { value: 2.7 }, uC: { value: new T.Color(HO.CAPWEB || '#d9bd92') } };
+    const UF = { uOn: { value: 0 }, uE: { value: Array.from({ length: 16 }, () => new T.Vector4()) }, uF: { value: Array.from({ length: 16 }, () => new T.Vector2()) }, uNE: { value: 0 }, uTop: { value: 2.7 }, uC: { value: new T.Color(HO.CAPWEB || '#d9bd92') } };
     const patch = (m, thin, sh, ps) => { m.side = T.DoubleSide; m.shadowSide = T.BackSide; m.onBeforeCompile = s => { Object.assign(s.uniforms, UF); s.vertexShader = 'varying vec3 vW;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
-      s.fragmentShader = `uniform float uOn,uTop;uniform vec4 uE[8];uniform vec2 uF[8];uniform int uNE;uniform vec3 uC;varying vec3 vW;
+      s.fragmentShader = `uniform float uOn,uTop;uniform vec4 uE[16];uniform vec2 uF[16];uniform int uNE;uniform vec3 uC;varying vec3 vW;
         float gA=1.;
         ` + s.fragmentShader.replace('void main() {', `void main() {
         if(uOn>.5){ float a=1.; ${sh ? `if(vW.y>uTop)discard; bool ins=false,keep=false; // uE: trục, toạ độ, đầu, cuối; uF: phía trong, độ gần
-          for(int i=0;i<8;i++){ if(i>=uNE)break; vec4 e=uE[i]; float p=e.x<.5?vW.x:vW.z,q=e.x<.5?vW.z:vW.x,d=uF[i].x*(p-e.y); bool r=q>e.z-.09&&q<e.w+.09;
+          for(int i=0;i<16;i++){ if(i>=uNE)break; vec4 e=uE[i]; float p=e.x<.5?vW.x:vW.z,q=e.x<.5?vW.z:vW.x,d=uF[i].x*(p-e.y); bool r=q>e.z-.09&&q<e.w+.09;
             if(e.x<.5&&q>e.z&&q<e.w&&vW.x<e.y)ins=!ins;
             if(r&&abs(d)<.09){a=min(a,1.-uF[i].y);if(uF[i].y<.99)keep=true;} else if(r&&d>0.&&d<.24&&vW.y>.03)a=min(a,1.-uF[i].y); } // cột nhô vào phòng ẩn cùng tường
-          if(!ins&&!keep)discard;` : `if(vW.y>1.1)for(int i=0;i<8;i++){ if(i>=uNE)break; vec4 e=uE[i]; float p=e.x<.5?vW.x:vW.z,q=e.x<.5?vW.z:vW.x,d=uF[i].x*(p-e.y);
+          if(!ins&&!keep)discard;` : `if(vW.y>1.1)for(int i=0;i<16;i++){ if(i>=uNE)break; vec4 e=uE[i]; float p=e.x<.5?vW.x:vW.z,q=e.x<.5?vW.z:vW.x,d=uF[i].x*(p-e.y);
             if(q>e.z-.1&&q<e.w+.1&&d<.75)a=min(a,1.-.68*uF[i].y*smoothstep(1.1,1.5,vW.y)*smoothstep(.75,.6,d)); }`}
           if(${ps ? 'a>=.995||a<.02' : m.transparent ? 'a<.02' : 'a<.995'})discard; gA=a; }${ps ? ' else discard;' : ''}
         if(!gl_FrontFacing&&(uOn<.5||${thin || !sh || (m.transparent && !ps) ? 'true' : 'false'}))discard;`).replace(/}\s*$/, 'if(!gl_FrontFacing)gl_FragColor=vec4(uC,1.);gl_FragColor.a*=gA;}'); }; m.customProgramCacheKey = () => [thin || m.transparent, sh, ps].join(); return m; };
