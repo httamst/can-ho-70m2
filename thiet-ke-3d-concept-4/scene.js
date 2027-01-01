@@ -412,15 +412,15 @@
         g = 'drop'; C(6.6, 6.15, CEIL - .05, CEIL - .004, .17, 'white'); C(6.6, 6.15, CEIL - .056, CEIL - .05, .15, 'lamp'); g = 'kitchen';
         tag('w', () => { B(5.76, 6.89, 2.25, 7.36, 6.97, 2.33, 'white', .01); B(5.785, 6.922, 1.8, 7.34, 6.927, 2.26, 'cream'); B(5.785, 6.912, 1.78, 7.34, 6.937, 1.802, 'white'); }); });
       g = 'living'; zone(q[0], q[1]); }
-    // Bộ bàn tròn 1m3 và 6 ghế lưng tròn (toạ độ thật). Ghế đẩy sát bàn, lưng nhô ra khỏi mép bàn 14 cm
-    { const q = [zx, zy]; zone(0, 0); const X = 5, Y = 4.95, R = .65, rad = d => d * Math.PI / 180;
+    // Bộ bàn tròn 1m và 4 ghế lưng tròn (toạ độ thật). Ghế đẩy sát bàn, lưng nhô ra khỏi mép bàn 18 cm, cả bốn ghế kéo ra ngồi được
+    { const q = [zx, zy]; zone(0, 0); const X = 5, Y = 4.8, R = .5, rad = d => d * Math.PI / 180;
       // Xoay chiều từng tam giác để mặt ngoài hướng theo n (trình xem đổi trục nên chiều ngược lại)
       const tri = (V, F, i, j, k, n) => { const a = V[i], u = V[j].map((v, t) => v - a[t]), w = V[k].map((v, t) => v - a[t]); (u[1] * w[2] - u[2] * w[1]) * n[0] + (u[2] * w[0] - u[0] * w[2]) * n[1] + (u[0] * w[1] - u[1] * w[0]) * n[2] > 0 ? F.push(i, k, j) : F.push(i, j, k); };
       const mesh = (V, F, m, uv) => add({ k: 'g', p: V.flat(), f: F, uv: uv || V.flatMap(() => [0, 0]), m });
       { const V = [[X, Y, .765]], uv = [.5, .5], F = [], n = 72; for (let i = 0; i < n; i++) { const t = i / n * 2 * Math.PI, c = Math.cos(t), e = Math.sin(t); V.push([X + c * (R - .012), Y + e * (R - .012), .765]); uv.push(.5 + c * .48, .5 + e * .48); } for (let i = 0; i < n; i++) tri(V, F, 0, i + 1, (i + 1) % n + 1, [0, 0, 1]); C(X, Y, .735, .763, R, 'ocCho'); mesh(V, F, 'daBan', uv); }
-      C(X, Y, .67, .735, .57, 'ocCho'); [10, 130, 190, 310].forEach(d => { const c = Math.cos(rad(d)), e = Math.sin(rad(d)); let a = [.55, .7]; [[.59, .56], [.57, .36], [.54, .16], [.555, 0]].forEach(b => { add({ k: 't', p: [X + c * a[0], Y + e * a[0], a[1], X + c * b[0], Y + e * b[0], b[1], .03], m: 'ocCho' }); if (b[1]) S(X + c * b[0], Y + e * b[0], b[1], .03, .03, .03, 'ocCho'); a = b; }); });
-      C(X, Y, .765, .8, .13, 'white', .17); [[-.04, -.03], [.05, .02], [-.01, .07]].forEach(k => S(X + k[0], Y + k[1], .83, .04, .04, .04, 'butterP')); [40, 160, 220, 340].forEach(d => C(X + Math.cos(rad(d)) * .46, Y + Math.sin(rad(d)) * .46, .765, .777, .105, 'white'));
-      [40, 100, 160, 220, 280, 340].forEach(d => { const c = Math.cos(rad(d)), e = Math.sin(rad(d)), r = R + .14 - .25, P = (u, v, z) => [X + c * (r + u) - e * v, Y + e * (r + u) + c * v, z];
+      C(X, Y, .67, .735, .42, 'ocCho'); [0, 90, 180, 270].forEach(d => { const c = Math.cos(rad(d)), e = Math.sin(rad(d)); let a = [.4, .7]; [[.445, .56], [.435, .36], [.42, .16], [.435, 0]].forEach(b => { add({ k: 't', p: [X + c * a[0], Y + e * a[0], a[1], X + c * b[0], Y + e * b[0], b[1], .03], m: 'ocCho' }); if (b[1]) S(X + c * b[0], Y + e * b[0], b[1], .03, .03, .03, 'ocCho'); a = b; }); });
+      C(X, Y, .765, .8, .11, 'white', .14); [[-.04, -.03], [.05, .02], [-.01, .07]].forEach(k => S(X + k[0], Y + k[1], .83, .04, .04, .04, 'butterP')); [48, 132, 228, 312].forEach(d => C(X + Math.cos(rad(d)) * .34, Y + Math.sin(rad(d)) * .34, .765, .777, .105, 'white'));
+      [48, 132, 228, 312].forEach(d => { const c = Math.cos(rad(d)), e = Math.sin(rad(d)), r = R + .18 - .25, P = (u, v, z) => [X + c * (r + u) - e * v, Y + e * (r + u) + c * v, z];
         // Lưng ghế bầu dục, khoét vòm ở dưới: hai nửa trái phải, mặt trước, mặt sau và viền
         const lung = (f0, f1, zs, W, N, m) => { const V = [], F = [], K = 6, L = zs.length, w = K + 1; [-1, 1].forEach(sd => [f0, f1].forEach(f => zs.forEach(z => { const a = N(z), b = Math.max(W(z), a); for (let k = 0; k <= K; k++) { const v = sd * (a + (b - a) * k / K); V.push(P(f(z) - .6 * v * v, v, z)); } })));
           for (let b = 0; b < 2; b++) { const o = b * 2 * L * w, g2 = L * w; for (let i = 0; i < L - 1; i++) { for (let h = 0; h < 2; h++) for (let k = 0; k < K; k++) { const a = o + h * g2 + i * w + k, n = h ? [c, e, 0] : [-c, -e, 0]; tri(V, F, a, a + 1, a + w + 1, n); tri(V, F, a, a + w + 1, a + w, n); }
@@ -546,8 +546,8 @@
     ['living', 'Sofa 2 chỗ', '165 × 87 × 78', 'Vải xám sáng, tháo giặt được', ["sofa", "Tây Nam"]],
     ['living', 'Vách tivi kín kệ', '204 × 35 × 272', 'Trắng sữa, tần bì, TV 50 inch, hai cột kệ sách khoảng 40 cm, tủ kín trên và dưới', ["tv"]],
     ['living', 'Bàn trà tròn', 'Ø60 × 40', 'Tần bì', ["tea", "", "Mặt tròn, không có góc nhọn"]],
-    ['living', 'Bàn ăn tròn', 'Ø130 × 76', 'Mặt vân đá sáng, khung gỗ nâu đậm, đặt cạnh cửa sổ phòng khách. Có khách thì kéo về phía phòng khách khoảng 40 cm', ["dine", "", "Mặt tròn, không có góc nhọn. Nằm trên trục cửa chính nhưng cách hơn 4 m, không đối cửa WC", 1]],
-    ['living', 'Ghế ăn (6)', '46 × 50 × 93', 'Lưng tròn gỗ nâu đậm, nệm be. Luôn đẩy sát bàn. Ngày thường dùng bốn ghế, đủ sáu ghế khi có khách', ["seat", "", "Hai ghế phía cột nằm dưới mép dầm, ngày thường ngồi bốn ghế còn lại"]],
+    ['living', 'Bàn ăn tròn', 'Ø100 × 76', 'Mặt vân đá sáng, khung gỗ nâu đậm, đủ chỗ cho bốn người, đặt cạnh cửa sổ phòng khách', ["dine", "", "Mặt tròn, không có góc nhọn. Nằm trên trục cửa chính nhưng cách hơn 4 m, không đối cửa WC", 1]],
+    ['living', 'Ghế ăn (4)', '46 × 50 × 93', 'Lưng tròn gỗ nâu đậm, nệm be. Ăn xong đẩy sát bàn cho rộng lối đi', ["seat", "", "Một ghế nằm trước bàn thờ, cách khoảng 56 cm, đẩy gọn khi thắp nhang. Đầu người ngồi ở ngoài mép dầm"]],
     ['living', 'Tủ giày sau cột', '24 × 53 × 235', 'Trắng sữa, khay kéo tần bì: tầng dép, 6 tầng giày khoảng 12 đôi, một nửa là cỡ nhỏ, hốc chìa khoá, ngăn dù, hai ngăn đồ linh tinh. Mặt tủ quay ra ban công', ["shoe", "", "Cánh kín, khuất sau cột khi nhìn từ ngoài cửa. Cách bàn thờ hơn 4 m"]],
     ['living', 'Bàn thờ Thần Tài, Ông Địa', '48 × 41 × 61', 'Gỗ, cao 61 cm chưa tính đế 8 cm, đèn LED, đặt sát sàn giữa hai cửa phòng của bé, mặt quay Đông Bắc', ["altar", "Đông Bắc", "Lưng tựa tường đặc, nhìn chéo thấy cửa chính"]],
     ['living', 'Kệ giày cạnh gương', '104 × 28 × 112', 'Tần bì, bắt vít vào tường. Sát sàn để dép, bốn tầng giày khoảng 16 đôi, tầng trên cùng cao 28 cm để bốn mũ bảo hiểm nửa đầu', ["shoe", "", "Cạnh cửa chính, thấp hơn mắt người. Không lấn cửa WC 2, không che tủ điện"]],
