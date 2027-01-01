@@ -13,6 +13,8 @@
     water: ['', 'Gần nguồn nước, giữ khô ráo', 'Sát bếp từ, vì nước và lửa kỵ nhau'], shoe: ['', 'Gần cửa, cánh kín, có khử mùi', 'Giày dép để sát bàn thờ'], mirror: ['', 'Ở lối vào, soi khoảng thoáng', 'Đối cửa chính, giường hoặc bàn thờ'], vmir: ['', 'Gập lại khi không dùng', 'Soi thẳng giường hoặc cửa phòng'],
     sink: ['', 'Cách bếp từ ít nhất 60 cm', 'Sát hoặc đối thẳng bếp từ'], upper: ['', 'Đồ nhẹ ở trên, giữ gọn', 'Chất đồ nặng trên cao'], store: ['', 'Đồ nặng ở ngăn dưới', 'Chất đồ nặng trên cao'], fridge: ['', 'Tựa vách, tách khỏi bếp từ', 'Sát hoặc đối thẳng bếp từ'], spice: ['', 'Gần bếp, giữ khô và gọn', 'Để lọ sát vùng nấu nóng'], heat: ['', 'Gần bếp, ổ cắm riêng, thoáng nhiệt', 'Sát chậu rửa hoặc sau đầu giường'],
     bench: ['', 'Gọn ở vách cạnh cửa, không lấn lối đi', 'Để bừa giày dép ra lối vào'], dry: ['', 'Trong lan can, gắn trần, kéo gọn sau khi khô', 'Che kín cửa sổ hoặc phơi ra ngoài lan can'], art: ['', 'Cảnh sáng, hợp hành của góc treo', 'Ảnh thờ hoặc tranh thần Phật cạnh cửa WC'],
+    tree: ['', 'Góc Đông, Đông Nam, đủ sáng, lá xanh khoẻ', 'Để cây héo úa, lá nhọn chĩa vào chỗ ngồi hoặc đầu giường'],
+    deco: ['', 'Bên trái người ngồi, đầu rồng quay ra chỗ thoáng', 'Đầu rồng quay vào phòng ngủ hoặc cửa WC'],
     tab: ['', 'Gọn, đèn ánh sáng ấm', 'Góc nhọn hướng vào đầu người nằm'], hook: ['', 'Gọn ở vách cạnh cửa', 'Treo phía trên đầu giường'], broom: ['', 'Cất trong tủ kín', 'Để lộ ở lối vào hoặc gần bàn thờ'] };
   const furn = k => { const L = H.FURN.filter(f => k.includes(f[0])); if (!L.every(f => f[4])) return `<div class="sc">${tbl(k)}</div>`;
     const T = ['Kích thước (cm)', 'Chất liệu', 'Hiện tại', 'Hướng hợp, nên theo', 'Hướng tránh, nên kiêng'], row = f => { const [ty, d, n, w] = f[4], q = FS[ty];
