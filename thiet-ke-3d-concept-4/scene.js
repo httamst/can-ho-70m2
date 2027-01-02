@@ -5,22 +5,22 @@
   const MAT = {
     wall: { c: '#f5f2ec', r: .9 }, cap: { c: '#4a4842', r: .8 }, ceil: { c: '#fbfaf7', r: .95 },
     tile: { c: '#a3a6a6', r: .38, tex: 'tile' }, tileWet: { c: '#c9c8c2', r: .5, tex: 'tile30' }, wetwall: { c: '#84878a', r: .3, tex: 'stone' },
-    deck: { c: '#b39471', r: .7, tex: 'oak' }, oak: { c: '#85705d', r: .5, tex: 'oak' }, oakDark: { c: '#a87c50', r: .5, tex: 'oak' },
+    deck: { c: '#b9a07c', r: .7, tex: 'oak' }, oak: { c: '#c9af8c', r: .5, tex: 'oak' }, oakDark: { c: '#a87c50', r: .5, tex: 'oak' },
     white: { c: '#f6f5f2', r: .45 }, offwhite: { c: '#e9e4da', r: .6 }, graph: { c: '#3a3f42', r: .5 }, black: { c: '#17191a', r: .35 },
     granite: { c: '#111314', r: .12 }, steel: { c: '#b9bdc0', r: .28, k: .9 }, brass: { c: '#c39a55', r: .3, k: .9 }, ceramic: { c: '#ffffff', r: .12 },
     glass: { c: '#dcecee', r: .03, a: .16 }, frost: { c: '#c8d8d6', r: .5, a: .55 }, mirror: { c: '#e6ecee', r: .02, k: 1 }, splash: { c: '#ddd5c7', r: .12 },
-    screen: { c: '#0b0d0f', r: .12 }, skirt: { c: '#d3cabc', r: .3, tex: 'stone' }, skirtJ: { c: '#b3a796', r: .8 }, ochreA: { c: '#d8b56a', r: .5 }, butterA: { c: '#e8b93a', r: .55 }, bevel: { c: '#f4f8f8', r: .05, k: 1 }, alu: { c: '#fafafa', r: .35 },
+    screen: { c: '#0b0d0f', r: .12 }, skirt: { c: '#d9d0c2', r: .3, tex: 'stone' }, skirtJ: { c: '#bfb3a1', r: .8 }, ochreA: { c: '#d8b56a', r: .5 }, butterA: { c: '#e8b93a', r: .55 }, bevel: { c: '#f4f8f8', r: .05, k: 1 }, alu: { c: '#fafafa', r: .35 },
     linen: { c: '#f4f0e8', r: .95, tex: 'fab' }, sheer: { c: '#ffffff', r: .9, a: .55 }, rug: { c: '#ddd5c6', r: 1, tex: 'fab' }, sofa: { c: '#c9c3b7', r: .95, tex: 'fab' },
     petrol: { c: '#34625c', r: .85, tex: 'fab' }, petrolP: { c: '#3f6f68', r: .6 }, coral: { c: '#e5694a', r: .85, tex: 'fab' },
     pink: { c: '#e3aaa2', r: .9, tex: 'fab' }, pinkP: { c: '#ecc6bd', r: .7 }, pinkDeep: { c: '#d08f84', r: .85, tex: 'fab' },
     blue: { c: '#2f6695', r: .85, tex: 'fab' }, blueP: { c: '#a9c8dc', r: .7 }, yellow: { c: '#f0b429', r: .7 }, 
     leaf: { c: '#4c7f43', r: .7 }, leaf2: { c: '#6b9a4f', r: .7 }, pot: { c: '#d9d4ca', r: .8 }, soil: { c: '#4a3a2c', r: 1 },
     led: { c: '#ffe3b8', r: 1, e: 5 }, lamp: { c: '#fff1da', r: 1, e: 3 }, red: { c: '#c4342b', r: .4 },
-    ash: { c: '#85705d', r: .5, tex: 'oak' }, milk: { c: '#f3eee4', r: .5 }, milkF: { c: '#f0e9dc', r: .9, tex: 'fab' }, blueWall: { c: '#ded4c4', r: .85 }, blueF: { c: '#b2a28f', r: .9, tex: 'fab' }, blueP2: { c: '#e5ddce', r: .55 }, skyP: { c: '#e4dccd', r: .7 },
-    butterF: { c: '#806d5e', r: .9, tex: 'fab' }, butterP: { c: '#ae9d8b', r: .6 }, coralF: { c: '#cfc1ab', r: .9, tex: 'fab' }, coralP: { c: '#eee6d9', r: .7 }, sofaB: { c: '#e3dbcd', r: .95, tex: 'fab' }, fluted: { c: '#e6e1d8', r: .35, a: .45 },
-    walnut: { c: '#7b553b', r: .45, tex: 'oak' }, ashwood: { c: '#856d59', r: .5, tex: 'oak' }, floorW: { c: '#d2c0a7', r: .45, tex: 'plank' }, trav: { c: '#d8c9b3', r: .5, tex: 'stone' }, greige: { c: '#d6cbbd', r: .55 }, taupeP: { c: '#b9ab9b', r: .55 },
+    ash: { c: '#c9af8c', r: .5, tex: 'oak' }, milk: { c: '#f3eee4', r: .5 }, milkF: { c: '#f0e9dc', r: .9, tex: 'fab' }, blueWall: { c: '#ded4c4', r: .85 }, blueF: { c: '#cbbda7', r: .9, tex: 'fab' }, blueP2: { c: '#e5ddce', r: .55 }, skyP: { c: '#e4dccd', r: .7 },
+    butterF: { c: '#806d5e', r: .9, tex: 'fab' }, butterP: { c: '#c9b596', r: .6 }, coralF: { c: '#cfc1ab', r: .9, tex: 'fab' }, coralP: { c: '#eee6d9', r: .7 }, sofaB: { c: '#e3dbcd', r: .95, tex: 'fab' }, fluted: { c: '#e6e1d8', r: .35, a: .45 },
+    walnut: { c: '#7b553b', r: .45, tex: 'oak' }, ashwood: { c: '#856d59', r: .5, tex: 'oak' }, floorW: { c: '#d3c5ae', r: .45, tex: 'plank' }, trav: { c: '#d8c9b3', r: .5, tex: 'stone' }, greige: { c: '#d6cbbd', r: .55 }, taupeP: { c: '#b9ab9b', r: .55 },
     taupe: { c: '#a89a8b', r: .95, tex: 'fab' }, cream: { c: '#eee6d8', r: .95, tex: 'fab' }, boucle: { c: '#ece3d5', r: 1, tex: 'fab' }, cognac: { c: '#94603f', r: .55, tex: 'fab' }, cognacP: { c: '#94603f', r: .5 }, rugD: { c: '#8d8378', r: 1, tex: 'fab' },
-    sage: { c: '#b9a892', r: .7 }, sageF: { c: '#9aa98c', r: .9, tex: 'fab' }, ochre: { c: '#d3a04a', r: .9, tex: 'fab' }, ochreP: { c: '#d3a04a', r: .7 }, olive: { c: '#6d6f4e', r: .85 }, olive2: { c: '#6d6f4e', r: .85, tex: 'fab' }, oliveF: { c: '#77785a', r: .95, tex: 'fab' },
+    sage: { c: '#c6b79f', r: .7 }, sageF: { c: '#9aa98c', r: .9, tex: 'fab' }, ochre: { c: '#d3a04a', r: .9, tex: 'fab' }, ochreP: { c: '#d3a04a', r: .7 }, olive: { c: '#6d6f4e', r: .85 }, olive2: { c: '#6d6f4e', r: .85, tex: 'fab' }, oliveF: { c: '#77785a', r: .95, tex: 'fab' },
     smoke: { c: '#4a3a30', r: .06, a: .5 }, clear: { c: '#e8efee', r: .03, a: .1 }, art1: { c: '#e8d9c0', r: .8 },
     fridge: { c: '#1d1f21', r: .22 }, locB: { c: '#4f86a6', r: .4 }, locW: { c: '#f4f5f4', r: .35 },
     // Bàn có sẵn và đồ trên bàn
@@ -28,18 +28,18 @@
     // Lưỡi hổ viền vàng (lh) và cây hạnh phúc (hp)
     lhA: { c: '#3d6a45', r: .55 }, lhB: { c: '#557d4d', r: .55 }, lhV: { c: '#d9cb77', r: .55 }, hpA: { c: '#3f7c3b', r: .42 }, hpB: { c: '#5f9a4a', r: .42 }, hpT: { c: '#8b7558', r: .8 },
     // Ba tranh động lực trên bàn làm việc: img = ảnh phủ trọn mặt tranh
-    // Tranh hướng dương cạnh cửa chính; ảnh cưới, ảnh của con chỉ vẽ hình minh hoạ vì trang công khai
-    brassK: { c: '#e9dcc0', r: .45 }, tranhHD: { c: '#ffffff', r: .9, img: 'anh/tranh-huong-duong.jpg' }, anhCuoi: { c: '#ffffff', r: .8, img: 'anh/anh-cuoi-minh-hoa.jpg' }, anhTrai: { c: '#ffffff', r: .8, img: 'anh/anh-con-trai-minh-hoa.jpg' }, anhGai: { c: '#ffffff', r: .8, img: 'anh/anh-con-gai-minh-hoa.jpg' },
+    // Ảnh cưới, ảnh của con chỉ vẽ hình minh hoạ vì trang công khai
+    brassK: { c: '#e9dcc0', r: .45 }, anhCuoi: { c: '#ffffff', r: .8, img: 'anh/anh-cuoi-minh-hoa.jpg' }, anhTrai: { c: '#ffffff', r: .8, img: 'anh/anh-con-trai-minh-hoa.jpg' }, anhGai: { c: '#ffffff', r: .8, img: 'anh/anh-con-gai-minh-hoa.jpg' },
     // Bộ bàn tròn gia chủ chọn: mặt vân đá, gỗ nâu đậm, nệm be
     tham: { c: '#ffffff', r: 1, img: 'anh/tham.jpg' }, thamV: { c: '#6b5040', r: 1, tex: 'fab' },
     brassT: { c: '#b8904f', r: .32, k: 1 },
     daBan: { c: '#ffffff', r: .14, img: 'anh/mat-ban-da.jpg' }, ocCho: { c: '#4b3527', r: .42 }, daBe: { c: '#d9d0c1', r: .6 },
     tranh1: { c: '#ffffff', r: .9, img: 'anh/tranh-1.jpg' }, tranh2: { c: '#ffffff', r: .9, img: 'anh/tranh-2.jpg' }, tranh3: { c: '#ffffff', r: .9, img: 'anh/tranh-3.jpg' },
     // Phòng vợ chồng: be và nâu đất
-    earthF: { c: '#806d5e', r: .95, tex: 'fab' }, earthF2: { c: '#a39483', r: .95, tex: 'fab' }, earthWall: { c: '#e7dece', r: .85 }, ochreF: { c: '#9a8876', r: .95, tex: 'fab' }, clay: { c: '#b39a82', r: .7 },
+    earthF: { c: '#d3c5af', r: .95, tex: 'fab' }, earthF2: { c: '#c9b9a1', r: .95, tex: 'fab' }, earthWall: { c: '#e7dece', r: .85 }, ochreF: { c: '#bba88d', r: .95, tex: 'fab' }, clay: { c: '#bda283', r: .7 },
     // Túi xách và mỹ phẩm trên kệ trang điểm
-    leaC: { c: '#eadfcd', r: .5 }, leaT: { c: '#b29578', r: .5 }, leaB: { c: '#5f4636', r: .45 }, perfA: { c: '#dfb473', r: .08 }, perfB: { c: '#e6c5b8', r: .08 }, lip1: { c: '#a5493f', r: .4 }, lip2: { c: '#c97c6c', r: .4 }, nude: { c: '#dcb9a2', r: .5 },
-    book1: { c: '#85715f', r: .8 }, book2: { c: '#b8ab99', r: .8 }, book3: { c: '#d2c0a7', r: .8 }, book4: { c: '#eee8dc', r: .8 }
+    leaC: { c: '#eadfcd', r: .5 }, leaT: { c: '#b99e7c', r: .5 }, leaB: { c: '#5f4636', r: .45 }, perfA: { c: '#dfb473', r: .08 }, perfB: { c: '#e6c5b8', r: .08 }, lip1: { c: '#a5493f', r: .4 }, lip2: { c: '#c97c6c', r: .4 }, nude: { c: '#dcb9a2', r: .5 },
+    book1: { c: '#8b745e', r: .8 }, book2: { c: '#b8ab99', r: .8 }, book3: { c: '#d2c0a7', r: .8 }, book4: { c: '#eee8dc', r: .8 }
   };
 
   // ---- Tường. ex = tường có sẵn thấy trong video, new = vách nhẹ xây thêm
@@ -183,7 +183,9 @@
           else if (!cut) seg(o.s, o.e, 1.1, 1.16, 'alu', .035);
           seg(o.s, o.e, o.z0, t1, 'glass', .004);
         }
-        if (o.k === 'main') { seg(o.s + .045, o.e - .045, .01, t1 - (cut ? 0 : .045), 'oak', .02); }
+        if (o.k === 'main') { seg(o.s + .045, o.e - .045, .01, t1 - (cut ? 0 : .045), 'oak', .02);
+          // Tay nắm gạt inox mờ như cửa thật, bản lề ở phía cột
+          if (!cut) { B(4.598, .019, .93, 4.634, .029, 1.16, 'steel', .003); B(4.606, .029, 1.055, 4.626, .066, 1.075, 'steel', .003); B(4.606, .056, 1.055, 4.73, .07, 1.075, 'steel', .004); C(4.616, .024, .975, .985, .006, 'graph'); } }
         if (o.k === 'gdoor' || o.k === 'wc') { const m = o.k === 'wc' ? 'frost' : 'glass'; seg(o.s + .045, o.e - .045, .08, t1 - .05, m, .006); seg(o.s + .045, o.e - .045, .01, .12, 'alu', .02); seg(o.s + .045, o.s + .12, .01, t1, 'alu', .02); seg(o.e - .12, o.e - .045, .01, t1, 'alu', .02); if (!cut) seg(o.s + .045, o.e - .045, o.z1 - .12, o.z1 - .045, 'alu', .02); }
       });
       ws(c, L + h, 0, top);
@@ -230,7 +232,7 @@
     const keo = (ax, f, s, a, b, L, m, c) => { const Q = (d0, u0, z0, d1, u1, z1, k, r) => { const p = f + s * d0, q = f + s * d1, lo = Math.min(p, q), hi_ = Math.max(p, q); ax === 'x' ? B(lo, u0, z0, hi_, u1, z1, k, r) : B(u0, lo, z0, u1, hi_, z1, k, r); };
       Q(L, a, .08, L + .018, b, .28, m, .004); Q(0, a + .02, .09, L, b - .02, .1, 'milk'); [[a + .02, a + .032], [b - .032, b - .02]].forEach(q => Q(0, q[0], .1, L, q[1], .24, 'milk'));
       const n = 3, w = (b - a - .08) / n; for (let i = 0; i < n; i++) { const u = a + .04 + i * w; [0, 1, 2].forEach(k => Q(.03 + k * .004, u + .012 + k * .003, .1 + k * .038, L - .03 - k * .004, u + w - .012 - k * .003, .136 + k * .038, c[(i + k) % c.length], .014)); } };
-    const ward = (x0, y0, x1, y1, n, face, m, h) => { const H0 = h || 2.45; B(x0, y0, 0, x1, y1, .08, 'graph'); B(x0, y0, .08, x1, y1, H0, m); const w = (x1 - x0) / n, fy = face > 0 ? y1 : y0, d = .018 * face; for (let i = 0; i < n; i++) { B(x0 + i * w + .003, fy, .085, x0 + (i + 1) * w - .003, fy + d, H0 - .003, m, .003); const hx = i % 2 ? x0 + i * w + .05 : x0 + (i + 1) * w - .05; B(hx - .008, fy + d, .95, hx + .008, fy + d * 2, 1.35, 'brass'); } };
+    const ward = (x0, y0, x1, y1, n, face, m, h) => { const H0 = h || 2.45; B(x0, y0, 0, x1, y1, .08, 'graph'); B(x0, y0, .08, x1, y1, H0, m); const w = (x1 - x0) / n, fy = face > 0 ? y1 : y0, d = .018 * face; for (let i = 0; i < n; i++) { B(x0 + i * w + .003, fy, .085, x0 + (i + 1) * w - .003, fy + d, H0 - .003, m, .003); const hx = i % 2 ? x0 + i * w + .05 : x0 + (i + 1) * w - .05; B(hx - .008, fy + d, .95, hx + .008, fy + d * 2, 1.35, 'steel'); } };
     const chairD = (x, y, dir, m) => { const c = Math.cos(dir), s = Math.sin(dir); [[-.18, -.18], [.18, -.18], [-.18, .18], [.18, .18]].forEach(q => C(x + q[0], y + q[1], 0, .43, .014, 'oakDark')); B(x - .22, y - .22, .42, x + .22, y + .22, .48, m, .025); const bx = x - c * .2, by = y - s * .2; Math.abs(c) > .5 ? B(bx - .02, by - .21, .56, bx + .02, by + .21, .82, m, .02) : B(bx - .21, by - .02, .56, bx + .21, by + .02, .82, m, .02); [-.18, .18].forEach(q => Math.abs(c) > .5 ? C(bx, by + q, .42, .8, .012, 'oakDark') : C(bx + q, by, .42, .8, .012, 'oakDark')); };
     const chairO = (x, y, f, m) => { C(x, y, .05, .42, .025, 'graph'); C(x, y, .02, .06, .2, 'graph'); B(x - .22, y - .22, .42, x + .22, y + .22, .5, m, .03); B(x - .2, y - f * .22 - .025, .55, x + .2, y - f * .22 + .025, .95, m, .025); B(x - .025, y - f * .22 - .02, .4, x + .025, y - f * .22 + .02, .6, 'graph'); };
 
@@ -302,13 +304,13 @@
     zone(0, 0);
     // Tủ cạnh cửa, hông phía giường có hốc làm tab cho người nằm ngoài
     { const a = 6.1, b = 6.74, c = 6.53, y = .085, e = .642, T = 2.35, w = (b - a) / 2; B(a, y, 0, b, e, .08, 'graph'); B(a, y, .08, c, e, T, 'milk'); B(c, y, .08, b, e, .52, 'milk'); B(c, .52, .52, b, e, .88, 'milk'); B(c, y, .88, b, e, T, 'milk'); B(c, y, .52, b + .004, .52, .538, 'ash', .002);
-      [0, 1].forEach(i => { B(a + i * w + .003, e, .085, a + (i + 1) * w - .003, e + .018, T - .003, 'milk', .003); const x = a + w + (i ? .05 : -.05); B(x - .008, e + .018, .95, x + .008, e + .036, 1.35, 'brass'); });
+      [0, 1].forEach(i => { B(a + i * w + .003, e, .085, a + (i + 1) * w - .003, e + .018, T - .003, 'milk', .003); const x = a + w + (i ? .05 : -.05); B(x - .008, e + .018, .95, x + .008, e + .036, 1.35, 'steel'); });
       C(6.64, .28, .538, .63, .03, 'clay', .022); C(6.64, .28, .63, .73, .055, 'lamp', .04); B(6.57, .38, .538, 6.71, .48, .56, 'earthF2', .003); }
     { const X = 8.97, a = .085, b = 1.06, T = 2.385, w = (b - a) / 3; B(X + .03, a, 0, 9.515, b, .08, 'graph'); B(X, a, .08, 9.515, b, T, 'milk', .012); B(9.515, .625, 0, 9.575, b, 2.7, 'milk'); B(9.5, .975, 0, 9.735, b, 2.7, 'milk');
-      [0, 1, 2].forEach(i => { B(X - .018, a + i * w + .003, .085, X, a + (i + 1) * w - .003, T - .003, 'milk', .003); const y = i === 1 ? a + 2 * w - .05 : i ? a + 2 * w + .05 : a + w - .05; B(X - .036, y - .008, .95, X - .018, y + .008, 1.35, 'brass'); });
+      [0, 1, 2].forEach(i => { B(X - .018, a + i * w + .003, .085, X, a + (i + 1) * w - .003, T - .003, 'milk', .003); const y = i === 1 ? a + 2 * w - .05 : i ? a + 2 * w + .05 : a + w - .05; B(X - .036, y - .008, .95, X - .018, y + .008, 1.35, 'steel'); });
       hi(() => { B(X, .205, T, 9.515, b, CEIL, 'milk'); B(X - .018, .208, T + .003, X, b - .003, 2.697, 'milk', .003); B(9.515, .625, 2.7, 9.575, b, CEIL, 'milk'); B(9.575, .975, 2.7, 9.735, b, CEIL, 'milk'); }); }
     hi(() => khung('y', 2.824, -1, 7.12, 8.12, 1.25, 1.95, 'anhCuoi', 'brassK', .05, .035));
-    zone(-1.13, 0); B(7.91, .08, .1, 9.585, .2, 1.12, 'earthF', .045); B(7.95, .2, .05, 9.55, 2.2, .3, 'ash', .012); { const q = zx; zone(0, 0); [[.68, 1.42], [1.43, 2.17]].forEach(([a, b], i) => [[6.82, -1, .42], [8.42, 1, .36]].forEach(([f, d, L]) => { if (mo === 2) return keo('x', f, d, a, b, L, 'ash', i ? ['milkF', 'earthF2', 'sage'] : ['earthF2', 'milkF', 'butterF']); B(Math.min(f, f + d * .014), a, .07, Math.max(f, f + d * .014), b, .285, 'ash', .003); B(Math.min(f + d * .013, f + d * .02), (a + b) / 2 - .09, .255, Math.max(f + d * .013, f + d * .02), (a + b) / 2 + .09, .267, 'brass'); })); zone(q, 0); } B(7.98, .2, .3, 9.52, 2.19, .5, 'linen', .05); B(7.93, .8, .33, 9.57, 2.22, .56, 'white', .05); B(7.91, 1.42, .4, 9.59, 1.95, .58, 'earthF2', .04);
+    zone(-1.13, 0); B(7.91, .08, .1, 9.585, .2, 1.12, 'earthF', .045); B(7.95, .2, .05, 9.55, 2.2, .3, 'ash', .012); { const q = zx; zone(0, 0); [[.68, 1.42], [1.43, 2.17]].forEach(([a, b], i) => [[6.82, -1, .42], [8.42, 1, .36]].forEach(([f, d, L]) => { if (mo === 2) return keo('x', f, d, a, b, L, 'ash', i ? ['milkF', 'earthF2', 'sage'] : ['earthF2', 'milkF', 'butterF']); B(Math.min(f, f + d * .014), a, .07, Math.max(f, f + d * .014), b, .285, 'ash', .003); B(Math.min(f + d * .013, f + d * .02), (a + b) / 2 - .09, .255, Math.max(f + d * .013, f + d * .02), (a + b) / 2 + .09, .267, 'steel'); })); zone(q, 0); } B(7.98, .2, .3, 9.52, 2.19, .5, 'linen', .05); B(7.93, .8, .33, 9.57, 2.22, .56, 'white', .05); B(7.91, 1.42, .4, 9.59, 1.95, .58, 'earthF2', .04);
     [[8.02, 8.7], [8.8, 9.48]].forEach(q => { B(q[0], .22, .5, q[1], .6, .72, 'white', .07); B(q[0] + .04, .42, .52, q[1] - .04, .76, .7, 'cream', .07); }); B(8.5, .64, .54, 9.0, .82, .75, 'butterF', .07);
     hi(() => { B(7.875, .076, .08, 9.585, .083, 1.35, 'earthWall'); B(7.875, .076, 1.35, 9.585, .1, 1.375, 'ash'); tag('p', () => { C(8.6, 1.5, 2.35, CEIL, .004, 'ash'); C(8.6, 1.5, 2.2, 2.35, .25, 'cream', .2); C(8.6, 1.5, 2.195, 2.2, .22, 'lamp'); }); B(9.3, 2.6, 2.3, 10.2, 2.82, 2.58, 'white', .04); });
     B(7.75, 1.0, .013, 9.98, 2.5, .026, 'cream');
@@ -463,20 +465,36 @@
       for (let i = 0; i < 12; i++) T(i * Math.PI / 6, i % 3 ? .096 : .086, .104, i % 3 ? .0016 : .0028, 'graph', y - .0305); T(305 * Math.PI / 180, -.012, .056, .0036, 'graph', y - .033); T(60 * Math.PI / 180, -.014, .086, .0026, 'graph', y - .035); add({ k: 'c', ax: 'y', p: [x, y - .036, z, .004, .006, .006], m: 'brass' }); });
     // Cánh mỏng che tủ điện trên tường bên trái cửa chính
     zone([[3.265, 2.96], [3.815, 3.51], [3.93, 3.6], [4.66, 4.46], [4.88, 4.75]], 0);
-    { hi(() => { B(4.06, .076, 1.33, 4.51, .094, 1.65, 'ash', .003); B(4.075, .094, 1.345, 4.495, .098, 1.635, 'milkF'); });
-      // Gương soi cả người 48 x 160 ở góc cạnh cửa WC 2, kệ giày 104 x 28 x 112, tranh hướng dương 80 x 55 phía trên tủ điện (toạ độ thật). Kệ thấp hơn tủ điện 21 cm, mép kệ không lấn cửa WC 2 và cửa chính
-      { const q0 = zx; zone(0, 0); const a = 3.46, b = 4.5, y = .355, m = 3.98, w = .022, N = [.14, .31, .48, .65, .82], top = 1.1;
-        [a, b - w].forEach(x => B(x, .08, 0, x + w, y, top, 'milk')); B(m - w / 2, .085, N[0], m + w / 2, y - .006, top, 'milk'); B(a, .08, top, b, y, top + .022, 'ash', .004);
-        const khoang = [[a + w, m - w / 2], [m + w / 2, b - w]]; N.forEach(z => khoang.forEach(q => B(q[0], .085, z - .018, q[1], y - .006, z, 'ash')));
+    {
+      // Gương soi cả người 48 x 160 ở góc cạnh cửa WC 2; tủ kịch trần 104 x 30 (toạ độ thật) ba phần: giày ở dưới, hốc hở quanh tủ điện và công tắc để mũ bảo hiểm, quần áo mặc nhà ở trên.
+      // Hốc không có lưng và không có vách giữa để tủ điện luôn mở được
+      { const q0 = zx; zone(0, 0); const a = 3.46, b = 4.5, y = .36, m = 3.98, w = .018, HD = 1.05, HT = 1.72, top = CEIL - .03, N = [.158, .336, .514, .692, .87], K = [HT + w, 2.07, 2.4], op = mo === 3;
+        [[a, a + w], [b - w, b]].forEach(q => B(q[0], .08, 0, q[1], y, top, 'milk')); B(a, .08, top, b, y - .01, CEIL - .002, 'milk');
+        [[N[0] - w, HD - w], [HT + w, top]].forEach(z => B(m - w / 2, .085, z[0], m + w / 2, y - .004, z[1], 'milk'));
+        B(a + w, .08, HD - w, b - w, y + .018, HD, 'ash', .003); B(a + w, .08, HT, b - w, y + .018, HT + w, 'ash', .003); [[a + w, a + w + .006], [b - w - .006, b - w]].forEach(q => B(q[0], .08, HD, q[1], y, HT, 'ash')); B(a + w, .08, top - w, b - w, y - .002, top, 'milk');
+        hi(() => B(a + .04, .3, HT - .008, b - .04, .318, HT, 'led'));
+        const khoang = [[a + w, m - w / 2], [m + w / 2, b - w]]; N.concat(K.slice(1)).forEach(z => khoang.forEach(q => B(q[0], .085, z - w, q[1], y - .006, z, 'ash')));
+        // Bốn cánh, hai cánh dưới có khe thoáng
+        [[.142, HD - .003, HD - .24], [HT + .003, top, HT + .06]].forEach(([z0, z1, zh], i) => [[a, m - .002, 0], [m + .002, b, 1]].forEach(([p, q, r]) => {
+          if (op) { const x = r ? b - .018 : a; B(x, y + .002, z0, x + .018, y + .52, z1, 'milk', .003); return; }
+          B(p, y + .002, z0, q, y + .02, z1, 'milk', .003); B(r ? p + .014 : q - .026, y + .02, zh, r ? p + .026 : q - .014, y + .034, zh + .18, 'ash', .003);
+          if (!i) [0, 1, 2].forEach(k => B((p + q) / 2 - .09, y + .018, .2 + k * .018, (p + q) / 2 + .09, y + .0225, .207 + k * .018, 'graph')); }));
+        // Quần áo mặc nhà: mỗi người một giỏ ở tầng thấp nhất, tầng giữa quần áo xếp chồng, tầng trên khăn tắm và đồ ít dùng
+        const gap = (c, z, W, h, ms) => ms.forEach((k, i) => B(c - W / 2 + (i % 2) * .004, .1, z + i * h, c + W / 2 - (i % 3) * .004, y - .03, z + (i + 1) * h - .003, k, .011));
+        khoang.forEach((q, s) => { const L = q[1] - q[0], c = [q[0] + L * .26, q[0] + L * .74];
+          c.forEach((x, i) => { const z = K[0], o = (d, e, g2, h2, z0, z1, k) => B(x + d, e, z0, x + g2, h2, z1, k || 'butterP', .005); o(-.108, .1, .108, y - .016, z, z + .012); o(-.108, .1, -.1, y - .016, z, z + .17); o(.1, .1, .108, y - .016, z, z + .17); o(-.108, .1, .108, .108, z, z + .17); o(-.108, y - .024, .108, y - .016, z, z + .17); B(x - .035, y - .0165, z + .115, x + .035, y - .0145, z + .14, 'ash'); gap(x, z + .07, .185, .034, [['blueF', 'white', 'skyP', 'graph'], ['clay', 'milkF', 'butterP', 'coralP'], ['sageF', 'white', 'coralP', 'sageF'], ['skyP', 'graph', 'white', 'clay']][s * 2 + i]); });
+          c.forEach((x, i) => gap(x, K[1], .2, .036, [['white', 'blueF', 'clay', 'skyP', 'white', 'butterP'], ['coralP', 'white', 'ochreF', 'milkF', 'clay'], ['white', 'sageF', 'coralP', 'white', 'skyP'], ['graph', 'skyP', 'white', 'blueF', 'butterP', 'white']][s * 2 + i]));
+          if (s) { B(q[0] + .03, .1, K[2], q[1] - .03, y - .02, K[2] + .2, 'milkF', .01); B(q[0] + L / 2 - .05, y - .0205, K[2] + .13, q[0] + L / 2 + .05, y - .0185, K[2] + .16, 'ash'); } else c.forEach(x => [0, 1, 2].forEach(i => add({ k: 'c', ax: 'y', p: [x + (i - 1) * .07 * (i < 2 ? 1 : 0) + (i === 2 ? 0 : i ? .035 : .035), .22, K[2] + (i === 2 ? .165 : .055), .22, .052, .052], m: ['white', 'butterP', 'skyP'][i] }))); });
         // Một đôi giày quay mũi ra ngoài: đế, mũi thấp, gót cao; dép chỉ có đế và quai
         const doi = (c, z, L, m1, dep) => [-.052, .052].forEach(d => { const u = c + d, k = .043, Y = .35 - .006, y0 = Y - L; B(u - k, y0, z, u + k, Y, z + .022, dep ? m1 : 'white', .01); if (dep) { B(u - k, y0 + L * .5, z + .02, u + k, y0 + L * .8, z + .055, m1, .016); return; }
           B(u - k + .003, y0 + .004, z + .02, u + k - .003, Y - .005, z + .066, m1, .022); B(u - k + .004, y0 + .006, z + .05, u + k - .004, y0 + L * .55, z + .108, m1, .02); });
         const X = khoang.flatMap(q => [.27, .73].map(t => q[0] + (q[1] - q[0]) * t));
         [['graph', .25], ['blueF', .24], ['clay', .21], ['sage', .19]].forEach(([c, L], i) => doi(X[i], .002, L, c, 1));
-        [[['butterP', .17], ['blueF', .18], ['clay', .17], ['sage', .18]], [['milkF', .2], ['clay', .21], ['graph', .19], ['butterP', .2]], [['clay', .23], ['milkF', .22], ['sage', .23], ['clay', .22]], [['graph', .255], ['clay', .25], ['blueF', .255], ['graph', .25]]].forEach((r, t) => r.forEach(([c, L], i) => doi(X[i], N[t], L, c)));
-        [[3.605, 'graph'], [3.85, 'white'], [4.122, 'butterP'], [4.358, 'sage']].forEach(([x, c]) => { const z = N[4]; S(x, .225, z + .109, .112, .125, .105, c); S(x, .3, z + .119, .085, .062, .045, 'screen'); C(x, .225, z, z + .047, .088, 'graph'); });
+        [[['butterP', .17], ['blueF', .18], ['clay', .17], ['sage', .18]], [['milkF', .2], ['clay', .21], ['graph', .19], ['butterP', .2]], [['clay', .23], ['milkF', .22], ['sage', .23], ['clay', .22]], [['graph', .255], ['clay', .25], ['blueF', .255], ['graph', .25]], [['white', .23], ['graph', .24], ['clay', .25], ['milkF', .24]]].forEach((r, t) => r.forEach(([c, L], i) => doi(X[i], N[t], L, c)));
+        [[3.605, 'graph'], [3.85, 'white'], [4.112, 'butterP'], [4.355, 'sage']].forEach(([x, c]) => { const z = HD; S(x, .225, z + .109, .112, .125, .105, c); S(x, .3, z + .119, .085, .062, .045, 'screen'); C(x, .225, z, z + .047, .088, 'graph'); });
         B(2.9, .094, .32, 3.38, .118, 1.92, 'ash', .004); B(2.915, .1175, .335, 3.365, .1195, 1.905, 'mirror');
-        hi(() => khung('y', .076, 1, 3.6, 4.4, 1.72, 2.27, 'tranhHD', 'ash', .014, .026)); zone(q0, 0); }
+        // Tủ điện có sẵn, khoảng 33 x 20, nắp trắng
+        hi(() => { B(3.905, .076, 1.4, 4.235, .09, 1.6, 'white', .004); B(3.935, .09, 1.435, 4.205, .0925, 1.565, 'offwhite', .002); }); zone(q0, 0); }
       hi(() => { B(4.6, .076, 1.42, 4.67, .088, 1.54, 'white'); const q_ = zx; zone(0, 0); B(2.873, .4, 2.2, 2.879, 1.03, 2.34, 'graph'); [2.235, 2.27, 2.305].forEach(z => B(2.878, .41, z, 2.882, 1.02, z + .012, 'alu')); zone(q_, 0); });
     } hi(() => { B(4.88, .076, 2.22, 5.15, .13, 2.36, 'white'); });
 
@@ -556,19 +574,18 @@
   // Danh mục nội thất: phòng, tên, kích thước D x R x C (cm), chất liệu
   const FURN = [
     ['living', 'Sofa phủ hết mảng tường', '174 × 87 × 78', 'Vải kem, tháo giặt được, lòng ngồi 132 cm, tay vịn phía cửa dày 8 cm, tay vịn phía bếp rộng 34 cm có mặt gỗ để ly', ["sofa", "Tây Nam"]],
-    ['living', 'Vách tivi kín kệ', '204 × 35 × 272', 'Gỗ công nghiệp trắng sữa và vân gỗ nâu đất, TV 50 inch ngay trước giữa chỗ ngồi sofa, hai cột kệ sách khoảng 40 cm liền nhau, tủ kín trên và dưới', ["tv"]],
+    ['living', 'Vách tivi kín kệ', '204 × 35 × 272', 'Gỗ công nghiệp trắng sữa và vân gỗ sồi be, TV 50 inch ngay trước giữa chỗ ngồi sofa, hai cột kệ sách khoảng 40 cm liền nhau, tủ kín trên và dưới', ["tv"]],
     ['living', 'Thảm phòng khách', '160 × 230', 'Kiểu thảm dệt cổ điển, nền kem be, hoa văn nâu đất, sợi ngắn dễ hút bụi', ["rug", "", "Màu nâu đất thuộc Thổ, hợp chung cả nhà"]],
     ['living', 'Bàn sofa tròn', 'Ø70 × 38', 'Mặt vân đá sáng, thân nan gỗ nâu đậm bo tròn, viền vàng đồng, cùng kiểu với bàn ăn', ["tea", "", "Mặt tròn, không có góc nhọn, cách sofa khoảng 35 cm"]],
     ['living', 'Bàn ăn tròn', 'Ø100 × 76', 'Mặt vân đá sáng, khung gỗ nâu đậm, đủ chỗ cho bốn người, đặt cạnh cửa sổ phòng khách', ["dine", "", "Mặt tròn, không có góc nhọn. Nằm trên trục cửa chính nhưng cách hơn 4 m, không đối cửa WC", 1]],
     ['living', 'Ghế ăn (4)', '46 × 50 × 93', 'Lưng tròn gỗ nâu đậm, nệm be. Ăn xong đẩy sát bàn cho rộng lối đi', ["seat", "", "Một ghế nằm trước bàn thờ, cách khoảng 56 cm, đẩy gọn khi thắp nhang. Đầu người ngồi ở ngoài mép dầm"]],
-    ['living', 'Tủ giày sau cột', '24 × 53 × 235', 'Gỗ công nghiệp trắng sữa, khay kéo vân gỗ nâu đất: tầng dép, 6 tầng giày khoảng 12 đôi, một nửa là cỡ nhỏ, hốc chìa khoá, ngăn dù, hai ngăn đồ linh tinh. Mặt tủ quay ra ban công', ["shoe", "", "Cánh kín, khuất sau cột khi nhìn từ ngoài cửa. Cách bàn thờ hơn 4 m"]],
+    ['living', 'Tủ giày sau cột', '24 × 53 × 235', 'Gỗ công nghiệp trắng sữa, khay kéo vân gỗ sồi be: tầng dép, 6 tầng giày khoảng 12 đôi, một nửa là cỡ nhỏ, hốc chìa khoá, ngăn dù, hai ngăn đồ linh tinh. Mặt tủ quay ra ban công', ["shoe", "", "Cánh kín, khuất sau cột khi nhìn từ ngoài cửa. Cách bàn thờ hơn 4 m"]],
     ['living', 'Bàn thờ Thần Tài, Ông Địa', '48 × 41 × 61', 'Gỗ, cao 61 cm chưa tính đế 8 cm, đèn LED, đặt sát sàn giữa hai cửa phòng của bé, mặt quay Đông Bắc', ["altar", "Đông Bắc", "Lưng tựa tường đặc, nhìn chéo thấy cửa chính"]],
-    ['living', 'Kệ giày cạnh gương', '104 × 28 × 112', 'Gỗ công nghiệp, hông trắng sữa, các tầng nâu đất, bắt vít vào tường. Sát sàn để dép, bốn tầng giày khoảng 16 đôi, tầng trên cùng cao 28 cm để bốn mũ bảo hiểm nửa đầu', ["shoe", "", "Cạnh cửa chính, thấp hơn mắt người. Không lấn cửa WC 2, không che tủ điện"]],
-    ['living', 'Gương soi cả người', '48 × 2,5 × 160', 'Gắn tường ở góc cạnh cửa WC 2, đáy cách sàn 32 cm, khung nâu đất mảnh, kính an toàn dán phim chống vỡ', ["mirror", "", "Cùng tường với cửa chính nên không đối cửa. Từ gương chỉ thấy mặt hông tủ thờ cách hơn 4 m, không thấy tượng"]],
-    ['living', 'Đồng hồ treo tường', 'Ø25', 'Viền nâu đất, mặt trắng, máy chạy êm, treo ở mặt cột cạnh bàn ăn, tâm cách sàn 1,92 m', ["clock", "", "Nằm ngoài trục cửa chính, không ở trên đầu người ngồi, không ở trên bàn thờ"]],
+    ['living', 'Tủ kịch trần cạnh gương', '104 × 30 × 275', 'Gỗ công nghiệp trắng sữa, tầng và hốc vân gỗ sồi be cùng màu cửa chính, bắt chắc vào tường. Dưới: dép sát sàn và 5 tầng giày kín khoảng 20 đôi. Giữa: hốc hở có đèn quanh tủ điện, để bốn mũ bảo hiểm. Trên: bốn giỏ và hai tầng quần áo mặc nhà, khăn', ["shoe", "", "Giày ở dưới, mũ ở giữa, quần áo sạch ở trên. Cùng tường với cửa chính nên không đối cửa, tủ điện và công tắc luôn để hở"]],
+    ['living', 'Gương soi cả người', '48 × 2,5 × 160', 'Gắn tường ở góc cạnh cửa WC 2, đáy cách sàn 32 cm, khung sồi be mảnh, kính an toàn dán phim chống vỡ', ["mirror", "", "Cùng tường với cửa chính nên không đối cửa. Từ gương chỉ thấy mặt hông tủ thờ cách hơn 4 m, không thấy tượng"]],
+    ['living', 'Đồng hồ treo tường', 'Ø25', 'Viền sồi be, mặt trắng, máy chạy êm, treo ở mặt cột cạnh bàn ăn, tâm cách sàn 1,92 m', ["clock", "", "Nằm ngoài trục cửa chính, không ở trên đầu người ngồi, không ở trên bàn thờ"]],
     ['living', 'Giàn phơi gắn trần ở ban công', 'Hai thanh dài 200, rộng 45', 'Nhôm và inox, hạ xuống bằng tay quay, tổng 4 m phơi', ["dry", "", "Nằm trong lan can, dồn đồ về phía cục nóng cho bớt che cửa sổ phòng khách"]],
     ['living', 'Ba chậu lưỡi hổ ở ban công', 'Cao 62, 80, 100, chậu Ø20 đến 24', 'Loại viền vàng, chậu trắng kem và vàng đất, xếp cao dần về phía cục nóng, sát tường nhà', ["tree", "", "Ban công ở góc Đông Nam thuộc Mộc nên rất hợp cây. Lá đứng, không vướng đồ phơi"]],
-    ['living', 'Tranh đồng hoa hướng dương', '80 × 2,5 × 55', 'Canvas, khung nâu đất mảnh, treo phía trên tủ điện, đáy cách sàn 1,72 m', ["art", "", "Màu vàng thuộc Thổ, hợp góc Tây Bắc thuộc Kim. Con đường mở về phía mặt trời"]],
     ['living', 'Rèm kéo cửa ban công và cửa sổ', 'Ray 253, cao 263, chạm sàn', 'Hai lớp chạy chung hộp ray trần: voan trắng phía kính, vải cản sáng màu kem phía trong', ["curtain", "", "Kéo voan trước cửa sổ khi mở cửa chính lâu"]],
     ['kitchen', 'Bàn làm việc', '160 × 60 × 75', 'Bàn có sẵn, mặt gỗ nâu, chân sắt đen, tủ đen bốn ngăn kéo và kệ nhỏ bên phải. Kê dọc tường cạnh cửa sổ, ngồi nhìn Tây Nam', ["desk", "Tây Nam", "Quay sang phải là thấy phần lớn cửa chính, cửa sổ ở bên trái"]],
     ['kitchen', 'Ghế làm việc lưng cao', '47 × 44 × 120', 'Nỉ nâu be, xoay được, lưng cao quá vai', ["chair", "Tây Nam", "Sau lưng là bếp từ, cách khoảng 1,4 m, không có vách che. Lưng ghế cao thay cho chỗ tựa", 1]],
@@ -581,28 +598,28 @@
     ['kitchen', 'Tủ trên bồn rửa', '181 × 34 × 105', 'Gỗ công nghiệp vân gỗ nâu đất đồng màu với tủ trên quầy nấu, có giá úp chén', ["upper"]],
     ['kitchen', 'Tủ lạnh', '70 × 64 × 180', 'Màu đen, đang có sẵn, nằm trong khung có sẵn rộng khoảng 75 cm, đã có ổ điện', ["fridge", "", "Cách bếp từ gần 2 m"]],
     ['kitchen', 'Quầy nấu dọc vách lô gia', '245 × 57 × 89', 'Mặt đá sáng, ngăn kéo sâu để nồi, khoang kéo gia vị 22 cm', ["stove", "Tây Nam", "Cách chậu rửa hơn 1,5 m"]],
-    ['master', 'Giường đôi có ngăn kéo', '160 × 200', 'Gỗ công nghiệp vân gỗ nâu đất, bốn ngăn kéo gầm giường rộng 74 cm, mỗi bên hai ngăn, đầu giường nỉ nâu đất, tấm phủ nâu nhạt, đầu quay Tây Bắc', ["bed", "Tây Bắc", "Cửa phòng ở bên hông, không đối chân giường"]],
+    ['master', 'Giường đôi có ngăn kéo', '160 × 200', 'Gỗ công nghiệp vân gỗ sồi be, bốn ngăn kéo gầm giường rộng 74 cm, mỗi bên hai ngăn, đầu giường nỉ be, tấm phủ be, đầu quay Tây Bắc', ["bed", "Tây Bắc", "Cửa phòng ở bên hông, không đối chân giường"]],
     ['master', 'Tủ áo cạnh cửa phòng', '64 × 58 × 235', 'Gỗ công nghiệp trắng sữa, 2 cánh, cao tới đáy dầm. Hông phía giường có hốc sâu 21 cm làm tab', ["ward"]],
-    ['master', 'Tủ áo chữ L, cánh quay ra giường', '98 × 55, cao sát trần', 'Gỗ công nghiệp trắng sữa, 3 cánh mỗi cánh 32 cm, tay nắm vàng đồng. Cách giường khoảng 50 cm, mở cánh không chạm giường', ["ward"]],
+    ['master', 'Tủ áo chữ L, cánh quay ra giường', '98 × 55, cao sát trần', 'Gỗ công nghiệp trắng sữa, 3 cánh mỗi cánh 32 cm, tay nắm inox mờ. Cách giường khoảng 50 cm, mở cánh không chạm giường', ["ward"]],
     ['master', 'Ảnh cưới', 'Khoảng 100 × 70, chưa đo', 'Ảnh có sẵn, khung trắng viền vàng, treo ở tường đối diện chân giường, đáy cách sàn 1,25 m. Hình trong mẫu là minh hoạ', ["art", "", "Không treo trên đầu giường. Nên dùng kính mờ để không phản chiếu giường"]],
-    ['master', 'Bàn trang điểm trong hốc cửa sổ', '156 × 46 × 76', 'Gỗ công nghiệp vân gỗ nâu đất, 6 ngăn kéo, ngồi nhìn Đông Bắc', ["desk", "Đông Bắc", "Cửa phòng ở phía sau, cách hơn 3 m, khép cửa khi ngồi"]],
+    ['master', 'Bàn trang điểm trong hốc cửa sổ', '156 × 46 × 76', 'Gỗ công nghiệp vân gỗ sồi be, 6 ngăn kéo, ngồi nhìn Đông Bắc', ["desk", "Đông Bắc", "Cửa phòng ở phía sau, cách hơn 3 m, khép cửa khi ngồi"]],
     ['master', 'Gương trong nắp bàn trang điểm', '88 × 44', 'Có đèn viền, gập xuống khi ngủ để không soi giường', ["vmir", "", "Gập vào nắp bàn khi ngủ"]],
-    ['master', 'Kệ trên bàn trang điểm', '144 × 28, cao sát trần', 'Gỗ công nghiệp vân gỗ nâu đất và trắng sữa, hai tầng hở cách sàn 148 cm: tầng dưới để dưỡng da, son, sơn móng, cọ; tầng trên để túi và hộp mũ. Hàng tủ kín trên cùng, đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
-    ['master', 'Kệ góc bo tròn', '44 × 44 × 259', 'Gỗ công nghiệp vân gỗ nâu đất, 6 tầng hở, góc ngoài bo bán kính 33 cm, đèn hắt phía sau, nối hai cánh tủ chữ L', ["shelf", "", "Góc bo, không chĩa cạnh nhọn vào giường"]],
-    ['master', 'Tủ áo chữ L, cánh trong hốc cửa sổ', '108 × 53, cao sát trần', 'Gỗ công nghiệp trắng sữa, 4 cánh, tay nắm vàng đồng, nối liền kệ góc bo', ["ward"]],
+    ['master', 'Kệ trên bàn trang điểm', '144 × 28, cao sát trần', 'Gỗ công nghiệp vân gỗ sồi be và trắng sữa, hai tầng hở cách sàn 148 cm: tầng dưới để dưỡng da, son, sơn móng, cọ; tầng trên để túi và hộp mũ. Hàng tủ kín trên cùng, đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
+    ['master', 'Kệ góc bo tròn', '44 × 44 × 259', 'Gỗ công nghiệp vân gỗ sồi be, 6 tầng hở, góc ngoài bo bán kính 33 cm, đèn hắt phía sau, nối hai cánh tủ chữ L', ["shelf", "", "Góc bo, không chĩa cạnh nhọn vào giường"]],
+    ['master', 'Tủ áo chữ L, cánh trong hốc cửa sổ', '108 × 53, cao sát trần', 'Gỗ công nghiệp trắng sữa, 4 cánh, tay nắm inox mờ, nối liền kệ góc bo', ["ward"]],
     ['master', 'Rèm kéo cửa sổ', 'Ray 109, cao 185', 'Voan trắng và vải cản sáng màu kem, rèm lửng trên mặt bàn trang điểm', ["curtain", ""]],
     ['girl', 'Ảnh của bé', 'Khoảng 35 × 50, chưa đo', 'Khung trắng nhẹ, treo ở mảng tường trống cạnh đầu giường, đáy cách sàn 1,3 m. Hình trong mẫu là minh hoạ', ["art", "", "Không ở trên đầu giường, không đối cửa WC 1, mở cửa phòng là thấy"]],
-    ['girl', 'Giường 1m4 có ngăn kéo', '141 × 199 × 48, tấm chân cao 90', 'Gỗ công nghiệp vân gỗ nâu đất, khung sát nệm, nệm 140 × 190 màu be, một gối xanh lá nhạt, đầu quay Tây Nam, tấm chân giường dày 2,8 cm, mép bo tròn', ["bed", "Tây Nam", "Chân giường đối một phần cửa phòng, đã có tấm chân cao 90 cm che, vẫn nên khép cửa khi ngủ. Cửa WC 1 nhìn về hông giường, cách khoảng 80 cm, bắt buộc có rèm và luôn đóng cửa", 1]],
-    ['girl', 'Bàn học dọc tường WC 2', '134 × 40 × 74', 'Gỗ công nghiệp vân gỗ nâu đất, hình chữ nhật, góc phía cửa WC 1 bo tròn, hộc 3 ngăn, ngồi nhìn Tây Bắc', ["desk", "Tây Bắc", "Cửa phòng ở bên phải, hơi chếch sau. Tựa vách WC nên phải lót chống ẩm"]],
+    ['girl', 'Giường 1m4 có ngăn kéo', '141 × 199 × 48, tấm chân cao 90', 'Gỗ công nghiệp vân gỗ sồi be, khung sát nệm, nệm 140 × 190 màu be, một gối xanh lá nhạt, đầu quay Tây Nam, tấm chân giường dày 2,8 cm, mép bo tròn', ["bed", "Tây Nam", "Chân giường đối một phần cửa phòng, đã có tấm chân cao 90 cm che, vẫn nên khép cửa khi ngủ. Cửa WC 1 nhìn về hông giường, cách khoảng 80 cm, bắt buộc có rèm và luôn đóng cửa", 1]],
+    ['girl', 'Bàn học dọc tường WC 2', '134 × 40 × 74', 'Gỗ công nghiệp vân gỗ sồi be, hình chữ nhật, góc phía cửa WC 1 bo tròn, hộc 3 ngăn, ngồi nhìn Tây Bắc', ["desk", "Tây Bắc", "Cửa phòng ở bên phải, hơi chếch sau. Tựa vách WC nên phải lót chống ẩm"]],
     ['girl', 'Ghế học', '44 × 47 × 95', 'Nỉ be, chọn loại trẻ em chỉnh được độ cao', ["chair", "Tây Bắc"]],
-    ['girl', 'Kệ sách hai tầng trên bàn', '134 × 22 × 34', 'Gỗ công nghiệp vân gỗ nâu đất, có bảng ghim và đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
+    ['girl', 'Kệ sách hai tầng trên bàn', '134 × 22 × 34', 'Gỗ công nghiệp vân gỗ sồi be, có bảng ghim và đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
     ['girl', 'Tủ áo ở góc sau cửa phòng', '120 × 55 × 210', 'Gỗ công nghiệp trắng sữa, 4 cánh, cao bằng vách ngang để không chắn sáng', ["ward"]],
     ['boy', 'Ảnh của bé', 'Khoảng 35 × 50, chưa đo', 'Khung trắng nhẹ, treo ở mặt cột bên hông giường, cạnh kệ sách, đáy cách sàn 1,25 m. Hình trong mẫu là minh hoạ', ["art", "", "Không ở trên đầu giường, vào phòng là thấy"]],
-    ['boy', 'Giường 1m4 có ngăn kéo', '146 × 195 × 48', 'Gỗ công nghiệp vân gỗ nâu đất, nệm 140 × 190 màu nâu be, đầu quay Tây Bắc, hai ngăn kéo lớn', ["bed", "Tây Bắc", "Cửa phòng ở bên hông, không đối chân giường. Dầm phía trên được che bằng trần hạ"]],
-    ['boy', 'Bàn học áp vách phòng khách', '110 × 50 × 74', 'Gỗ công nghiệp vân gỗ nâu đất, hộc 3 ngăn, ngồi nhìn Đông Bắc', ["desk", "Đông Bắc", "Cửa sổ ở bên phải, ghế không nằm dưới dầm"]],
-    ['boy', 'Ghế học', '47 × 44 × 92', 'Nỉ nâu be, chọn loại trẻ em chỉnh được độ cao', ["chair", "Đông Bắc"]],
-    ['boy', 'Kệ sách hai tầng trên bàn', '110 × 22 × 34', 'Gỗ công nghiệp vân gỗ nâu đất, có bảng ghim và đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
-    ['boy', 'Kệ hai tầng phía chân giường', '68 × 17', 'Gỗ công nghiệp vân gỗ nâu đất, không nằm trên đầu bé', ["shelf", "", "Ở phía chân, không nằm trên đầu bé"]],
+    ['boy', 'Giường 1m4 có ngăn kéo', '146 × 195 × 48', 'Gỗ công nghiệp vân gỗ sồi be, nệm 140 × 190 màu be, đầu quay Tây Bắc, hai ngăn kéo lớn', ["bed", "Tây Bắc", "Cửa phòng ở bên hông, không đối chân giường. Dầm phía trên được che bằng trần hạ"]],
+    ['boy', 'Bàn học áp vách phòng khách', '110 × 50 × 74', 'Gỗ công nghiệp vân gỗ sồi be, hộc 3 ngăn, ngồi nhìn Đông Bắc', ["desk", "Đông Bắc", "Cửa sổ ở bên phải, ghế không nằm dưới dầm"]],
+    ['boy', 'Ghế học', '47 × 44 × 92', 'Nỉ be, chọn loại trẻ em chỉnh được độ cao', ["chair", "Đông Bắc"]],
+    ['boy', 'Kệ sách hai tầng trên bàn', '110 × 22 × 34', 'Gỗ công nghiệp vân gỗ sồi be, có bảng ghim và đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
+    ['boy', 'Kệ hai tầng phía chân giường', '68 × 17', 'Gỗ công nghiệp vân gỗ sồi be, không nằm trên đầu bé', ["shelf", "", "Ở phía chân, không nằm trên đầu bé"]],
     ['boy', 'Rèm kéo cửa sổ', 'Ray 156, cao 137', 'Voan trắng và vải cản sáng màu kem, rèm lửng qua mép dưới cửa sổ 10 cm', ["curtain", ""]],
     ['kitchen', 'Tủ trên quầy nấu', '244 × 32 × 83', 'Gỗ công nghiệp vân gỗ nâu đất cùng màu bàn làm việc, đáy cao 172 cm, hút mùi 60 cm ở giữa, chừa hốc thờ ông Táo bên trái, đèn gầm', ["upper"]],
     ['kitchen', 'Hốc thờ ông Táo', '48 × 30 × 57, đáy cao 174', 'Đá nung kết cả năm mặt, khay inox kéo ra khi thắp nhang, đèn LED. Không dùng gỗ', ["altar", "Tây Nam", "Cùng hướng bếp, sát bên trái máy hút mùi, không nằm trên chậu rửa, cách xa hai WC"]],
@@ -623,7 +640,7 @@
     tvw: { e: [5.5, 2.3, 1.42], t: [2.9, 2.18, 1.33], f: 92 },
     tv: { e: [4.14, 4.55, 1.6], t: [4.3, 1.9, 0.85], f: 88 },
     altar: { e: [5.0, 3.86, 1.35], t: [3.45, 4.55, 0.55], f: 66 },
-    living: { e: [4.78, 0.35, 1.58], t: [4.09, 4.5, 0.75], f: 80 }, balcony: { e: [2.75, 8.75, 1.95], t: [4.32, 6.5, 1.4], f: 66 }, bench: { e: [4.2, 2.95, 1.35], t: [3.7, 0.1, 1.08], f: 74 }, clock: { e: [5.3, 2.9, 1.6], t: [5.2, 5.6, 1.5], f: 72 }, wed: { e: [7.45, 0.72, 1.3], t: [7.62, 2.8, 1.42], f: 90 }, entry: { e: [4.3, 2.6, 1.5], t: [5.72, 0.62, 1.16], f: 74 }, study: { e: [6.16, 3.76, 1.66], t: [6.68, 5.6, 0.86], f: 88 }, studyo: { e: [7.55, 5.15, 1.62], t: [5.85, 6.12, 1.1], f: 76 }, kitchen: { e: [6.75, 4.68, 1.6], t: [8.25, 4.3, 1.0], f: 104 }, dining: { e: [3.75, 3.4, 1.6], t: [5.1, 5.1, 0.8], f: 86 },
+    living: { e: [4.78, 0.35, 1.58], t: [4.09, 4.5, 0.75], f: 80 }, balcony: { e: [2.75, 8.75, 1.95], t: [4.32, 6.5, 1.4], f: 66 }, bench: { e: [4.22, 3.05, 1.42], t: [3.78, 0.1, 1.36], f: 84 }, clock: { e: [5.3, 2.9, 1.6], t: [5.2, 5.6, 1.5], f: 72 }, wed: { e: [7.45, 0.72, 1.3], t: [7.62, 2.8, 1.42], f: 90 }, entry: { e: [4.3, 2.6, 1.5], t: [5.72, 0.62, 1.16], f: 74 }, study: { e: [6.16, 3.76, 1.66], t: [6.68, 5.6, 0.86], f: 88 }, studyo: { e: [7.55, 5.15, 1.62], t: [5.85, 6.12, 1.1], f: 76 }, kitchen: { e: [6.75, 4.68, 1.6], t: [8.25, 4.3, 1.0], f: 104 }, dining: { e: [3.75, 3.4, 1.6], t: [5.1, 5.1, 0.8], f: 86 },
     master: { e: [6.2, 2.7, 1.68], t: [8.45, 1.08, 0.86], f: 92, hide: 'leaf' },  mward: { e: [7.55, 2.72, 1.6], t: [9.2, 1.05, 1.15], f: 84 }, vanity: { e: [8.98, 2.3, 1.6], t: [10.7, 1.88, 1.27], f: 100 }, 
   };
   const CAPWEB = '#ecd9bd';
