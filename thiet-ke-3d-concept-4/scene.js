@@ -31,6 +31,8 @@
     // Tranh hướng dương cạnh cửa chính; ảnh cưới, ảnh của con chỉ vẽ hình minh hoạ vì trang công khai
     brassK: { c: '#e9dcc0', r: .45 }, tranhHD: { c: '#ffffff', r: .9, img: 'anh/tranh-huong-duong.jpg' }, anhCuoi: { c: '#ffffff', r: .8, img: 'anh/anh-cuoi-minh-hoa.jpg' }, anhTrai: { c: '#ffffff', r: .8, img: 'anh/anh-con-trai-minh-hoa.jpg' }, anhGai: { c: '#ffffff', r: .8, img: 'anh/anh-con-gai-minh-hoa.jpg' },
     // Bộ bàn tròn gia chủ chọn: mặt vân đá, gỗ nâu đậm, nệm be
+    tham: { c: '#ffffff', r: 1, img: 'anh/tham.jpg' }, thamV: { c: '#7a5a41', r: 1, tex: 'fab' },
+    brassT: { c: '#b8904f', r: .32, k: 1 },
     daBan: { c: '#ffffff', r: .14, img: 'anh/mat-ban-da.jpg' }, ocCho: { c: '#4b3527', r: .42 }, daBe: { c: '#d9d0c1', r: .6 },
     tranh1: { c: '#ffffff', r: .9, img: 'anh/tranh-1.jpg' }, tranh2: { c: '#ffffff', r: .9, img: 'anh/tranh-2.jpg' }, tranh3: { c: '#ffffff', r: .9, img: 'anh/tranh-3.jpg' },
     // Phòng vợ chồng: be và nâu đất
@@ -205,7 +207,8 @@
 
     // ---- Hàm nội thất
     const drape = (x0, x1, y, z0, z1, m) => { const n = Math.max(2, Math.round((x1 - x0) / .07)); for (let i = 0; i <= n; i++) C(x0 + (x1 - x0) * i / n, y + (i % 2 ? .012 : -.012), z0, z1, .042, m); };
-    const curtain = (x0, x1, y, m, z0) => hi(() => tag('w', () => { const z = z0 || .06; B(x0 - .1, y - .05, CEIL - .1, x1 + .1, y + .05, CEIL - .02, 'white'); drape(x0 - .05, x0 + .28, y, z, CEIL - .1, m); drape(x1 - .28, x1 + .05, y, z, CEIL - .1, m); }));
+    // Rèm kéo chạy ray dọc trục ax ('x' hoặc 'y'), v là toạ độ trục kia: nep = một khổ vải có nếp, r là nửa bề dày nếp
+    const nep = (ax, a0, a1, v, z0, z1, m, r) => { const n = Math.max(2, Math.round((a1 - a0) / (r * 1.66))); for (let i = 0; i <= n; i++) { const a = a0 + r + (a1 - a0 - 2 * r) * i / n, w = v + (i % 2 ? .28 : -.28) * r; ax === 'x' ? C(a, w, z0, z1, r, m) : C(w, a, z0, z1, r, m); } };
     const inB = (x, y, v) => y > 5.8 && x > 3.2 && x < 5.72 && zy ? Math.min(5.66, Math.max(3.22, v)) : v; // lá cây ban công không xuyên tường
     // Lưỡi hổ viền vàng: lá đứng hình gươm, h = cao cả chậu, n = số lá
     const luoiho = (x, y, z, h, r, n, m) => { const ch = Math.min(.3, r * 2); C(x, y, z, z + ch, r * .78, m, r); C(x, y, z + ch - .015, z + ch + .004, r * .9, 'soil');
@@ -235,7 +238,9 @@
     const fryer = (x, y, z, f) => { B(x - .145, y - .15, z, x + .145, y + .15, z + .33, 'graph', .05); B(x - .11, y + f * .15 - .006, z + .03, x + .11, y + f * .15 + .006, z + .19, 'black', .005); B(x - .025, y + f * .15, z + .1, x + .025, y + f * .22, z + .135, 'steel', .01); B(x - .08, y + f * .15 - .004, z + .23, x + .08, y + f * .15 + .004, z + .29, 'screen', .003); };
     const cooker = (x, y, z, f) => { C(x, y, z, z + .2, .15, 'steel'); C(x, y, z + .2, z + .225, .158, 'black'); C(x, y, z + .225, z + .27, .15, 'graph', .1); B(x - .05, y - .015, z + .27, x + .05, y + .015, z + .3, 'black', .01); C(x + .06, y, z + .26, z + .3, .012, 'steel'); B(x - .06, y + f * .148 - .006, z + .04, x + .06, y + f * .148 + .012, z + .15, 'black', .006); };
     const rice = (x, y, z) => { C(x, y, z, z + .2, .12, 'white'); C(x, y, z + .2, z + .235, .12, 'white', .09); };
-    const sofaL = (y0, y1, m, a, b) => { const w = (y1 - y0 - .36) / 2; B(4.92, y0 + .04, .06, 5.7, y1 - .04, .3, m, .1); B(5.42, y0, .14, 5.73, y1, .78, m, .14); [y0, y1 - .18].forEach(y => B(4.86, y, .06, 5.72, y + .18, .58, m, .085)); [0, 1].forEach(i => B(4.86, y0 + .17 + i * w, .26, 5.5, y0 + .19 + (i + 1) * w, .47, m, .09)); B(5.24, y0 + .22, .46, 5.45, y0 + .58, .82, a, .08); B(5.24, y1 - .58, .46, 5.45, y1 - .22, .8, b, .08); };
+    // Sofa phủ hết mảng tường (toạ độ thật): y0, y1 hai đầu, s0, s1 hai mép lòng ngồi. Tay phía bếp rộng, mặt gỗ để ly
+    const sofaL = (y0, y1, s0, s1, m, a, b) => { const w = (s1 - s0) / 2; B(5.17, y0 + .03, .06, 5.95, y1 - .03, .3, m, .06); B(5.67, y0, .14, 5.98, y1, .78, m, .12); B(5.11, y0, .06, 5.9, s0, .58, m, .035); B(5.11, s1, .06, 5.74, y1, .56, m, .05); B(5.145, s1 + .03, .555, 5.655, y1 - .03, .575, 'ash', .006); C(5.3, (s1 + y1) / 2 + .06, .575, .665, .036, 'white', .03); B(5.42, s1 + .06, .575, 5.6, s1 + .19, .595, 'book2', .002);
+      [0, 1].forEach(i => B(5.11, s0 + i * w - .005, .26, 5.75, s0 + (i + 1) * w + .005, .47, m, .08)); B(5.49, s0 + .04, .46, 5.7, s0 + .4, .82, a, .08); B(5.49, s1 - .4, .46, 5.7, s1 - .04, .8, b, .08); };
     // Ghế quay mặt theo trục x: f = 1 nhìn Đông Bắc, f = -1 nhìn Tây Nam
     const chairX = (x, y, f, m) => { C(x, y, .05, .42, .025, 'graph'); C(x, y, .02, .06, .2, 'graph'); B(x - .22, y - .22, .42, x + .22, y + .22, .5, m, .03); B(x - f * .22 - .025, y - .2, .55, x - f * .22 + .025, y + .2, .92, m, .025); B(x - f * .22 - .02, y - .025, .4, x - f * .22 + .02, y + .025, .6, 'graph'); };
     // Bàn thờ Thần Tài, Ông Địa: đặt sát sàn. R = [x lưng, y giữa, 1]: lưng tựa vách Tây Nam, mặt quay Đông Bắc
@@ -284,7 +289,7 @@
     B(.077, 4.983, 0, .197, 5.6, .6, 'milk'); B(.077, 4.983, .6, .197, 5.6, .62, 'ash'); C(.137, 5.2, .62, .74, .035, 'butterP');
     desk3(2.773, 1, 5.86, 6.965, 0, 'blueF', 'skyP', 'butterP');
     hi(() => { [1.25, 1.58].forEach(z => B(.077, 6.26, z, .25, 6.94, z + .022, 'ash')); books(.09, 6.29, 1.272, 11, true, .14); B(.09, 6.68, 1.272, .24, 6.9, 1.42, 'skyP', .02); plant(.165, 6.42, 1.602, .32); books(.09, 6.6, 1.602, 9, true, .14);
-      tag('w', () => { B(1.05, 6.915, 2.24, 2.61, 6.972, 2.32, 'white', .01); B(1.07, 6.943, 1.86, 2.59, 6.948, 2.25, 'cream'); B(1.07, 6.934, 1.84, 2.59, 6.956, 1.862, 'white'); }); });
+      tag('w', () => { B(.98, 6.84, 2.27, 2.54, 6.972, 2.345, 'white', .004); nep('x', 1.2, 2.34, 6.945, .9, 2.27, 'sheer', .022); nep('x', .99, 1.25, 6.883, .9, 2.27, 'cream', .036); nep('x', 2.28, 2.54, 6.883, .9, 2.27, 'cream', .036); }); });
     // Trần hạ che dầm (dầm ở y 5,92 đến 6,23, đáy ước lượng 2,4 m), đèn hắt ở mép. Nhóm riêng để ẩn khi xem trọn phòng từ trên
     g = 'drop'; hi(() => { B(.076, 5.85, 2.36, 2.774, 6.974, CEIL - .002, 'ceil'); B(.076, 5.79, 2.36, 2.774, 5.85, 2.4, 'ceil'); B(.09, 5.81, 2.4, 2.76, 5.83, 2.41, 'led'); [6.2, 6.68].forEach(y => { C(1.6, y, 2.348, 2.358, .055, 'white'); C(1.6, y, 2.344, 2.349, .04, 'lamp'); }); });
     // Che chỗ hai đoạn tường chồng nhau
@@ -310,7 +315,7 @@
     zone([[9.6, 9.75], [9.9, 10.1], [10.62, 10.82]], [[1.2, 1.84], [2.61, 3.4]]);
     B(10.16, 1.2, .72, 10.62, 2.61, .755, 'ash', .006); [1.21, 2.13].forEach(y => { B(10.18, y, .06, 10.61, y + .47, .72, 'milk'); [.07, .29, .51].forEach(z => B(10.162, y + .003, z, 10.18, y + .467, z + .205, 'white', .003)); }); B(10.18, 1.68, .6, 10.61, 2.13, .72, 'milk');
     B(10.575, 1.5, .755, 10.6, 2.3, 1.25, 'ash', .004); B(10.569, 1.525, .785, 10.576, 2.275, 1.225, 'mirror'); [[1.525, 1.54], [2.26, 2.275]].forEach(q => B(10.564, q[0], .785, 10.57, q[1], 1.225, 'led')); B(10.25, 2.35, .755, 10.45, 2.55, .765, 'white', .004); C(9.93, 1.9, 0, .42, .19, 'ochreF'); C(9.93, 1.9, .42, .46, .195, 'ochreF', .18);
-    zone([[9.86, 9.76], [9.98, 9.88], [10.52, 10.7], [10.61, 10.79]], .8); hi(() => { drape(9.86, 9.95, 2.57, .8, CEIL - .06, 'cream'); drape(10.52, 10.61, 2.57, .8, CEIL - .06, 'cream'); });
+    zone([[9.86, 9.76], [9.98, 9.88], [10.52, 10.7], [10.61, 10.79]], .8); { const q = [zx, zy]; zone(0, 0); hi(() => { B(9.73, 3.285, CEIL - .1, 10.82, 3.418, CEIL - .001, 'white', .004); nep('x', 9.9, 10.68, 3.396, .8, CEIL - .1, 'sheer', .02); nep('x', 9.735, 9.96, 3.331, .8, CEIL - .1, 'cream', .036); nep('x', 10.6, 10.815, 3.331, .8, CEIL - .1, 'cream', .036); }); zone(q[0], q[1]); }
 
     // Tủ và kệ góc bo tròn trong hốc cửa sổ (toạ độ thật, lấy từ mẫu 2): kệ hở x 9.58-9.93 bo ở góc ngoài, tủ 3 cánh x 9.93-10.815, rồi kệ trên bàn trang điểm y 1.84-3.28
     { zone(0, 0); const b = 1.84, U = 10.53, E = 10.81, T = 2.7, hz = [1.13, 1.48, 1.83], z4 = 2.18, m = 2.56, e = 3.28, K0 = 9.295, K1 = 9.735, W0 = .975, V0 = 1.06, W1 = 1.5, r = .33, kz = [.04, .46, .88, 1.3, 1.72, 2.14, 2.56]; let D = 1.38;
@@ -382,10 +387,17 @@
     g = 'living';
     // Tivi và sofa ở giữa nhà, cách cửa ban công hơn 2 m
     g = 'living'; zone([[3.15, 2.875], [3.9, 3.625], [4.86, 4.735], [5.75, 5.625]], [[.97, 1.13], [2.72, 2.69]]);
-    zone(0, 0); tvwall(1.14, 1.54, 2.78, 3.18, { n: 4, nl: 1, sr: [2, 0, 4, 1], m: 'milk', d: 'milk', t: 'ash', back: 'milk', bx: 'skyP', w: 1.11, h: .64, sl: [0, 3, 5, 0], st: [0, 1], pan: (x, s, e, z0, z1) => B(x, s, z0, x + .012, e, z1, 'blueWall') });
-    zone([[3.15, 2.875], [3.9, 3.625], [4.86, 4.735], [5.75, 5.625]], [[0, 0], [.5, .5], [.93, 1.13], [5.15, 5.35], [5.19, 5.46], [5.7, 5.97]]); { const q = [zx, zy]; zone(.25, 0); sofaL(1.925, 3.575, 'sofaB', 'butterF', 'blueF'); zone(0, 0); B(3.55, 1.75, .001, 5.45, 3.6, .014, 'cream'); zone(q[0], q[1]); }
-    { const q = [zx, zy]; zone(0, 0); const x = 4.43, y = 2.75; C(x, y, .37, .4, .3, 'ash'); [[-.17, -.16], [.17, -.16], [0, .2]].forEach(q => C(x + q[0], y + q[1], .015, .37, .025, 'ash')); B(x - .12, y - .1, .4, x + .1, y + .06, .425, 'book2'); C(x + .08, y + .13, .4, .5, .035, 'white'); hi(() => tag('p', () => { C(x, y, 2.4, CEIL, .004, 'ash'); C(x, y, 2.24, 2.4, .3, 'cream', .22); C(x, y, 2.235, 2.24, .27, 'lamp'); })); zone(q[0], q[1]); }
-    zone(0, 0);  hi(() => tag('w', () => { const y = 5.83; B(2.92, y - .05, CEIL - .1, 3.77, y + .05, CEIL - .02, 'white'); drape(2.93, 3.05, y, .03, CEIL - .1, 'cream'); B(3.78, 5.85, 2.24, 4.79, 5.915, 2.31, 'white', .006); B(3.8, 5.885, 1.74, 4.77, 5.892, 2.24, 'cream'); B(3.8, 5.88, 1.72, 4.77, 5.897, 1.74, 'white'); })); zone([[3.15, 2.875], [3.9, 3.625], [4.86, 4.735], [5.75, 5.625]], [[0, 0], [.5, .5], [.93, 1.13], [5.15, 5.35], [5.19, 5.46], [5.7, 5.97]]);
+    zone(0, 0); tvwall(1.14, 2, 3.18, 3.18, { n: 4, nl: 2, m: 'milk', d: 'milk', t: 'ash', back: 'milk', bx: 'skyP', w: 1.11, h: .64, sl: [0, 2, 3, 0, 5, 4, 0, 1], st: [0, 1], pan: (x, s, e, z0, z1) => B(x, s, z0, x + .012, e, z1, 'blueWall') });
+    zone([[3.15, 2.875], [3.9, 3.625], [4.86, 4.735], [5.75, 5.625]], [[0, 0], [.5, .5], [.93, 1.13], [5.15, 5.35], [5.19, 5.46], [5.7, 5.97]]); { const q = [zx, zy]; zone(0, 0); sofaL(1.845, 3.585, 1.925, 3.245, 'sofaB', 'butterF', 'blueF'); { const x0 = 3.66, x1 = 5.26, y0 = 1.435, y1 = 3.735; B(x0, y0, .001, x1, y1, .011, 'thamV', .004); add({ k: 'g', p: [x0 + .004, y0 + .004, .0118, x1 - .004, y0 + .004, .0118, x1 - .004, y1 - .004, .0118, x0 + .004, y1 - .004, .0118], f: [0, 2, 1, 0, 3, 2], uv: [0, 0, 1, 0, 1, 1, 0, 1], m: 'tham' }); } zone(q[0], q[1]); }
+    // Một bàn sofa mặt vân đá, thân nan gỗ bo tròn, tâm trùng tâm tivi và sofa
+    { const q = [zx, zy]; zone(0, 0); const x = 4.41, y = 2.585, R = .35, V = [x, y, .382], uv = [.5, .5], F = [], n = 64;
+      C(x, y, .0125, .035, .262, 'graph'); C(x, y, .035, .335, .25, 'ocCho'); for (let i = 0; i < 46; i++) { const t = i / 46 * 2 * Math.PI; C(x + Math.cos(t) * .256, y + Math.sin(t) * .256, .036, .334, .0165, 'ocCho'); }
+      C(x, y, .334, .346, .285, 'brassT'); C(x, y, .346, .381, R, 'daBe', .012); for (let i = 0; i < n; i++) { const t = i / n * 2 * Math.PI, c = Math.cos(t), e = Math.sin(t); V.push(x + c * (R - .012), y + e * (R - .012), .382); uv.push(.5 + c * .36, .5 + e * .36); F.push(0, (i + 1) % n + 1, i + 1); } add({ k: 'g', p: V, f: F, uv, m: 'daBan' });
+      // chậu cây nhỏ, sách
+      plant(x + .09, y - .09, .382, .3); B(x - .2, y + .03, .382, x - .04, y + .25, .4, 'book3', .002); B(x - .19, y + .045, .4, x - .06, y + .235, .414, 'book2', .002);
+      hi(() => tag('p', () => { C(x, y, 2.4, CEIL, .004, 'ash'); C(x, y, 2.24, 2.4, .3, 'cream', .22); C(x, y, 2.235, 2.24, .27, 'lamp'); })); zone(q[0], q[1]); }
+    // Một ray dài từ cửa ban công qua cửa sổ tới cột: voan phía kính, vải cản sáng phía trong, dồn về mảng tường trống sau bàn ăn
+    zone(0, 0); hi(() => tag('w', () => { B(2.92, 5.75, CEIL - .1, 5.455, 5.915, CEIL - .001, 'white', .004); nep('x', 3.78, 4.86, 5.875, .025, CEIL - .1, 'sheer', .024); nep('x', 4.86, 5.44, 5.8, .02, CEIL - .1, 'cream', .042); })); zone([[3.15, 2.875], [3.9, 3.625], [4.86, 4.735], [5.75, 5.625]], [[0, 0], [.5, .5], [.93, 1.13], [5.15, 5.35], [5.19, 5.46], [5.7, 5.97]]);
     // Góc làm việc mở ở khoang cửa sổ bếp (toạ độ thật): không vách. Phân khu bằng thảm và hai chậu cây. Ba tranh động lực treo thẳng lên tường sơn; cột nhô hơn tường 1,7 cm ở y = 6,23 nên không bức nào vắt qua chỗ đó. Bàn 1m6 dọc tường, ngồi nhìn Tây Nam
     { const q = [zx, zy]; zone(0, 0); g = 'kitchen'; B(6.05, 5.42, .001, 7.0, 6.9, .012, 'cream'); hanhphuc(6.02, 5.1, 0, 1.5, .25, 'pot'); luoiho(6.28, 5.16, 0, .5, .09, 9, 'butterP');
       // Bàn 1m6 có sẵn của gia đình: mặt gỗ nâu xám, chân sắt đen bên trái, tủ đen bốn ngăn kéo và kệ nhỏ bên phải người ngồi
@@ -410,7 +422,7 @@
       B(6.0, 5.86, .75, 6.19, 6.02, .76, 'book4'); S(6.24, 6.06, .765, .03, .019, .016, 'black');
       hi(() => { [[6.61, 1.2, 'tranh1', 5.7255], [6.24, 1.3, 'tranh2', 5.7255], [5.87, 1.4, 'tranh3', 5.7425]].forEach(t => { const x = t[3]; B(x, t[0], t[1], x + .0235, t[0] + .3, t[1] + .4, 'milk', .002); B(x + .0238, t[0] + .001, t[1] + .001, x + .025, t[0] + .299, t[1] + .399, t[2]); });
         g = 'drop'; C(6.6, 6.15, CEIL - .05, CEIL - .004, .17, 'white'); C(6.6, 6.15, CEIL - .056, CEIL - .05, .15, 'lamp'); g = 'kitchen';
-        tag('w', () => { B(5.76, 6.89, 2.25, 7.36, 6.97, 2.33, 'white', .01); B(5.785, 6.922, 1.8, 7.34, 6.927, 2.26, 'cream'); B(5.785, 6.912, 1.78, 7.34, 6.937, 1.802, 'white'); }); });
+        tag('w', () => { B(5.755, 6.885, 2.27, 7.42, 6.972, 2.345, 'white', .004); nep('x', 7.06, 7.41, 6.931, .93, 2.27, 'cream', .034); B(9.48, 3.57, 2.4, 9.572, 4.43, 2.47, 'white', .004); nep('y', 3.58, 3.9, 9.525, .05, 2.4, 'cream', .034); }); });
       g = 'living'; zone(q[0], q[1]); }
     // Bộ bàn tròn 1m và 4 ghế lưng tròn (toạ độ thật). Ghế đẩy sát bàn, lưng nhô ra khỏi mép bàn 18 cm, cả bốn ghế kéo ra ngồi được
     { const q = [zx, zy]; zone(0, 0); const X = 5, Y = 4.8, R = .5, rad = d => d * Math.PI / 180;
@@ -543,19 +555,21 @@
 
   // Danh mục nội thất: phòng, tên, kích thước D x R x C (cm), chất liệu
   const FURN = [
-    ['living', 'Sofa 2 chỗ', '165 × 87 × 78', 'Vải xám sáng, tháo giặt được', ["sofa", "Tây Nam"]],
-    ['living', 'Vách tivi kín kệ', '204 × 35 × 272', 'Trắng sữa, tần bì, TV 50 inch, hai cột kệ sách khoảng 40 cm, tủ kín trên và dưới', ["tv"]],
-    ['living', 'Bàn trà tròn', 'Ø60 × 40', 'Tần bì', ["tea", "", "Mặt tròn, không có góc nhọn"]],
+    ['living', 'Sofa phủ hết mảng tường', '174 × 87 × 78', 'Vải xám sáng, tháo giặt được, lòng ngồi 132 cm, tay vịn phía cửa dày 8 cm, tay vịn phía bếp rộng 34 cm có mặt gỗ để ly', ["sofa", "Tây Nam"]],
+    ['living', 'Vách tivi kín kệ', '204 × 35 × 272', 'Gỗ công nghiệp trắng sữa và vân tần bì, TV 50 inch ngay trước giữa chỗ ngồi sofa, hai cột kệ sách khoảng 40 cm liền nhau, tủ kín trên và dưới', ["tv"]],
+    ['living', 'Thảm phòng khách', '160 × 230', 'Kiểu thảm dệt cổ điển, nền be vàng, hoa văn vàng đất, nâu và kem, sợi ngắn dễ hút bụi', ["rug", "", "Màu vàng đất thuộc Thổ, hợp chung cả nhà"]],
+    ['living', 'Bàn sofa tròn', 'Ø70 × 38', 'Mặt vân đá sáng, thân nan gỗ nâu đậm bo tròn, viền vàng đồng, cùng kiểu với bàn ăn', ["tea", "", "Mặt tròn, không có góc nhọn, cách sofa khoảng 35 cm"]],
     ['living', 'Bàn ăn tròn', 'Ø100 × 76', 'Mặt vân đá sáng, khung gỗ nâu đậm, đủ chỗ cho bốn người, đặt cạnh cửa sổ phòng khách', ["dine", "", "Mặt tròn, không có góc nhọn. Nằm trên trục cửa chính nhưng cách hơn 4 m, không đối cửa WC", 1]],
     ['living', 'Ghế ăn (4)', '46 × 50 × 93', 'Lưng tròn gỗ nâu đậm, nệm be. Ăn xong đẩy sát bàn cho rộng lối đi', ["seat", "", "Một ghế nằm trước bàn thờ, cách khoảng 56 cm, đẩy gọn khi thắp nhang. Đầu người ngồi ở ngoài mép dầm"]],
-    ['living', 'Tủ giày sau cột', '24 × 53 × 235', 'Trắng sữa, khay kéo tần bì: tầng dép, 6 tầng giày khoảng 12 đôi, một nửa là cỡ nhỏ, hốc chìa khoá, ngăn dù, hai ngăn đồ linh tinh. Mặt tủ quay ra ban công', ["shoe", "", "Cánh kín, khuất sau cột khi nhìn từ ngoài cửa. Cách bàn thờ hơn 4 m"]],
+    ['living', 'Tủ giày sau cột', '24 × 53 × 235', 'Gỗ công nghiệp trắng sữa, khay kéo vân tần bì: tầng dép, 6 tầng giày khoảng 12 đôi, một nửa là cỡ nhỏ, hốc chìa khoá, ngăn dù, hai ngăn đồ linh tinh. Mặt tủ quay ra ban công', ["shoe", "", "Cánh kín, khuất sau cột khi nhìn từ ngoài cửa. Cách bàn thờ hơn 4 m"]],
     ['living', 'Bàn thờ Thần Tài, Ông Địa', '48 × 41 × 61', 'Gỗ, cao 61 cm chưa tính đế 8 cm, đèn LED, đặt sát sàn giữa hai cửa phòng của bé, mặt quay Đông Bắc', ["altar", "Đông Bắc", "Lưng tựa tường đặc, nhìn chéo thấy cửa chính"]],
-    ['living', 'Kệ giày cạnh gương', '104 × 28 × 112', 'Tần bì, bắt vít vào tường. Sát sàn để dép, bốn tầng giày khoảng 16 đôi, tầng trên cùng cao 28 cm để bốn mũ bảo hiểm nửa đầu', ["shoe", "", "Cạnh cửa chính, thấp hơn mắt người. Không lấn cửa WC 2, không che tủ điện"]],
-    ['living', 'Gương soi cả người', '48 × 2,5 × 160', 'Gắn tường ở góc cạnh cửa WC 2, đáy cách sàn 32 cm, khung tần bì mảnh, kính an toàn dán phim chống vỡ', ["mirror", "", "Cùng tường với cửa chính nên không đối cửa. Từ gương chỉ thấy mặt hông tủ thờ cách hơn 4 m, không thấy tượng"]],
-    ['living', 'Đồng hồ treo tường', 'Ø25', 'Viền gỗ tần bì, mặt trắng, máy chạy êm, treo ở mặt cột cạnh bàn ăn, tâm cách sàn 1,92 m', ["clock", "", "Nằm ngoài trục cửa chính, không ở trên đầu người ngồi, không ở trên bàn thờ"]],
+    ['living', 'Kệ giày cạnh gương', '104 × 28 × 112', 'Gỗ công nghiệp vân tần bì, bắt vít vào tường. Sát sàn để dép, bốn tầng giày khoảng 16 đôi, tầng trên cùng cao 28 cm để bốn mũ bảo hiểm nửa đầu', ["shoe", "", "Cạnh cửa chính, thấp hơn mắt người. Không lấn cửa WC 2, không che tủ điện"]],
+    ['living', 'Gương soi cả người', '48 × 2,5 × 160', 'Gắn tường ở góc cạnh cửa WC 2, đáy cách sàn 32 cm, khung vân gỗ sáng mảnh, kính an toàn dán phim chống vỡ', ["mirror", "", "Cùng tường với cửa chính nên không đối cửa. Từ gương chỉ thấy mặt hông tủ thờ cách hơn 4 m, không thấy tượng"]],
+    ['living', 'Đồng hồ treo tường', 'Ø25', 'Viền vân gỗ sáng, mặt trắng, máy chạy êm, treo ở mặt cột cạnh bàn ăn, tâm cách sàn 1,92 m', ["clock", "", "Nằm ngoài trục cửa chính, không ở trên đầu người ngồi, không ở trên bàn thờ"]],
     ['living', 'Giàn phơi gắn trần ở ban công', 'Hai thanh dài 200, rộng 45', 'Nhôm và inox, hạ xuống bằng tay quay, tổng 4 m phơi', ["dry", "", "Nằm trong lan can, dồn đồ về phía cục nóng cho bớt che cửa sổ phòng khách"]],
     ['living', 'Ba chậu lưỡi hổ ở ban công', 'Cao 62, 80, 100, chậu Ø20 đến 24', 'Loại viền vàng, chậu trắng kem và vàng đất, xếp cao dần về phía cục nóng, sát tường nhà', ["tree", "", "Ban công ở góc Đông Nam thuộc Mộc nên rất hợp cây. Lá đứng, không vướng đồ phơi"]],
-    ['living', 'Tranh đồng hoa hướng dương', '80 × 2,5 × 55', 'Canvas, khung tần bì mảnh, treo phía trên tủ điện, đáy cách sàn 1,72 m', ["art", "", "Màu vàng thuộc Thổ, hợp góc Tây Bắc thuộc Kim. Con đường mở về phía mặt trời"]],
+    ['living', 'Tranh đồng hoa hướng dương', '80 × 2,5 × 55', 'Canvas, khung vân gỗ sáng mảnh, treo phía trên tủ điện, đáy cách sàn 1,72 m', ["art", "", "Màu vàng thuộc Thổ, hợp góc Tây Bắc thuộc Kim. Con đường mở về phía mặt trời"]],
+    ['living', 'Rèm kéo cửa ban công và cửa sổ', 'Ray 253, cao 263, chạm sàn', 'Hai lớp chạy chung hộp ray trần: voan trắng phía kính, vải cản sáng màu kem phía trong', ["curtain", "", "Kéo voan trước cửa sổ khi mở cửa chính lâu"]],
     ['kitchen', 'Bàn làm việc', '160 × 60 × 75', 'Bàn có sẵn, mặt gỗ nâu xám, chân sắt đen, tủ đen bốn ngăn kéo và kệ nhỏ bên phải. Kê dọc tường cạnh cửa sổ, ngồi nhìn Tây Nam', ["desk", "Tây Nam", "Quay sang phải là thấy phần lớn cửa chính, cửa sổ ở bên trái"]],
     ['kitchen', 'Ghế làm việc lưng cao', '47 × 44 × 120', 'Nỉ xám ấm, xoay được, lưng cao quá vai', ["chair", "Tây Nam", "Sau lưng là bếp từ, cách khoảng 1,4 m, không có vách che. Lưng ghế cao thay cho chỗ tựa", 1]],
     ['kitchen', 'Tượng rồng, quả cầu xanh', 'Rồng 33 × 10 × 25, ước lượng', 'Đồ có sẵn. Rồng ở đầu bàn phía cửa sổ, quả cầu để trong kệ nhỏ cho khuất nắng', ["deco", "", "Rồng ở bên tay trái người ngồi, đầu quay ra cửa sổ"]],
@@ -564,40 +578,45 @@
     ['kitchen', 'Lưỡi hổ thấp ở đầu bàn', 'Cao khoảng 50, chậu Ø18', 'Loại viền vàng, chậu vàng đất, đặt cạnh cây hạnh phúc', ["tree", "", "Giữ thấp hơn mặt bàn để lá nhọn không chĩa vào người ngồi"]],
     ['kitchen', 'Tủ dưới bồn rửa', '181 × 56 × 82', 'Giữ chậu rửa và 1,8 m mặt đá đen, cánh màu cát, chưa tính mặt đá dày 4 cm', ["sink", "", "Cách bếp từ hơn 1,5 m"]],
     ['kitchen', 'Máy lọc nước âm tủ', 'Ngăn lọt lòng 42 × 54 × 70', 'Ngăn bên phải dưới bồn rửa, có ổ điện, bốn lõi lọc và bình chứa. Vòi nước uống riêng trên mặt đá, cạnh góc cà phê', ["water", "", "Nước đặt cùng chỗ với nước, cách bếp từ hơn 1,5 m"]],
-    ['kitchen', 'Tủ trên bồn rửa', '181 × 34 × 105', 'Vân gỗ nâu xám đồng màu với tủ trên quầy nấu, có giá úp chén', ["upper"]],
+    ['kitchen', 'Tủ trên bồn rửa', '181 × 34 × 105', 'Gỗ công nghiệp vân nâu xám đồng màu với tủ trên quầy nấu, có giá úp chén', ["upper"]],
     ['kitchen', 'Tủ lạnh', '70 × 64 × 180', 'Màu đen, đang có sẵn, nằm trong khung có sẵn rộng khoảng 75 cm, đã có ổ điện', ["fridge", "", "Cách bếp từ gần 2 m"]],
     ['kitchen', 'Quầy nấu dọc vách lô gia', '245 × 57 × 89', 'Mặt đá sáng, ngăn kéo sâu để nồi, khoang kéo gia vị 22 cm', ["stove", "Tây Nam", "Cách chậu rửa hơn 1,5 m"]],
-    ['master', 'Giường đôi có ngăn kéo', '160 × 200', 'Tần bì, bốn ngăn kéo gầm giường rộng 74 cm, mỗi bên hai ngăn, đầu giường nỉ nâu đất, tấm phủ be đậm, đầu quay Tây Bắc', ["bed", "Tây Bắc", "Cửa phòng ở bên hông, không đối chân giường"]],
-    ['master', 'Tủ áo cạnh cửa phòng', '64 × 58 × 235', 'Trắng sữa, 2 cánh, cao tới đáy dầm. Hông phía giường có hốc sâu 21 cm làm tab', ["ward"]],
-    ['master', 'Tủ áo chữ L, cánh quay ra giường', '98 × 55, cao sát trần', 'Trắng sữa, 3 cánh mỗi cánh 32 cm, tay nắm vàng đồng. Cách giường khoảng 50 cm, mở cánh không chạm giường', ["ward"]],
+    ['master', 'Giường đôi có ngăn kéo', '160 × 200', 'Gỗ công nghiệp vân tần bì, bốn ngăn kéo gầm giường rộng 74 cm, mỗi bên hai ngăn, đầu giường nỉ nâu đất, tấm phủ be đậm, đầu quay Tây Bắc', ["bed", "Tây Bắc", "Cửa phòng ở bên hông, không đối chân giường"]],
+    ['master', 'Tủ áo cạnh cửa phòng', '64 × 58 × 235', 'Gỗ công nghiệp trắng sữa, 2 cánh, cao tới đáy dầm. Hông phía giường có hốc sâu 21 cm làm tab', ["ward"]],
+    ['master', 'Tủ áo chữ L, cánh quay ra giường', '98 × 55, cao sát trần', 'Gỗ công nghiệp trắng sữa, 3 cánh mỗi cánh 32 cm, tay nắm vàng đồng. Cách giường khoảng 50 cm, mở cánh không chạm giường', ["ward"]],
     ['master', 'Ảnh cưới', 'Khoảng 100 × 70, chưa đo', 'Ảnh có sẵn, khung trắng viền vàng, treo ở tường đối diện chân giường, đáy cách sàn 1,25 m. Hình trong mẫu là minh hoạ', ["art", "", "Không treo trên đầu giường. Nên dùng kính mờ để không phản chiếu giường"]],
-    ['master', 'Bàn trang điểm trong hốc cửa sổ', '156 × 46 × 76', 'Tần bì, 6 ngăn kéo, ngồi nhìn Đông Bắc', ["desk", "Đông Bắc", "Cửa phòng ở phía sau, cách hơn 3 m, khép cửa khi ngồi"]],
+    ['master', 'Bàn trang điểm trong hốc cửa sổ', '156 × 46 × 76', 'Gỗ công nghiệp vân tần bì, 6 ngăn kéo, ngồi nhìn Đông Bắc', ["desk", "Đông Bắc", "Cửa phòng ở phía sau, cách hơn 3 m, khép cửa khi ngồi"]],
     ['master', 'Gương trong nắp bàn trang điểm', '88 × 44', 'Có đèn viền, gập xuống khi ngủ để không soi giường', ["vmir", "", "Gập vào nắp bàn khi ngủ"]],
-    ['master', 'Kệ trên bàn trang điểm', '144 × 28, cao sát trần', 'Tần bì và trắng sữa, hai tầng hở cách sàn 148 cm: tầng dưới để dưỡng da, son, sơn móng, cọ; tầng trên để túi và hộp mũ. Hàng tủ kín trên cùng, đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
-    ['master', 'Kệ góc bo tròn', '44 × 44 × 259', 'Tần bì, 6 tầng hở, góc ngoài bo bán kính 33 cm, đèn hắt phía sau, nối hai cánh tủ chữ L', ["shelf", "", "Góc bo, không chĩa cạnh nhọn vào giường"]],
-    ['master', 'Tủ áo chữ L, cánh trong hốc cửa sổ', '108 × 53, cao sát trần', 'Trắng sữa, 4 cánh, tay nắm vàng đồng, nối liền kệ góc bo', ["ward"]],
+    ['master', 'Kệ trên bàn trang điểm', '144 × 28, cao sát trần', 'Gỗ công nghiệp vân tần bì và trắng sữa, hai tầng hở cách sàn 148 cm: tầng dưới để dưỡng da, son, sơn móng, cọ; tầng trên để túi và hộp mũ. Hàng tủ kín trên cùng, đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
+    ['master', 'Kệ góc bo tròn', '44 × 44 × 259', 'Gỗ công nghiệp vân tần bì, 6 tầng hở, góc ngoài bo bán kính 33 cm, đèn hắt phía sau, nối hai cánh tủ chữ L', ["shelf", "", "Góc bo, không chĩa cạnh nhọn vào giường"]],
+    ['master', 'Tủ áo chữ L, cánh trong hốc cửa sổ', '108 × 53, cao sát trần', 'Gỗ công nghiệp trắng sữa, 4 cánh, tay nắm vàng đồng, nối liền kệ góc bo', ["ward"]],
+    ['master', 'Rèm kéo cửa sổ', 'Ray 109, cao 185', 'Voan trắng và vải cản sáng màu kem, rèm lửng trên mặt bàn trang điểm', ["curtain", ""]],
     ['girl', 'Ảnh của bé', 'Khoảng 35 × 50, chưa đo', 'Khung trắng nhẹ, treo ở mảng tường trống cạnh đầu giường, đáy cách sàn 1,3 m. Hình trong mẫu là minh hoạ', ["art", "", "Không ở trên đầu giường, không đối cửa WC 1, mở cửa phòng là thấy"]],
-    ['girl', 'Giường 1m4 có ngăn kéo', '141 × 199 × 48, tấm chân cao 90', 'Tần bì, khung sát nệm, nệm 140 × 190 màu xanh lá nhạt, đầu quay Tây Nam, tấm chân giường dày 2,8 cm, mép bo tròn', ["bed", "Tây Nam", "Chân giường đối một phần cửa phòng, đã có tấm chân cao 90 cm che, vẫn nên khép cửa khi ngủ. Cửa WC 1 nhìn về hông giường, cách khoảng 80 cm, bắt buộc có rèm và luôn đóng cửa", 1]],
-    ['girl', 'Bàn học dọc tường WC 2', '134 × 40 × 74', 'Tần bì, hình chữ nhật, góc phía cửa WC 1 bo tròn, hộc 3 ngăn, ngồi nhìn Tây Bắc', ["desk", "Tây Bắc", "Cửa phòng ở bên phải, hơi chếch sau. Tựa vách WC nên phải lót chống ẩm"]],
+    ['girl', 'Giường 1m4 có ngăn kéo', '141 × 199 × 48, tấm chân cao 90', 'Gỗ công nghiệp vân tần bì, khung sát nệm, nệm 140 × 190 màu xanh lá nhạt, đầu quay Tây Nam, tấm chân giường dày 2,8 cm, mép bo tròn', ["bed", "Tây Nam", "Chân giường đối một phần cửa phòng, đã có tấm chân cao 90 cm che, vẫn nên khép cửa khi ngủ. Cửa WC 1 nhìn về hông giường, cách khoảng 80 cm, bắt buộc có rèm và luôn đóng cửa", 1]],
+    ['girl', 'Bàn học dọc tường WC 2', '134 × 40 × 74', 'Gỗ công nghiệp vân tần bì, hình chữ nhật, góc phía cửa WC 1 bo tròn, hộc 3 ngăn, ngồi nhìn Tây Bắc', ["desk", "Tây Bắc", "Cửa phòng ở bên phải, hơi chếch sau. Tựa vách WC nên phải lót chống ẩm"]],
     ['girl', 'Ghế học', '44 × 47 × 95', 'Nỉ xanh lá nhạt, chọn loại trẻ em chỉnh được độ cao', ["chair", "Tây Bắc"]],
-    ['girl', 'Kệ sách hai tầng trên bàn', '134 × 22 × 34', 'Tần bì, có bảng ghim và đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
-    ['girl', 'Tủ áo ở góc sau cửa phòng', '120 × 55 × 210', 'Vân tần bì, 4 cánh, cao bằng vách ngang để không chắn sáng', ["ward"]],
+    ['girl', 'Kệ sách hai tầng trên bàn', '134 × 22 × 34', 'Gỗ công nghiệp vân tần bì, có bảng ghim và đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
+    ['girl', 'Tủ áo ở góc sau cửa phòng', '120 × 55 × 210', 'Gỗ công nghiệp vân tần bì, 4 cánh, cao bằng vách ngang để không chắn sáng', ["ward"]],
     ['boy', 'Ảnh của bé', 'Khoảng 35 × 50, chưa đo', 'Khung trắng nhẹ, treo ở mặt cột bên hông giường, cạnh kệ sách, đáy cách sàn 1,25 m. Hình trong mẫu là minh hoạ', ["art", "", "Không ở trên đầu giường, vào phòng là thấy"]],
-    ['boy', 'Giường 1m4 có ngăn kéo', '146 × 195 × 48', 'Tần bì, nệm 140 × 190 màu xám ấm, đầu quay Tây Bắc, hai ngăn kéo lớn', ["bed", "Tây Bắc", "Cửa phòng ở bên hông, không đối chân giường. Dầm phía trên được che bằng trần hạ"]],
-    ['boy', 'Bàn học áp vách phòng khách', '110 × 50 × 74', 'Tần bì, hộc 3 ngăn, ngồi nhìn Đông Bắc', ["desk", "Đông Bắc", "Cửa sổ ở bên phải, ghế không nằm dưới dầm"]],
+    ['boy', 'Giường 1m4 có ngăn kéo', '146 × 195 × 48', 'Gỗ công nghiệp vân tần bì, nệm 140 × 190 màu xám ấm, đầu quay Tây Bắc, hai ngăn kéo lớn', ["bed", "Tây Bắc", "Cửa phòng ở bên hông, không đối chân giường. Dầm phía trên được che bằng trần hạ"]],
+    ['boy', 'Bàn học áp vách phòng khách', '110 × 50 × 74', 'Gỗ công nghiệp vân tần bì, hộc 3 ngăn, ngồi nhìn Đông Bắc', ["desk", "Đông Bắc", "Cửa sổ ở bên phải, ghế không nằm dưới dầm"]],
     ['boy', 'Ghế học', '47 × 44 × 92', 'Nỉ xám ấm, chọn loại trẻ em chỉnh được độ cao', ["chair", "Đông Bắc"]],
-    ['boy', 'Kệ sách hai tầng trên bàn', '110 × 22 × 34', 'Tần bì, có bảng ghim và đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
-    ['boy', 'Kệ hai tầng phía chân giường', '68 × 17', 'Tần bì, không nằm trên đầu bé', ["shelf", "", "Ở phía chân, không nằm trên đầu bé"]],
-    ['kitchen', 'Tủ trên quầy nấu', '244 × 32 × 83', 'Vân gỗ nâu xám cùng màu bàn làm việc, đáy cao 172 cm, hút mùi 60 cm ở giữa, chừa hốc thờ ông Táo bên trái, đèn gầm', ["upper"]],
+    ['boy', 'Kệ sách hai tầng trên bàn', '110 × 22 × 34', 'Gỗ công nghiệp vân tần bì, có bảng ghim và đèn gầm', ["over", "", "Nông hơn mặt bàn, không nằm ngay trên đầu người ngồi"]],
+    ['boy', 'Kệ hai tầng phía chân giường', '68 × 17', 'Gỗ công nghiệp vân tần bì, không nằm trên đầu bé', ["shelf", "", "Ở phía chân, không nằm trên đầu bé"]],
+    ['boy', 'Rèm kéo cửa sổ', 'Ray 156, cao 137', 'Voan trắng và vải cản sáng màu kem, rèm lửng qua mép dưới cửa sổ 10 cm', ["curtain", ""]],
+    ['kitchen', 'Tủ trên quầy nấu', '244 × 32 × 83', 'Gỗ công nghiệp vân nâu xám cùng màu bàn làm việc, đáy cao 172 cm, hút mùi 60 cm ở giữa, chừa hốc thờ ông Táo bên trái, đèn gầm', ["upper"]],
     ['kitchen', 'Hốc thờ ông Táo', '48 × 30 × 57, đáy cao 174', 'Đá nung kết cả năm mặt, khay inox kéo ra khi thắp nhang, đèn LED. Không dùng gỗ', ["altar", "Tây Nam", "Cùng hướng bếp, sát bên trái máy hút mùi, không nằm trên chậu rửa, cách xa hai WC"]],
-    ['kitchen', 'Kệ gia vị hai tầng', '60 × 12, hai tầng', 'Gỗ nâu xám cùng màu bàn làm việc, thanh chắn inox, khoảng 20 hũ', ["spice"]],
+    ['kitchen', 'Kệ gia vị hai tầng', '60 × 12, hai tầng', 'Gỗ công nghiệp vân nâu xám cùng màu bàn làm việc, thanh chắn inox, khoảng 20 hũ', ["spice"]],
     ['kitchen', 'Chỗ nồi chiên, nồi áp suất, nồi cơm', '100 × 57', 'Trên quầy nấu, ổ cắm riêng', ["heat", "", "Cùng quầy bếp, cách xa chậu rửa"]],
     ['kitchen', 'Góc cà phê, lò vi sóng', '58 × 60 × 255, mặt quầy cao 90', 'Mặt đá cắt ra dùng lại, máy pha cà phê, bình nước nóng, kệ ly, ổ cắm, lò vi sóng và ngăn kéo bên dưới, tủ đồ khô phía trên', ["water", "", "Cách bếp từ hơn 1,5 m"]],
-    ['kitchen', 'Tủ đồ khô, chổi ở cuối dãy', '34 × 60 × 255', 'Trắng sữa, một cánh, có ổ điện bên trong', ["broom"]]
+    ['kitchen', 'Tủ đồ khô, chổi ở cuối dãy', '34 × 60 × 255', 'Gỗ công nghiệp trắng sữa, một cánh, có ổ điện bên trong', ["broom"]],
+    ['kitchen', 'Rèm kéo cửa sổ cạnh bàn làm việc', 'Ray 166, cao 134', 'Một lớp vải chống cháy màu kem, tháo giặt được, rèm lửng', ["curtain", ""]],
+    ['kitchen', 'Rèm kéo cửa sổ hẹp cạnh lô gia', 'Ray 86, cao 235', 'Một lớp vải chống cháy màu kem, tháo giặt được', ["curtain", ""]],
   ];
   const CAM = {
     girl: { e: [3.2, 3.68, 1.68], t: [0.9, 4.02, 0.72], f: 86, hide: 'leaf' }, girlw: { e: [0.42, 2.98, 1.62], t: [2.6, 4.35, 1.15], f: 84, hide: 'leaf' }, gdesk: { e: [1.15, 4.45, 1.7], t: [2.2, 2.8, 0.95], f: 80, hide: 'leaf' },
     boy: { e: [2.2, 6.86, 1.72], t: [1.02, 5.25, 0.92], f: 98 }, bdesk: { e: [1.0, 5.75, 1.6], t: [2.7, 6.42, 1.0], f: 86 }, bceil: { e: [2.5, 5.64, 1.4], t: [1.0, 6.53, 1.68], f: 94, hide: 'leaf' },
+    curtm: { e: [9.95, 1.62, 1.55], t: [10.24, 3.4, 1.4], f: 88 }, curtk: { e: [7.7, 4.1, 1.55], t: [9.6, 3.85, 1.25], f: 78 },
     tao: { e: [7.3, 4.7, 1.66], t: [8.35, 5.12, 1.93], f: 72 },
     nook: { e: [7.3, 5.0, 1.5], t: [8.36, 5.85, 1.15], f: 98 },
     pantry: { e: [7.62, 5.35, 1.55], t: [8.02, 3.06, 1.2], f: 82 },
